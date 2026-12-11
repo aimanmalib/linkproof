@@ -3,8 +3,8 @@
 import { fetch } from "@forge/api";
 import { kvs } from "@forge/kvs";
 import ResolverModule from "@forge/resolver";
-import { createFixTasks, previewFixTasks } from "./core/fix-tasks";
-import { addLink, checkLink, fail, importFromField, load, removeLink, saveSettings } from "./core/handlers";
+import { definitions, type Handler } from "./core/definitions";
+import { fail } from "./core/handlers";
 import type { Deps, ItemContext } from "./core/ports";
 import { forgeFetcher, type ForgeFetch } from "./forge/fetcher";
 import { forgeJira } from "./forge/jira";
@@ -26,8 +26,6 @@ export function itemContext(context: unknown): ItemContext | undefined {
 
 const deps = (): Deps => ({ kv: kvs, jira: forgeJira(), fetcher: forgeFetcher(fetch as unknown as ForgeFetch) });
 
-type Handler = (d: Deps, ctx: ItemContext, payload: Record<string, unknown>) => Promise<unknown>;
-
 export function wrap(name: string, handler: Handler, makeDeps: () => Deps = deps) {
   return async (req: Req) => {
     const ctx = itemContext(req.context);
@@ -41,25 +39,9 @@ export function wrap(name: string, handler: Handler, makeDeps: () => Deps = deps
   };
 }
 
-export const definitions: Record<string, Handler> = {
-  load: (d, ctx) => load(d, ctx),
-  addLink,
-  removeLink,
-  saveSettings,
-  importFromField: (d, ctx) => importFromField(d, ctx),
-  checkLink,
-  previewFixTasks: (d, ctx) => previewFixTasks(d, ctx),
-  createFixTasks,
-};
+export { definitions };
 
 const resolver = new Resolver();
 for (const [name, handler] of Object.entries(definitions)) resolver.define(name, wrap(name, handler) as never);
-
-// P0 «hello» stays until the panel UI moves to `load` (L5).
-resolver.define("hello", (req) => {
-  const issueKey = (req.context as { extension?: { issue?: { key?: string } } }).extension?.issue?.key ?? null;
-  console.log(JSON.stringify({ event: "linkproof.hello", issueKey }));
-  return { app: "linkproof", issueKey, at: new Date().toISOString() };
-});
 
 export const handler = resolver.getDefinitions();

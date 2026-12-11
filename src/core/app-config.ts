@@ -7,6 +7,8 @@ export interface AppConfig {
   maxUrlChars: Threshold;
   maxCampaignChars: Threshold;
   maxSummaryChars: Threshold;
+  /** How many links the panel checks at the same time (one resolver call per link, D13). */
+  panelConcurrentChecks: Threshold;
   statusProperty: string;
   fixTaskLabels: string[];
   fieldIdPattern: string;

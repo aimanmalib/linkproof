@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 const src = path.resolve(__dirname, "..", "static", "panel", "src");
 const css = readFileSync(path.join(src, "panel.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 // Strips // and /* */ comments while leaving string literals intact, so a comment that mentions the call
-// cannot satisfy the check (main.ts line 1 contains "locales/*.json", which a plain regex mistakes for a block comment).
+// cannot satisfy the check (a string such as "locales/*.json" is not a block comment, though a plain regex reads it as one).
 function stripComments(code: string): string {
   let out = "";
   for (let i = 0; i < code.length; i++) {
@@ -27,7 +27,7 @@ function stripComments(code: string): string {
   }
   return out;
 }
-const main = stripComments(readFileSync(path.join(src, "main.ts"), "utf8"));
+const main = stripComments(readFileSync(path.join(src, "main.tsx"), "utf8"));
 
 describe("panel theme", () => {
   it("does not switch theme on the OS colour scheme", () => {

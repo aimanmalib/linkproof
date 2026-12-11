@@ -54,6 +54,7 @@
     "maxUrlChars": { "value": 2048, "source": "default" },
     "maxCampaignChars": { "value": 120, "source": "default" },
     "maxSummaryChars": { "value": 255, "source": "default" },
+    "panelConcurrentChecks": { "value": 3, "source": "default" },
     "statusProperty": "linkproof.status",
     "fixTaskLabels": ["linkproof"],
     "fieldIdPattern": "^(customfield_[0-9]{1,10}|description|environment)$",

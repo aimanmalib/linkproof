@@ -26,6 +26,7 @@ names are refused, every redirect hop is checked again, and nothing on the page 
 | `app.maxUrlChars` | 2048 | default threshold, configurable |
 | `app.maxCampaignChars` | 120 | default threshold, configurable |
 | `app.maxSummaryChars` | 255 | default threshold, configurable |
+| `app.panelConcurrentChecks` | 3 | default threshold, configurable |
 
 ## Lists
 
@@ -109,7 +110,7 @@ names are refused, every redirect hop is checked again, and nothing on the page 
 |---|---|---|
 | `robots-preview.ok` | robots.txt lets all {count} preview bots read the page. | — |
 | `robots-preview.missing` | No robots.txt ({status}), so nothing is blocked. | — |
-| `robots-preview.blocked` | robots.txt blocks {count} preview bot(s) from this page: {bots}. | Remove or narrow "{rule}" for those bots. |
+| `robots-preview.blocked` | robots.txt blocks {count} preview bot(s) from this page. | Remove or narrow "{rule}" for those bots. |
 | `robots-preview.server-error` | robots.txt answered {status}; bots treat that as a full block. | Fix robots.txt so it answers 200 or 404. |
 | `robots-preview.unreachable` | robots.txt could not be read ({error}). | Check that /robots.txt opens, then check again. |
 

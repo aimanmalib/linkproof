@@ -1,6 +1,6 @@
 // Builds the deployable app:
 //   1. each Forge function entry in src/ -> dist/<name>.cjs (manifest: app.package.bundler manual@2026, path dist);
-//   2. each Custom UI panel in static/<panel>/src -> static/<panel>/build (manifest resource path).
+//   2. each Custom UI panel in static/<panel>/src (React, entry main.tsx) -> static/<panel>/build (manifest resource path).
 // Why manual bundling: the built-in bundler does not follow this repo's TypeScript 7 + bundler-resolution setup (D10).
 import { build } from "esbuild";
 import { cpSync, rmSync, readdirSync } from "node:fs";
@@ -29,15 +29,17 @@ for (const panel of panels) {
   const src = path.join(root, "static", panel, "src");
   const out = path.join(root, "static", panel, "build");
   rmSync(out, { recursive: true, force: true });
-  for (const f of readdirSync(src)) if (!f.endsWith(".ts")) cpSync(path.join(src, f), path.join(out, f));
+  for (const f of readdirSync(src)) if (/\.(html|css|svg)$/.test(f)) cpSync(path.join(src, f), path.join(out, f));
   await build({
     absWorkingDir: root,
-    entryPoints: [path.join(src, "main.ts")],
+    entryPoints: [path.join(src, "main.tsx")],
     outfile: path.join(out, "main.js"),
     bundle: true,
     platform: "browser",
     target: "es2022",
     format: "iife",
+    jsx: "automatic",
+    define: { "process.env.NODE_ENV": '"production"' },
     minify: true,
     logLevel: "warning",
   });

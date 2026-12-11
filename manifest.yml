@@ -1,5 +1,6 @@
 # Linkproof (Forge app, Jira). Work item panel + resolver. Egress '*' because users check any public https URL (PRD §6);
-# the engine guards (https only, no IP literals or internal hosts) live in engine/. Jira scopes: read the work item + its
+# the engine guards (https only, no IP literals or internal hosts) live in engine/. Images '*': the panel shows each page's
+# own og:image in its preview card (only absolute https addresses, engine/preview.ts). Jira scopes: read the work item + its
 # optional URL field, create fix sub-tasks, write the status property (as the signed-in user, D27).
 # webtrigger `selftest` = development proof only (fixed demo URLs, no input); removed before production (J2).
 modules:
@@ -30,6 +31,8 @@ permissions:
     fetch:
       backend:
         - address: '*'
+    images:
+      - address: '*'
 app:
   runtime:
     name: nodejs22.x

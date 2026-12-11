@@ -8,8 +8,9 @@
     "resolveJsonModule": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
+    "jsx": "react-jsx",
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["engine/**/*.ts", "tests/**/*.ts", "src/**/*.ts", "static/*/src/**/*.ts", "vitest.config.ts"]
+  "include": ["engine/**/*.ts", "tests/**/*.ts", "src/**/*.ts", "static/*/src/**/*.ts", "static/*/src/**/*.tsx", "scripts/**/*.ts", "vitest.config.ts"]
 }
