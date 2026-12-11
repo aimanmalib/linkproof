@@ -14,6 +14,7 @@ names are refused, every redirect hop is checked again, and nothing on the page 
 | `fetch.maxRedirects` | 5 | default threshold, configurable |
 | `text.titleMaxChars` | 90 | default threshold, configurable |
 | `text.descriptionMaxChars` | 200 | default threshold, configurable |
+| `text.previewMaxChars` | 300 | default threshold, configurable |
 | `image.maxBytes` | 5242880 | default threshold, configurable |
 | `image.minWidth` | 200 | default threshold, configurable |
 | `image.minHeight` | 200 | default threshold, configurable |

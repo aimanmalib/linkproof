@@ -15,7 +15,8 @@
   },
   "text": {
     "titleMaxChars": { "value": 90, "source": "default" },
-    "descriptionMaxChars": { "value": 200, "source": "default" }
+    "descriptionMaxChars": { "value": 200, "source": "default" },
+    "previewMaxChars": { "value": 300, "source": "default" }
   },
   "image": {
     "maxBytes": { "value": 5242880, "source": "default" },

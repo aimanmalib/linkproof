@@ -9,6 +9,14 @@
     }
   ],
   "complete": true,
+  "preview": {
+    "host": "linkproof.sasateguh.com",
+    "title": "Winter Flight: kites built for the monsoon wind",
+    "description": "Twelve kites, one long weekend on the beach at Teluk Marrow. Order by 20 December and they arrive before the wind turns.",
+    "image": "https://linkproof.sasateguh.com/demo/assets/winter-flight.png",
+    "siteName": "Marrowby Kites",
+    "card": "summary_large_image"
+  },
   "results": [
     {
       "id": "http-status",

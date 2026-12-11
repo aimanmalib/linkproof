@@ -6,6 +6,7 @@ import { admitUrl } from "./guard";
 import { readMeta } from "./html";
 import { Deadline, fetchChain, type Fetcher, type Hop, type Resolver } from "./http";
 import { checkNoindex, checkOgText, checkTwitterCard } from "./page-checks";
+import { readPreview, type Preview } from "./preview";
 import { checkOgImage, checkRobotsPreview } from "./remote-checks";
 import { CHECK_IDS, finding, result, worst, type CheckResult, type Finding, type Verdict } from "./result";
 import { checkUtm } from "./utm";
@@ -27,6 +28,8 @@ export interface Report {
   chain: Hop[];
   verdict: Verdict;
   complete: boolean;
+  /** What a share card shows (only when the page was read). */
+  preview?: Preview;
   results: CheckResult[];
   elapsedMs: number;
 }
@@ -77,6 +80,7 @@ export async function checkUrl(input: string, o: CheckOptions): Promise<Report> 
     finalUrl: page.url,
     chain: page.chain,
     complete: true,
+    preview: readPreview(meta, page.url, cfg),
     results: [
       result("http-status", status),
       checkOgText(meta, cfg),

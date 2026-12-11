@@ -8,6 +8,7 @@ export { imageSize, type ImageInfo } from "./image-size";
 export { parseRobots, robotsAllows, productToken, type RobotsGroup } from "./robots";
 export { checkUtm, editDistance, suggestKey } from "./utm";
 export { checkNoindex, checkOgText, checkTwitterCard } from "./page-checks";
+export { readPreview, type Preview } from "./preview";
 export { checkOgImage, checkRobotsPreview } from "./remote-checks";
 export { checkUrl, type CheckOptions, type Report } from "./run";
 export { CHECK_IDS, worst, type CheckId, type CheckResult, type Finding, type Verdict } from "./result";
