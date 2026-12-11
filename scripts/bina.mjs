@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const functions = ["resolver", "p0-probe"];
+const functions = ["resolver"];
 const panels = ["panel"];
 
 rmSync(path.join(root, "dist"), { recursive: true, force: true });

@@ -1,4 +1,5 @@
-# Linkproof (Forge app, Jira). P0 manifest: work item panel + resolver; the P0 egress probe webtrigger is removed again in L1.
+# Linkproof (Forge app, Jira). Work item panel + resolver. Egress '*' because users check any public https URL (PRD §6);
+# the engine guards (https only, no IP literals or internal hosts) live in engine/.
 modules:
   jira:issuePanel:
     - key: linkproof-panel
@@ -7,14 +8,9 @@ modules:
         function: resolver
       title: Linkproof
       icon: resource:panel;icon.svg
-  webtrigger:
-    - key: p0-probe
-      function: p0-probe-fn
   function:
     - key: resolver
       handler: resolver.handler
-    - key: p0-probe-fn
-      handler: p0-probe.run
 resources:
   - key: panel
     path: static/panel/build
