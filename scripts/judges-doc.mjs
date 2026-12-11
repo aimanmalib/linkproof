@@ -16,10 +16,17 @@ export const END = "<!-- numbers:end -->";
 /** Demo page id from a sample link: https://…/demo/<id>?… */
 const pageId = (url) => new URL(url).pathname.split("/").pop();
 
+/** Public demo page of a sample link, without its query: https://<host>/demo/<id> (judges can open it outside Jira). */
+const demoLink = (url) => {
+  const u = new URL(url);
+  return u.origin + u.pathname;
+};
+
 /** One row per sample link, from a report: overall verdict, checks passed, and the checks that did not pass. */
 export function rowsFrom(reports) {
   return reports.map((r) => ({
     page: pageId(r.input),
+    link: demoLink(r.input),
     verdict: r.verdict,
     passed: r.results.filter((x) => x.verdict === "pass").length,
     total: r.results.length,
@@ -45,11 +52,11 @@ export function render(rows = goldenRows()) {
   const t = totals(rows);
   return [
     START,
-    "| Sample link | Result | Checks passed | What it catches |",
+    "| Sample link (demo page) | Result | Checks passed | What it catches |",
     "|---|---|---|---|",
     ...rows.map((r) => {
       const caught = r.problems.length ? r.problems.map((p) => `${en[`check.${p.check}`]} (${verdict(p.verdict)})`).join("; ") : "—";
-      return `| \`/demo/${r.page}\` | ${verdict(r.verdict)} | ${r.passed} of ${r.total} | ${caught} |`;
+      return `| [${r.link.replace(/^https:\/\//, "")}](${r.link}) | ${verdict(r.verdict)} | ${r.passed} of ${r.total} | ${caught} |`;
     }),
     "",
     `Work item after the checks: **${en[`status.${t.status}`]}**, ${t.links} of ${t.links} links checked, ${t.failing} failing.`,

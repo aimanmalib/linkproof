@@ -26,13 +26,13 @@ its status on the work item and to create fix sub-tasks only when you confirm) a
 ## Numbers you should see
 
 <!-- numbers:start (scripts/judges-doc.mjs --write; do not edit by hand) -->
-| Sample link | Result | Checks passed | What it catches |
+| Sample link (demo page) | Result | Checks passed | What it catches |
 |---|---|---|---|
-| `/demo/good` | Pass | 7 of 7 | — |
-| `/demo/no-image` | Fail | 6 of 7 | Preview image (Fail) |
-| `/demo/noindex` | Fail | 6 of 7 | Search indexing (Fail) |
-| `/demo/robots-blocked` | Fail | 6 of 7 | robots.txt and preview bots (Fail) |
-| `/demo/bad-utm` | Fail | 6 of 7 | UTM tags (Fail) |
+| [linkproof.sasateguh.com/demo/good](https://linkproof.sasateguh.com/demo/good) | Pass | 7 of 7 | — |
+| [linkproof.sasateguh.com/demo/no-image](https://linkproof.sasateguh.com/demo/no-image) | Fail | 6 of 7 | Preview image (Fail) |
+| [linkproof.sasateguh.com/demo/noindex](https://linkproof.sasateguh.com/demo/noindex) | Fail | 6 of 7 | Search indexing (Fail) |
+| [linkproof.sasateguh.com/demo/robots-blocked](https://linkproof.sasateguh.com/demo/robots-blocked) | Fail | 6 of 7 | robots.txt and preview bots (Fail) |
+| [linkproof.sasateguh.com/demo/bad-utm](https://linkproof.sasateguh.com/demo/bad-utm) | Fail | 6 of 7 | UTM tags (Fail) |
 
 Work item after the checks: **Fix before launch**, 5 of 5 links checked, 4 failing.
 «Create fix tasks» offers **4** sub-tasks, one per failing check; asking again creates none.

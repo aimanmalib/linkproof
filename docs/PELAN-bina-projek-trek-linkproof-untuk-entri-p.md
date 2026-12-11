@@ -72,7 +72,7 @@ Pakej juri penuh: video 90–150 s bersuara, dek, README dan laman demo.
 ## ⭐ MULA DI SINI: keadaan
 
 <!-- Pembina: GANTI blok ini setiap potongan (jangan tambah blok bertarikh). -->
-- **L6 ✅ (12 Dis, sesi cloud):** contoh satu klik (D35–D37).
+- **L6 ✅ (12 Dis, sesi cloud):** contoh satu klik (D35–D37); jadual JUDGES memaut URL demo penuh (D38, pembaikan gerbang).
   - «Load sample» = lima pautan demo `config/checks.json` `sample.urls` + nama kempen pada work item semasa; selftest dev menyemak
     senarai yang sama. «Remove sample» = satu pengesahan sebaris yang menamakan pautan, hasil, kunci sub-tugas contoh (dipadam dalam
     Jira sebagai pengguna; ditolak = tiada lain dibuang) dan nama kempen. Medan «Try your own URL» bila contoh dimuat.

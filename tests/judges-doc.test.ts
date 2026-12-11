@@ -41,6 +41,13 @@ describe("JUDGES.md", () => {
     expect(await createFixTasks(d, ctx, { confirm: true })).toMatchObject({ ok: true, created: [] });
   });
 
+  it("links every row to its public demo page from sample.urls", () => {
+    for (const url of sample.urls) {
+      const u = new URL(url);
+      expect(doc).toContain(`](${u.origin}${u.pathname})`);
+    }
+  });
+
   it("covers a pass and each kind of failure", () => {
     const rows = goldenRows();
     expect(rows.filter((r) => r.verdict === "pass")).toHaveLength(1);
