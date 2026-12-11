@@ -2,7 +2,7 @@
   "status": "SIAP",
   "tugasan": "c3ad6d13df8e",
   "potongan": "L6 contoh satu klik + try your own URL + JUDGES.md",
-  "komit": ["8f09138", "520da79", "SHA_DOCS", "SHA_HASIL"],
+  "komit": ["8f09138", "520da79", "7a2bbe1", "1e45960"],
   "deploy": [],
   "ringkasan": "Panel Linkproof kini ada butang «Load sample» yang mengisi lima pautan contoh dan menyemaknya serta-merta, medan «Try your own URL», dan «Remove sample» yang membuang semua bahan contoh selepas satu pengesahan yang menyenaraikan apa yang akan dibuang. Panduan juri docs/JUDGES.md ditulis, dengan jadual angka yang dijana terus dari keputusan ujian supaya tidak boleh tersasar.",
   "skil_reka": [],
