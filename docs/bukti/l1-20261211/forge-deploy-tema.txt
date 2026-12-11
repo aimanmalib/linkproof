@@ -1,0 +1,23 @@
+bina: 1 functions -> dist/, 1 panel(s) -> static/*/build
+semak-manifest: ok (1 functions, 1 resources)
+Deploying your app to the development environment.
+Press Ctrl+C to cancel.
+
+Running forge lint...
+1 issue found. Run forge lint to review the warnings.
+
+Deploying Linkproof to development...
+
+ℹ Packaging app files
+ℹ Uploading app
+ℹ Validating manifest
+ℹ Deploying to environment
+
+✔ Deployed
+
+Deployed Linkproof to the development environment.
+
+ℹ The version of your app [3.2.0] that was just deployed to [development] is not eligible for the Runs on Atlassian program. Run forge eligibility to know more.
+
+To know more about Runs on Atlassian, go to https://go.atlassian.com/runs-on-atlassian.
+forge-deploy: development = 139c41d; rollback target = 71ed35f

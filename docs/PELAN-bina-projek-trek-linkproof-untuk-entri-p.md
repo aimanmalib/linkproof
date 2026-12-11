@@ -72,7 +72,8 @@ Pakej juri penuh: video 90–150 s bersuara, dek, README dan laman demo.
 ## ⭐ MULA DI SINI: keadaan
 
 <!-- Pembina: GANTI blok ini setiap potongan (jangan tambah blok bertarikh). -->
-- **L1 ✅ (11 Dis, sesi pembina):** `docs/P0.md` + D10–D16.
+- **L1 ✅ (11 Dis, sesi pembina):** `docs/P0.md` + D10–D17.
+  - Pembaikan penyemak: panel ikut tema Jira (token ADS + `view.theme.enable()`, D17); `development` = `139c41d` (3.2.0).
   - DNS `linkproof.sasateguh.com` dibuat (A oren) dan `dig @1.1.1.1` sudah berisi.
   - App `Linkproof` didaftar dalam Developer Space sedia ada, deploy `development`, dipasang di `one-atlas-asus` (Jira).
   - `scripts/bina.mjs` (pembungkusan manual), `scripts/semak-manifest.mjs` (gerbang CI tanpa kelayakan) dan

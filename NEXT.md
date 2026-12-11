@@ -5,7 +5,7 @@
 tulis taklimat rupa dahulu ikut citarasa pemilik. Skil `impeccable` + `frontend-design` wajib sebelum fail UI.
 
 Keadaan:
-- L1 siap. Ukuran dalam `docs/P0.md`, keputusan D10–D16.
+- L1 siap. Ukuran dalam `docs/P0.md`, keputusan D10–D17. Panel Forge membaca token tema Jira (`--ds-*`), bukan warna pemilik (D17).
 - App Forge «Linkproof» didaftar dan dipasang (development) di `one-atlas-asus`. DNS `linkproof.sasateguh.com` sudah berisi.
 - Fakta yang mengikat L3/L4:
   - `http://` ditolak oleh proksi Forge (D11).
