@@ -5,11 +5,13 @@
   const q = new URLSearchParams(location.search);
   const theme = q.get("theme") === "dark" ? "dark" : "light";
   const locale = q.get("locale") || "en_US";
+  // /summary/ = the project summary page (project context); anything else = the work item panel (issue context).
+  const page = location.pathname.startsWith("/summary/") ? "summary" : "panel";
   const TOKENS = {
     light: {
       "--ds-text": "#172B4D", "--ds-text-subtle": "#44546F", "--ds-text-subtlest": "#626F86", "--ds-text-inverse": "#FFFFFF",
       "--ds-text-danger": "#AE2E24", "--ds-text-warning": "#A54800", "--ds-text-success": "#216E4E", "--ds-text-information": "#0055CC",
-      "--ds-text-disabled": "#091E424F", "--ds-text-selected": "#0C66E4", "--ds-link": "#0C66E4",
+      "--ds-text-disabled": "#091E424F", "--ds-text-selected": "#0C66E4", "--ds-link": "#0C66E4", "--ds-border-selected": "#0C66E4",
       "--ds-icon": "#44546F", "--ds-icon-subtle": "#626F86", "--ds-icon-brand": "#0C66E4", "--ds-icon-success": "#22A06B",
       "--ds-icon-warning": "#E56910", "--ds-icon-danger": "#C9372C",
       "--ds-border": "#091E4224", "--ds-border-input": "#8590A2", "--ds-border-focused": "#388BFF", "--ds-border-danger": "#E2483D",
@@ -24,7 +26,7 @@
     dark: {
       "--ds-text": "#B6C2CF", "--ds-text-subtle": "#9FADBC", "--ds-text-subtlest": "#8C9BAB", "--ds-text-inverse": "#1D2125",
       "--ds-text-danger": "#FD9891", "--ds-text-warning": "#FEC195", "--ds-text-success": "#7EE2B8", "--ds-text-information": "#85B8FF",
-      "--ds-text-disabled": "#BFDBF847", "--ds-text-selected": "#579DFF", "--ds-link": "#579DFF",
+      "--ds-text-disabled": "#BFDBF847", "--ds-text-selected": "#579DFF", "--ds-link": "#579DFF", "--ds-border-selected": "#579DFF",
       "--ds-icon": "#9FADBC", "--ds-icon-subtle": "#8C9BAB", "--ds-icon-brand": "#579DFF", "--ds-icon-success": "#2ABB7F",
       "--ds-icon-warning": "#F38A3F", "--ds-icon-danger": "#E2483D",
       "--ds-border": "#A6C5E229", "--ds-border-input": "#738496", "--ds-border-focused": "#85B8FF", "--ds-border-danger": "#E2483D",
@@ -45,9 +47,17 @@
         document.documentElement.dataset.colorMode = theme;
         return undefined;
       }
-      if (name === "getContext") return { locale, extension: { issue: { id: "10012", key: "MKT-12" } } };
+      if (name === "getContext") {
+        return page === "summary"
+          ? { locale, siteUrl: "https://example.atlassian.net", extension: { project: { id: "10000", key: "MKT" } } }
+          : { locale, extension: { issue: { id: "10012", key: "MKT-12" } } };
+      }
+      if (name === "navigate") {
+        window.__navigated = [...(window.__navigated || []), args];
+        return undefined;
+      }
       if (name === "invoke") {
-        const res = await fetch("/__invoke", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...args, locale }) });
+        const res = await fetch("/__invoke", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...args, locale, page }) });
         return res.json();
       }
       return undefined;

@@ -73,5 +73,11 @@
       "https://linkproof.sasateguh.com/demo/robots-blocked?utm_source=newsletter&utm_medium=email&utm_campaign=winter-flight",
       "https://linkproof.sasateguh.com/demo/bad-utm?utm_sorce=newsletter&UTM_Campaign=Winter-Flight"
     ]
+  },
+  "summary": {
+    "_note": "Project summary page (L7): how many work items it lists at most, the storage page size and the work item ids per Jira search.",
+    "maxItems": { "value": 500, "source": "default" },
+    "pageSize": { "value": 100, "source": "default" },
+    "searchBatch": { "value": 100, "source": "default" }
   }
 }

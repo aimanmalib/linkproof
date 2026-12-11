@@ -1,11 +1,15 @@
-// The panel must take its colours from the Jira theme, not the OS colour scheme.
+// The panel and the summary page (L7) must take their colours from the Jira theme, not the OS colour scheme.
 // Regression: hardcoded hex + prefers-color-scheme gave light text on Jira's white panel when the OS was dark.
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
-const src = path.resolve(__dirname, "..", "static", "panel", "src");
-const css = readFileSync(path.join(src, "panel.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+const PAGES = [
+  ["panel", "panel.css"],
+  ["summary", "summary.css"],
+] as const;
+const srcOf = (page: string) => path.resolve(__dirname, "..", "static", page, "src");
+const cssOf = (page: string, file: string) => readFileSync(path.join(srcOf(page), file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 // Strips // and /* */ comments while leaving string literals intact, so a comment that mentions the call
 // cannot satisfy the check (a string such as "locales/*.json" is not a block comment, though a plain regex reads it as one).
 function stripComments(code: string): string {
@@ -27,9 +31,10 @@ function stripComments(code: string): string {
   }
   return out;
 }
-const main = stripComments(readFileSync(path.join(src, "main.tsx"), "utf8"));
+describe.each(PAGES)("%s theme", (page, file) => {
+  const css = cssOf(page, file);
+  const main = stripComments(readFileSync(path.join(srcOf(page), "main.tsx"), "utf8"));
 
-describe("panel theme", () => {
   it("does not switch theme on the OS colour scheme", () => {
     expect(css).not.toMatch(/prefers-color-scheme/);
   });

@@ -27,6 +27,9 @@ names are refused, every redirect hop is checked again, and nothing on the page 
 | `app.maxCampaignChars` | 120 | default threshold, configurable |
 | `app.maxSummaryChars` | 255 | default threshold, configurable |
 | `app.panelConcurrentChecks` | 3 | default threshold, configurable |
+| `summary.maxItems` | 500 | default threshold, configurable |
+| `summary.pageSize` | 100 | default threshold, configurable |
+| `summary.searchBatch` | 100 | default threshold, configurable |
 
 ## Lists
 

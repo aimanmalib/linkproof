@@ -1,0 +1,66 @@
+/* Linkproof project summary page (L7). Base styles (type, lozenge, buttons, link label, verdict marks) come from panel.css,
+   copied into this page's build (scripts/bina.mjs). Every colour is an Atlassian design token; the hex inside each var() is
+   only the light-theme fallback. No prefers-color-scheme: the Jira theme decides (D17). */
+
+body { background: var(--ds-surface, #FFFFFF); }
+.lp-sum { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 1120px; padding: 24px 24px 40px; }
+.lp-sum__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.lp-sum__head .lp-brand { width: 24px; height: 24px; }
+.lp-sum__title { margin: 0; font-size: 20px; font-weight: 600; line-height: 24px; color: var(--ds-text, #172B4D); }
+.lp-sum__refresh { margin-left: auto; }
+.lp-sum__lead { max-width: 68ch; margin-bottom: 8px; }
+.lp-sum__empty {
+  max-width: 68ch; padding: 16px; border-radius: 6px;
+  background: var(--ds-background-neutral, #091E420F); color: var(--ds-text-subtle, #44546F);
+}
+
+/* Status filter: one choice, each with its mark and how many links it holds. Wraps instead of scrolling. */
+.lp-filter { display: flex; flex-wrap: wrap; gap: 6px; }
+.lp-filter__opt {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border-radius: 16px; cursor: pointer;
+  border: 1px solid var(--ds-border, #091E4224); background: var(--ds-surface, #FFFFFF); color: var(--ds-text-subtle, #44546F);
+  font-weight: 500;
+}
+.lp-filter__opt:hover { background: var(--ds-background-neutral-subtle-hovered, #091E420F); }
+.lp-filter__opt[aria-checked="true"] {
+  border-color: var(--ds-border-selected, #0C66E4); background: var(--ds-background-selected, #E9F2FF); color: var(--ds-text-selected, #0C66E4);
+}
+.lp-filter__opt .lp-mark { animation: none; }
+.lp-filter__count { font-variant-numeric: tabular-nums; font-weight: 700; }
+.lp-filter__opt:focus-visible, .lp-table__key:focus-visible { outline: 2px solid var(--ds-border-focused, #388BFF); outline-offset: 2px; }
+
+/* Table: one row group per work item, the work item cell spans its links. */
+.lp-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.lp-table thead th {
+  padding: 8px; text-align: left; font-size: 12px; font-weight: 600; line-height: 16px; color: var(--ds-text-subtle, #44546F);
+  border-bottom: 2px solid var(--ds-border, #091E4224);
+}
+.lp-table thead th:first-child { width: 28%; }
+.lp-table thead th:nth-child(2) { width: 34%; }
+.lp-table__group { border-bottom: 1px solid var(--ds-border, #091E4224); }
+.lp-table td, .lp-table__item { padding: 10px 8px; vertical-align: top; text-align: left; font-weight: 400; }
+.lp-table__group tr + tr td { border-top: 1px solid var(--ds-border, #091E4224); }
+.lp-table__item { display: table-cell; }
+.lp-table__item > * { display: block; }
+.lp-table__item > .lp-lozenge { display: inline-flex; margin-top: 6px; }
+.lp-table__key { font-weight: 600; color: var(--ds-link, #0C66E4); text-decoration: none; text-underline-offset: 2px; }
+.lp-table__key:hover { text-decoration: underline; }
+.lp-table__summary { margin-top: 2px; color: var(--ds-text, #172B4D); }
+.lp-table__link .lp-link__url { padding-top: 1px; }
+.lp-table__res { display: flex; gap: 8px; }
+.lp-table__res > .lp-mark { margin-top: 2px; }
+.lp-table__why { display: grid; gap: 2px; min-width: 0; }
+.lp-table tr[data-state="fail"] .lp-table__why > span:first-child { color: var(--ds-text, #172B4D); font-weight: 500; }
+
+/* Narrow (the project page in a small window, a phone): each work item becomes a block, its links stacked under it. */
+@media (max-width: 640px) {
+  .lp-sum { padding: 16px 12px 32px; }
+  .lp-table, .lp-table tbody, .lp-table tr, .lp-table td, .lp-table__item { display: block; width: 100%; }
+  .lp-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .lp-table__group { padding: 4px 0 8px; }
+  .lp-table__item { padding: 12px 0 4px; }
+  .lp-table td { padding: 6px 0 6px 24px; }
+  .lp-table td.lp-table__result { padding-top: 0; }
+  .lp-table__group tr + tr td { border-top: 0; }
+  .lp-table__group tr + tr td.lp-table__link { border-top: 1px dashed var(--ds-border, #091E4224); padding-top: 10px; }
+}

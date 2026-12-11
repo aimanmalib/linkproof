@@ -7,6 +7,8 @@ export interface Kv {
   get<T>(key: string): Promise<T | undefined>;
   set<T>(key: string, value: T): Promise<void>;
   delete(key: string): Promise<void>;
+  /** One page of the keys that begin with `prefix` (Forge KVS query, `beginsWith`); `cursor` continues from the last page. */
+  list<T>(prefix: string, limit: number, cursor?: string): Promise<{ entries: { key: string; value: T }[]; cursor?: string }>;
 }
 
 /** Atlassian Document Format node, as much as the fix-task text needs. */
@@ -30,6 +32,14 @@ export interface Jira {
   fieldValue(issueKey: string, fieldId: string): Promise<unknown>;
   /** Deletes a work item (only sample fix sub-tasks Linkproof created, on «Remove sample»). */
   deleteIssue(issueKey: string): Promise<void>;
+  /** The work items of `ids` that are in the project AND the user may see (JQL search as the user), in key order. */
+  issuesInProject(projectId: string, ids: string[]): Promise<IssueRef[]>;
+}
+
+export interface IssueRef {
+  id: string;
+  key: string;
+  summary: string;
 }
 
 export class JiraError extends Error {
@@ -48,6 +58,13 @@ export interface Deps {
 }
 
 /** Who and where, taken from the Forge invocation context, never from the request payload. */
+/** The project page's context (L7), from Forge, never from the payload. */
+export interface ProjectContext {
+  projectId: string;
+  projectKey: string;
+  locale: string;
+}
+
 export interface ItemContext {
   issueId: string;
   issueKey: string;

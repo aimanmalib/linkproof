@@ -1,4 +1,4 @@
-// Typed view of the backend part of config/checks.json (`app`, `sample`). Code reads limits and lists here; it holds none.
+// Typed view of the backend part of config/checks.json (`app`, `sample`, `summary`). Code reads limits and lists here; it holds none.
 import raw from "../../config/checks.json";
 import type { Threshold } from "../../engine";
 
@@ -18,5 +18,7 @@ export interface AppConfig {
 export const appConfig: AppConfig = raw.app as AppConfig;
 /** «Load sample» (L6): the five demo campaign links and the campaign name their UTM tags carry. */
 export const sample: { readonly campaign: string; readonly urls: readonly string[] } = raw.sample;
+/** Project summary page (L7): list limits. */
+export const summaryConfig: { readonly maxItems: Threshold; readonly pageSize: Threshold; readonly searchBatch: Threshold } = raw.summary;
 /** The development selftest checks the same fixed list (one source). */
 export const selftestUrls: readonly string[] = sample.urls;

@@ -8,8 +8,12 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const functions = ["resolver", "selftest"];
-const panels = ["panel"];
+const functions = ["resolver", "summary", "selftest"];
+// Each Custom UI page; `shared` files are copied in from other pages' src (the summary page reuses the panel's base styles).
+const panels = [
+  { name: "panel", shared: [] },
+  { name: "summary", shared: ["panel/src/panel.css", "panel/src/icon.svg"] },
+];
 
 rmSync(path.join(root, "dist"), { recursive: true, force: true });
 await build({
@@ -25,10 +29,11 @@ await build({
   logLevel: "warning",
 });
 
-for (const panel of panels) {
+for (const { name: panel, shared } of panels) {
   const src = path.join(root, "static", panel, "src");
   const out = path.join(root, "static", panel, "build");
   rmSync(out, { recursive: true, force: true });
+  for (const f of shared) cpSync(path.join(root, "static", f), path.join(out, path.basename(f)));
   for (const f of readdirSync(src)) if (/\.(html|css|svg)$/.test(f)) cpSync(path.join(src, f), path.join(out, f));
   await build({
     absWorkingDir: root,

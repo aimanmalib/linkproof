@@ -1,7 +1,7 @@
 // Jira REST calls as the signed-in user (asUser: Jira's own permissions decide, the app gains no rights of its own; D27).
 // Paths go through the `route` tag so issue keys and field ids are escaped.
 import api, { route } from "@forge/api";
-import { JiraError, type Jira } from "../core/ports";
+import { JiraError, type IssueRef, type Jira } from "../core/ports";
 
 type Requester = ReturnType<typeof api.asUser>;
 
@@ -54,6 +54,26 @@ export function forgeJira(requester: Requester = api.asUser()): Jira {
     async deleteIssue(issueKey) {
       const res = await requester.requestJira(route`/rest/api/3/issue/${issueKey}`, { method: "DELETE", headers: json });
       await ok("deleteIssue", res);
+    },
+    async issuesInProject(projectId, ids) {
+      // Both values are checked digits before they enter JQL (ids come from storage keys, the project id from the context).
+      if (!/^[0-9]{1,20}$/.test(projectId) || ids.some((id) => !/^[0-9]{1,20}$/.test(id))) throw new JiraError(400, "issuesInProject");
+      if (!ids.length) return [];
+      const jql = `project = ${projectId} AND id in (${ids.join(",")}) ORDER BY key ASC`;
+      const out: IssueRef[] = [];
+      let nextPageToken: string | undefined;
+      do {
+        const res = await requester.requestJira(route`/rest/api/3/search/jql`, {
+          method: "POST",
+          headers: json,
+          body: JSON.stringify({ jql, fields: ["summary"], maxResults: ids.length, ...(nextPageToken && { nextPageToken }) }),
+        });
+        await ok("issuesInProject", res);
+        const body = await res.json();
+        for (const i of body.issues ?? []) out.push({ id: String(i.id), key: String(i.key), summary: String(i.fields?.summary ?? "") });
+        nextPageToken = body.nextPageToken;
+      } while (nextPageToken);
+      return out;
     },
   };
 }

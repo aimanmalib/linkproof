@@ -6,7 +6,7 @@ import { runCheck } from "./check";
 import { urlsInField } from "./field";
 import type { Deps, ItemContext } from "./ports";
 import { APPEARANCE, summarize, type StatusSummary } from "./status";
-import { keys, loadFix, loadLinks, loadResults, saveLinks, type ItemLinks, type ItemSettings, type StoredResult } from "./store";
+import { keys, loadFix, loadLinks, loadResults, saveIndex, saveLinks, type ItemLinks, type ItemSettings, type StoredResult } from "./store";
 
 export type Fail = { ok: false; error: string; reason?: string; params?: Record<string, string | number> };
 export const fail = (error: string, reason?: string): Fail => (reason ? { ok: false, error, reason } : { ok: false, error });
@@ -117,6 +117,7 @@ export async function checkLink(d: Deps, ctx: ItemContext, payload: { url?: unkn
   const report = await runCheck(url, { fetcher: d.fetcher, config: d.config, clock, expectedCampaign: item.campaign });
   const stored: StoredResult = { url, checkedAt: new Date(clock()).toISOString(), report };
   await d.kv.set(keys.result(ctx.issueId, url), stored);
+  await saveIndex(d.kv, ctx.issueId, item.urls);
   const status = summarize(item.urls, await loadResults(d.kv, ctx.issueId, item.urls));
   const statusSaved = await d.jira
     .setProperty(ctx.issueKey, appConfig.statusProperty, { ...status, at: stored.checkedAt })

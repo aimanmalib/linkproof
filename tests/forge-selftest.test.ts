@@ -21,7 +21,7 @@ vi.mock("@forge/api", async () => {
   };
   return { fetch, default: {}, route: () => "" };
 });
-vi.mock("@forge/kvs", () => ({ kvs: {} }));
+vi.mock("@forge/kvs", () => ({ kvs: {}, WhereConditions: {} }));
 
 const { runCheck } = await import("../src/core/check");
 const { runSelftest } = await import("../src/core/selftest");

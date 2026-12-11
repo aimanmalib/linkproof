@@ -20,8 +20,11 @@ its status on the work item and to create fix sub-tasks only when you confirm) a
    styles) and, for each check, the reason and the fix.
 4. Click **Create fix tasks**. Linkproof lists the sub-tasks first (the count is in the table below); **Create … sub-task(s)**
    creates them. Ask again: none are added.
-5. Paste any public `https` link in **Try your own URL** and click **Add link**.
-6. Click **Remove sample** and confirm once. See [Remove](#remove) for what goes.
+5. Open **Linkproof** in the project's sidebar (under Apps). The project page lists every work item with campaign links, one row
+   per link with its last result; the filter shows only failing, warning, unchecked or passing links. Click a work item key to
+   go back to it.
+6. Paste any public `https` link in **Try your own URL** and click **Add link**.
+7. Click **Remove sample** and confirm once. See [Remove](#remove) for what goes.
 
 ## Numbers you should see
 
@@ -53,7 +56,7 @@ Not needed for the steps above. The Rovo agent questions are added here when the
 ## What the app creates on your site
 
 - App storage on your site: the links of each work item, the last result of each link, the campaign name and URL field you set,
-  and which fix sub-tasks it created.
+  which fix sub-tasks it created, and one short line per work item (each link's last result) for the project page.
 - The work item property `linkproof.status` (the lozenge value).
 - Sub-tasks labelled `linkproof`, only after you confirm.
 - Requests go only to the links you add (each redirect hop), their robots.txt and their preview image. Nothing on the checked page

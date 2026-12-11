@@ -17,6 +17,13 @@ export function memoryKv(): Kv & { data: Map<string, unknown> } {
     async delete(key: string) {
       data.delete(key);
     },
+    // Key order like Forge KVS; the cursor is the last key of the page.
+    async list<T>(prefix: string, limit: number, cursor?: string) {
+      const all = [...data.keys()].filter((k) => k.startsWith(prefix) && (cursor === undefined || k > cursor)).sort();
+      const page = all.slice(0, limit);
+      const entries = page.map((key) => ({ key, value: structuredClone(data.get(key)) as T }));
+      return { entries, cursor: all.length > limit ? page.at(-1) : undefined };
+    },
   };
 }
 
@@ -32,6 +39,11 @@ export interface FakeJira extends Jira {
   deleted: string[];
   /** Answer deleteIssue for these keys with this status instead of deleting. */
   deleteStatus?: Record<string, number>;
+  /** Work items Jira knows (id → key, summary, project); issuesInProject answers from these. */
+  issues: Record<string, { key: string; summary: string; projectId: string }>;
+  /** Make issuesInProject fail with this status. */
+  searchStatus?: number;
+  searches: string[][];
 }
 
 export function fakeJira(): FakeJira {
@@ -39,6 +51,8 @@ export function fakeJira(): FakeJira {
   const j: FakeJira = {
     created: [],
     deleted: [],
+    issues: { "10042": { key: "LP-1", summary: "Winter Flight launch", projectId: "10000" } },
+    searches: [],
     properties: new Map(),
     fields: {},
     async issueInfo() {
@@ -64,6 +78,14 @@ export function fakeJira(): FakeJira {
       const status = j.deleteStatus?.[issueKey];
       if (status) throw new JiraError(status, "deleteIssue");
       j.deleted.push(issueKey);
+    },
+    async issuesInProject(projectId, ids) {
+      if (j.searchStatus) throw new JiraError(j.searchStatus, "issuesInProject");
+      j.searches.push(ids);
+      return ids
+        .filter((id) => j.issues[id]?.projectId === projectId)
+        .map((id) => ({ id, key: j.issues[id]!.key, summary: j.issues[id]!.summary }))
+        .sort((a, b) => a.key.localeCompare(b.key, "en", { numeric: true }));
     },
   };
   return j;
