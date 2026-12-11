@@ -19,6 +19,10 @@ menyekat bot pratonton (RFC 9309), rantai ubah hala, kebersihan UTM. Projek kedu
 ## Gerbang
 - `bash scripts/gerbang-ujian.sh` = suite penuh (Depot CI). Di hos jalankan satu fail ujian sahaja.
 - Forge CLI = `npx forge` (devDependency). Kelayakan `~/ops/codegeist/forge.env` dalam shell larian sahaja; jangan cetak/log.
+- Bina = `npm run bina` (esbuild → `dist/*.cjs` + `static/*/build`, D10); CI = `scripts/semak-manifest.mjs`, bukan `forge lint`.
+- Deploy = `scripts/forge-deploy.sh <env>`; undur = `scripts/forge-undur.sh <env>`. Perubahan skop/egress/modul = versi major
+  (`--terima-major` + `forge install --upgrade`; production perlu admin tapak) — elak selepas pautan juri dikongsi (D16).
+- Proksi egress Forge menolak `http://`; `Response.url` = URL proksi (P0 §3, D11–D12).
 
 ## Larangan ringkas
 - Tiada LLM / kunci API berbayar; tiada pelaksanaan skrip halaman yang disemak; hanya `http(s)`; tolak IP literal + hos dalaman.

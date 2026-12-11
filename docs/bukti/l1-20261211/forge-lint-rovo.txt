@@ -1,0 +1,12 @@
+The linter checks the app code for known errors. Warnings are issues you should fix, but they won't stop the app code from building.
+Press Ctrl+C to cancel.
+
+/tmp/a05ms/tmp.1hYtnOEYR0/manifest.yml
+51:4    warning  Global URL usage detected for 'external.fetch.backend' permission in the manifest.yml file. We recommend using a more specific URL.  valid-permissions-required
+
+/tmp/a05ms/tmp.1hYtnOEYR0/manifest.yml
+0:0     warning  The "app.rovo" field is now required when using rovo:skill or rovo:mcp modules. Update your manifest before 5 Jan 2027 to avoid future deployment failures.  MANIFEST_INVALID_RULE
+
+⚠ 2 issues (0 errors, 2 warnings, 0 approvals)
+  Run forge lint --fix to automatically fix 0 errors and 1 warning.
+
