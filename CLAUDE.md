@@ -1,0 +1,28 @@
+# Linkproof — peraturan repo
+
+App Jira (Atlassian Forge) yang menyemak pautan kempen dari work item: kad pratonton, `noindex`/`X-Robots-Tag`, robots.txt yang
+menyekat bot pratonton (RFC 9309), rantai ubah hala, kebersihan UTM. Projek kedua entri Codegeist 2026; Cutoff ialah projek utama.
+
+## Baca dahulu
+- `NEXT.md` (satu langkah seterusnya) · `docs/PELAN-bina-projek-trek-linkproof-untuk-entri-p.md` (blok ⭐ + Kemajuan).
+- `docs/PRD-codegeist-2026.md` §6 + pindaan red team: DILULUSKAN pemilik, jangan sunting.
+- `docs/02-DECISIONS.md` sebelum menukar susun atur, pustaka atau modul Forge.
+
+## Susun atur
+- Akar = app Forge (`manifest.yml`, `src/` resolver, `static/` Custom UI). Node 22: `. ~/.nvm/nvm.sh; nvm use 22`.
+- `engine/` = semakan TS tulen, tiada import Forge; pengambil HTTP disuntik. Ujian di `tests/` (vitest).
+- `config/checks.json` = semua ambang + senarai (had masa, saiz badan, had ubah hala, ejen bot pratonton, kunci UTM). Kod membaca;
+  kod tidak menyimpan nilai.
+- `locales/{en,ms}.json` = teks app; `scripts/semak-i18n.mjs` memastikan kunci sama.
+- `site/` = laman kit (Next) dengan `/demo/` statik; konfigurasi `site/kit.config.json`, teks `site/messages/`.
+
+## Gerbang
+- `bash scripts/gerbang-ujian.sh` = suite penuh (Depot CI). Di hos jalankan satu fail ujian sahaja.
+- Forge CLI = `npx forge` (devDependency). Kelayakan `~/ops/codegeist/forge.env` dalam shell larian sahaja; jangan cetak/log.
+
+## Larangan ringkas
+- Tiada LLM / kunci API berbayar; tiada pelaksanaan skrip halaman yang disemak; hanya `http(s)`; tolak IP literal + hos dalaman.
+- Tiada logo atau nama dagang platform pihak ketiga dalam UI, tangkapan, video, dek. Halaman demo = kandungan fiksyen.
+- Tiada kod, nama, teks atau aset dikongsi dengan `~/cutoff`, `~/sunclaim`, `~/codegeist`.
+- Pustaka rujukan (openGraphScraper, metascraper, robots-parser, google/robotstxt) = corak dan kes ujian sahaja, ditulis sendiri.
+- Nama servis compose berawalan projek (`linkproof-web`), bukan `web`.

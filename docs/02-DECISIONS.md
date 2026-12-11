@@ -1,0 +1,15 @@
+# Rekod keputusan Linkproof
+
+Satu baris = satu keputusan. Keputusan baharu yang menindih yang lama = baris baharu dengan `Menindih: Dn`; baris lama tidak disunting.
+
+| ID | Tarikh | Keputusan | Sebab / sumber | Undur |
+|---|---|---|---|---|
+| D1 | 11 Dis 2026 | **Susun atur repo.** App Forge di akar (`manifest.yml`, `package.json`, `src/`, `static/`); enjin semakan TS tulen di `engine/` (pengambil HTTP disuntik, tiada import Forge); laman di `site/` dari rangka kit `~/kit-pemenang/mula/app` (`hackathon#D257`), kerana kit tidak boleh berkongsi `package.json` akar dengan Forge. Halaman demo statik = `site/public/demo/<nama>/`. Nama servis compose = `linkproof-web` (bukan `web`: alias global rangkaian `coolify`); label kontena `entri=2026-codegeist-2026`. | PELAN «Susun atur repo»; PRD §6, §15 | pindah `site/` ke repo lain tanpa menyentuh enjin |
+| D2 | 11 Dis 2026 | **Pintu sehala — stack:** Atlassian Forge (Custom UI + resolver Node), kerana peraturan acara mewajibkan app dibina atas Forge (PRD §1). | PRD §12 | tiada (peraturan acara) |
+| D3 | 11 Dis 2026 | **Pintu sehala — data:** URL + hasil semakan disimpan dalam storan Forge (KVS) di tapak pengguna; tiada pangkalan data sendiri, tiada data institusi atau pelanggan di hos kami. | PRD §12, §6 | `forge uninstall` membuang storan app |
+| D4 | 11 Dis 2026 | **Pintu sehala — mobile:** tiada app mudah alih; panel Jira dan laman sahaja. | PRD §12 | — |
+| D5 | 11 Dis 2026 | **Pintu sehala — bayaran:** tiada bayaran, tiada lesen berbayar, tiada kunci API berbayar. | PRD §12, §6 «Bukan skop» | — |
+| D6 | 11 Dis 2026 | **Pintu sehala — hosting:** app di Atlassian Forge; laman `linkproof.sasateguh.com` (halaman menunggu, `/demo/`, laman penuh) = kontena statik/Next di hos rumah melalui Traefik. | PRD §12 | `site/deploy/deploy.sh --rollback`; DNS `cf-dns.py undur` |
+| D7 | 11 Dis 2026 | **Pintu sehala — identiti:** akaun Atlassian pengguna (konteks Forge); laman tiada log masuk, hanya kuki pratonton bertoken sebelum `publicAt`. | PRD §12 | — |
+| D8 | 11 Dis 2026 | **Peta RT-Pn → potongan PELAN.** RT-P2 → D9 + J7 · RT-P3 → J1 · RT-P4 → L2, L2h · RT-P6 → J1(f), G · RT-P7 → J1(a) · RT-P8 → M0, J2 · RT-P9 → L5, W2, J3, J4, J8 · RT-P11 → L3, L5, J7. RT-P13 (dokumen dalaman di luar git) tidak dalam senarai terpakai PELAN ini; J5 memindah fail `dalaman:` ikut arahan `gilap` sebelum pintu awam. | PELAN «Sumber keputusan»; red team §7 | — |
+| D9 | 11 Dis 2026 | **Peruntukan bonus empat hantaran (RT-P2, lalai cadangan mesin):** Cutoff = TWG (sandaran Agents) · **Linkproof = Best Marketplace published app** (tiket semakan) · Sunclaim = Agents · Ratchet = MCP (sandaran Agents, titik semak Ahd 20 Dis 12:00 MYT). Sandaran Linkproof: MCP HANYA bila Ratchet TIDAK di MCP dan `rovo:mcp` hidup + dipanggil sekali dari klien MCP; selain itu Agents. Tarikh putus = **Isn 21 Dis 12:00 MYT** (J7). Dua app Forge dari kod sama (penyenaraian + salinan tanpa lesen untuk juri, forum 45952) dalam J2. | RT-P2; PRD §6 «Bonus» | J7 memilih anak tangga seterusnya bila tiket tiada |
