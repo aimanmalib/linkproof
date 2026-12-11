@@ -1,41 +1,50 @@
-# Screenshot the built P0 panel light + dark with a stub window.__bridge (stand-in for the Jira host).
-# Run: ~/ops/autopilot/bin/ujian-pelayar.sh python3 scripts/tangkap-panel.py static/panel/build  (after npm run bina)
-import os, sys, pathlib
+# Screenshots of the work item panel on the local preview (scripts/pratonton), Jira light + dark tokens, EN + BM.
+# Run: PRATONTON_PORT=4318 PRATONTON_SEED=checked node scripts/pratonton.mjs &   (after npm run bina)
+#      ~/ops/autopilot/bin/ujian-pelayar.sh python3 scripts/tangkap-panel.py http://127.0.0.1:4318 docs/bukti/l5
+# Prints, per shot, the page width check (scrollWidth <= clientWidth) so overflow is caught with the picture.
+import pathlib, sys, urllib.request
 from playwright.sync_api import sync_playwright
-build = pathlib.Path(sys.argv[1]).resolve()
-out = pathlib.Path(os.environ.get("AUTOPILOT_BUKTI_DIR", "/tmp/lp-tangkap"))
-# Token values the host injects on enableTheming (ADS light/dark), plus the host surface behind the iframe.
-TOK = {
- "light": {"--ds-text": "#172B4D", "--ds-text-subtle": "#44546F", "--ds-border-brand": "#0C66E4", "bg": "#FFFFFF"},
- "dark":  {"--ds-text": "#B6C2CF", "--ds-text-subtle": "#9FADBC", "--ds-border-brand": "#579DFF", "bg": "#22272B"},
-}
-STUB = """
-window.__bridge = { callBridge: async (name) => {
-  const m = window.__mode, t = window.__tok;
-  if (name === 'enableTheming') { const s = document.documentElement.style;
-    for (const [k,v] of Object.entries(t)) if (k.startsWith('--')) s.setProperty(k, v);
-    document.documentElement.dataset.colorMode = m; return; }
-  if (name === 'getContext') return { locale: window.__loc };
-  if (name === 'invoke') return { ok: true };
-  return undefined; } };
-"""
+
+base = sys.argv[1].rstrip("/")
+out = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else "/tmp/lp-tangkap")
+out.mkdir(parents=True, exist_ok=True)
+image = pathlib.Path(__file__).resolve().parent.parent.joinpath("site/public/demo/assets/winter-flight.png").read_bytes()
+
+# name, browser, viewport (None = iPhone 13), theme, locale, link to open, card style, open fix confirm
+SHOTS = [
+    ("panel-webkit-iphone13-light-en-good", "webkit", None, "light", "en_US", "good", "chat", False),
+    ("panel-webkit-iphone13-dark-en-good", "webkit", None, "dark", "en_US", "good", "chat", False),
+    ("panel-chromium-640-light-en-good-pro", "chromium", 640, "light", "en_US", "good", "Professional", False),
+    ("panel-chromium-640-dark-en-good-feed", "chromium", 640, "dark", "en_US", "good", "Social feed", False),
+    ("panel-chromium-640-light-ms-noimage", "chromium", 640, "light", "ms_MY", "no-image", "chat", False),
+    ("panel-chromium-640-dark-ms-badutm-fix", "chromium", 640, "dark", "ms_MY", "bad-utm", "chat", True),
+    ("panel-webkit-320-light-en-robots", "webkit", 320, "light", "en_US", "robots-blocked", "chat", False),
+]
 res = []
 with sync_playwright() as p:
-    for bname, bt in (("webkit", p.webkit), ("chromium", p.chromium)):
-        b = bt.launch()
-        for mode in ("light", "dark"):
-          for loc in ("en_US", "ms_MY"):
-            for osdark in (False, True):
-                pg = b.new_page(viewport={"width": 320, "height": 120}, color_scheme="dark" if osdark else "light")
-                pg.add_init_script(f"window.__mode={mode!r};window.__tok={TOK[mode]!r};window.__loc={loc!r};" + STUB)
-                pg.add_init_script(f"document.addEventListener('DOMContentLoaded',()=>document.body.style.background={TOK[mode]['bg']!r});")
-                pg.goto(build.joinpath("index.html").as_uri())
-                pg.wait_for_function("document.getElementById('status').dataset.state==='ready'", timeout=5000)
-                info = pg.evaluate("""() => { const e=document.getElementById('status'); const cs=getComputedStyle(e);
-                  return {color: cs.color, text: e.textContent, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth}; }""")
-                f = out / f"panel-{bname}-{mode}-{loc[:2]}{'-osdark' if osdark else ''}.png"
-                pg.screenshot(path=str(f))
-                res.append((f.name, info))
-                pg.close()
+    for name, bname, width, theme, loc, link, style, fix in SHOTS:
+        b = getattr(p, bname).launch()
+        opts = dict(p.devices["iPhone 13"]) if width is None else {"viewport": {"width": width, "height": 900}}
+        ctx = b.new_context(**opts)
+        pg = ctx.new_page()
+        pg.route("https://linkproof.sasateguh.com/demo/assets/**", lambda r: r.fulfill(body=image, content_type="image/png"))
+        urllib.request.urlopen(urllib.request.Request(f"{base}/__reset?seed=checked", method="POST")).read()
+        pg.goto(f"{base}/?theme={theme}&locale={loc}")
+        pg.wait_for_selector(".lp-link")
+        item = pg.locator(".lp-link").filter(has=pg.locator(f'[title*="/demo/{link}?"]'))
+        toggle = item.locator(".lp-link__toggle")
+        if toggle.get_attribute("aria-expanded") != "true":
+            toggle.click()
+        if style != "chat":
+            item.get_by_role("radio", name=style).click()
+        if fix:
+            pg.locator(".lp-fix .lp-btn").click()
+            pg.wait_for_selector(".lp-confirm")
+        pg.wait_for_timeout(400)
+        ok = pg.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
+        f = out / f"{name}.png"
+        pg.screenshot(path=str(f), full_page=True)
+        res.append((f.name, "no-overflow" if ok else "OVERFLOW"))
         b.close()
-for r in res: print(r)
+for r in res:
+    print(*r)

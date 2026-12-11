@@ -7,3 +7,5 @@ coverage/
 site/deploy/preview.token
 site/deploy/HISTORY.log
 static/*/build/
+test-results/
+playwright-report/
