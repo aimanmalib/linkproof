@@ -6,7 +6,28 @@ import { describe, expect, it } from "vitest";
 
 const src = path.resolve(__dirname, "..", "static", "panel", "src");
 const css = readFileSync(path.join(src, "panel.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-const main = readFileSync(path.join(src, "main.ts"), "utf8");
+// Strips // and /* */ comments while leaving string literals intact, so a comment that mentions the call
+// cannot satisfy the check (main.ts line 1 contains "locales/*.json", which a plain regex mistakes for a block comment).
+function stripComments(code: string): string {
+  let out = "";
+  for (let i = 0; i < code.length; i++) {
+    const c = code[i];
+    if (c === '"' || c === "'" || c === "`") {
+      let j = i + 1;
+      while (j < code.length && code[j] !== c) j += code[j] === "\\" ? 2 : 1;
+      out += code.slice(i, j + 1);
+      i = j;
+    } else if (c === "/" && code[i + 1] === "/") {
+      while (i < code.length && code[i] !== "\n") i++;
+      out += "\n";
+    } else if (c === "/" && code[i + 1] === "*") {
+      const end = code.indexOf("*/", i + 2);
+      i = end < 0 ? code.length : end + 1;
+    } else out += c;
+  }
+  return out;
+}
+const main = stripComments(readFileSync(path.join(src, "main.ts"), "utf8"));
 
 describe("panel theme", () => {
   it("does not switch theme on the OS colour scheme", () => {
@@ -20,6 +41,6 @@ describe("panel theme", () => {
   });
 
   it("enables Jira theming in the panel entry point", () => {
-    expect(main).toMatch(/view\.theme\.enable\(\)/);
+    expect(main).toMatch(/await\s+view\.theme\.enable\(\s*\)/);
   });
 });
