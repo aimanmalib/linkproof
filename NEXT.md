@@ -1,21 +1,19 @@
 # NEXT — Linkproof
 
-**Langkah seterusnya: L6 — contoh satu klik + «try your own URL» + `docs/JUDGES.md`** (PELAN baris L6). «Load sample» mengisi
-lima pautan `selftest.urls`/demo pada work item (resolver baharu dalam `src/core/`, dipapar dalam panel L5); «Remove sample» = SATU
-pengesahan + ringkasan apa dibuang (URL, hasil, sub-tugas contoh); medan «try your own URL»; `docs/JUDGES.md` dengan jadual
-«numbers you should see» DIJANA dari fail emas `tests/golden/` (satu sumber). e2e pratonton: Load → lima hasil → Remove.
-UI = baca skil reka dahulu; panel = token Jira (D17), bukan token laman.
+**Langkah seterusnya: L7 — halaman ringkasan semua pautan projek** (PELAN baris L7): `jira:projectPage` atau `jira:globalPage`
+(D-entri), jadual work item × URL × status, tapis ikut status, pautan ke work item; ujian komponen + e2e pratonton. UI = token Jira
+(D17), baca skil reka dahulu. Potong dahulu jika G belum ✅ pada Selasa 15 Dis 20:00 MYT (PRD §6).
 
 Keadaan:
-- L5 siap (D30–D34): panel React `static/panel/src/` atas resolver L4; kad pratonton dari `Report.preview`; pratonton tempatan
-  `npm run pratonton` (pengendali sebenar, D33); e2e `npm run e2e:panel` (dalam `scripts/gerbang-ujian.sh`); tangkapan
-  `docs/bukti/l5/` via `scripts/tangkap-panel.py`.
+- L6 siap (D35–D37): «Load sample» / «Remove sample» (satu pengesahan, sub-tugas contoh dipadam dalam Jira) + «Try your own URL»;
+  `docs/JUDGES.md` dengan blok angka dijana (`node scripts/judges-doc.mjs --write` selepas fail emas / `sample` / locales berubah).
+  Tangkapan `docs/bukti/l6/` via `scripts/tangkap-sampel.mjs`.
+- L5: panel React (D30–D34); pratonton `npm run pratonton` (benih `demo`/`checked` kini = «Load sample»); e2e `npm run e2e:panel`.
 - Versi major menunggu G: skop `read:jira-work` + `write:jira-work` + webtrigger `selftest` (L4) + `external.images: '*'` (L5) →
   `forge deploy -e development` + `forge install --upgrade` di `one-atlas-asus`, kemudian `curl` URL `forge webtrigger` → lima
-  baris `linkproof.selftest`. `forge lint` sebenar di G.
-- L3: tujuh semakan, fail emas `tests/golden/<id>.json`, `docs/CHECKS.md` dijana (`node scripts/checks-doc.mjs --write` selepas
-  ubah config/locales).
+  baris `linkproof.selftest` (kini dari `config/checks.json` `sample.urls`). `forge lint` sebenar di G. L6 tidak menambah skop.
+- G juga: ikut `docs/JUDGES.md` langkah 1–6 sekali di `one-atlas-asus` (butir wakil, kerana pelayar) dan sahkan angka jadual.
+- L3: tujuh semakan, fail emas `tests/golden/<id>.json`, `docs/CHECKS.md` dijana (`node scripts/checks-doc.mjs --write`).
 - Laman hidup `v0.1.0` (D23); pemantau cron `LINKPROOF-PANTAU`; semakan selepas suis = kerja barisan **#7297**.
-- Butir wakil terbuka: tangkapan panel P0 `k-fdf4ed9d` (sasaran Ahd 13 Dis 12:00 MYT). Ia BUKAN sekatan. Panel kini UI L5 (bukan
-  «hello»), tetapi hanya selepas versi major G dideploy.
+- Butir wakil terbuka: tangkapan panel P0 `k-fdf4ed9d` (sasaran Ahd 13 Dis 12:00 MYT). Ia BUKAN sekatan.
 - Sab 12 Dis 16:00 MYT: jika butir `k-4cae9954` entri kembar masih terbuka, rekod butir tetapan laluan pelayar sendiri (PRD §12).
