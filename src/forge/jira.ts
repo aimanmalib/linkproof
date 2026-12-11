@@ -51,5 +51,9 @@ export function forgeJira(requester: Requester = api.asUser()): Jira {
       await ok("fieldValue", res);
       return (await res.json()).fields?.[fieldId];
     },
+    async deleteIssue(issueKey) {
+      const res = await requester.requestJira(route`/rest/api/3/issue/${issueKey}`, { method: "DELETE", headers: json });
+      await ok("deleteIssue", res);
+    },
   };
 }

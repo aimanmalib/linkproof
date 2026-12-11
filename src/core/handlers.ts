@@ -8,7 +8,7 @@ import type { Deps, ItemContext } from "./ports";
 import { APPEARANCE, summarize, type StatusSummary } from "./status";
 import { keys, loadFix, loadLinks, loadResults, saveLinks, type ItemLinks, type ItemSettings, type StoredResult } from "./store";
 
-export type Fail = { ok: false; error: string; reason?: string };
+export type Fail = { ok: false; error: string; reason?: string; params?: Record<string, string | number> };
 export const fail = (error: string, reason?: string): Fail => (reason ? { ok: false, error, reason } : { ok: false, error });
 
 export interface ItemView {
@@ -17,9 +17,11 @@ export interface ItemView {
   settings: ItemSettings;
   status: StatusSummary & { appearance: string };
   fixTasks: number;
+  /** «Load sample» links are on this work item (L6), so the panel offers «Remove sample». */
+  sample: boolean;
 }
 
-async function view(d: Deps, ctx: ItemContext, links?: ItemLinks): Promise<ItemView> {
+export async function view(d: Deps, ctx: ItemContext, links?: ItemLinks): Promise<ItemView> {
   const item = links ?? (await loadLinks(d.kv, ctx.issueId));
   const [results, fix] = await Promise.all([loadResults(d.kv, ctx.issueId, item.urls), loadFix(d.kv, ctx.issueId)]);
   const status = summarize(item.urls, results);
@@ -29,6 +31,7 @@ async function view(d: Deps, ctx: ItemContext, links?: ItemLinks): Promise<ItemV
     settings: { campaign: item.campaign, urlField: item.urlField },
     status: { ...status, appearance: APPEARANCE[status.status] },
     fixTasks: Object.keys(fix).length,
+    sample: Boolean(item.sample),
   };
 }
 
@@ -70,7 +73,7 @@ export async function saveSettings(d: Deps, ctx: ItemContext, payload: { campaig
   if (campaign.length > appConfig.maxCampaignChars.value) return fail("campaign-too-long");
   if (urlField && !new RegExp(appConfig.fieldIdPattern).test(urlField)) return fail("field-invalid");
   const item = await loadLinks(d.kv, ctx.issueId);
-  const next: ItemLinks = { urls: item.urls, ...(campaign && { campaign }), ...(urlField && { urlField }) };
+  const next: ItemLinks = { urls: item.urls, ...(campaign && { campaign }), ...(urlField && { urlField }), ...(item.sample && { sample: item.sample }) };
   await saveLinks(d.kv, ctx.issueId, next);
   return view(d, ctx, next);
 }

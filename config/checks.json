@@ -61,7 +61,11 @@
     "locales": ["en", "ms"]
   },
   "selftest": {
-    "_note": "Development webtrigger only (removed before production, J2). Fixed list; the trigger takes no URL from the request.",
+    "_note": "Development webtrigger only (removed before production, J2). It checks the fixed list sample.urls; the trigger takes no URL from the request."
+  },
+  "sample": {
+    "_note": "«Load sample» (L6): five fictional demo campaign links, one per demo page, and the campaign name their UTM tags carry.",
+    "campaign": "winter-flight",
     "urls": [
       "https://linkproof.sasateguh.com/demo/good?utm_source=newsletter&utm_medium=email&utm_campaign=winter-flight",
       "https://linkproof.sasateguh.com/demo/no-image?utm_source=newsletter&utm_medium=email&utm_campaign=winter-flight",

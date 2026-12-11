@@ -29,12 +29,16 @@ export interface FakeJira extends Jira {
   parentIsSubtask?: boolean;
   noSubtaskType?: boolean;
   propertyStatus?: number;
+  deleted: string[];
+  /** Answer deleteIssue for these keys with this status instead of deleting. */
+  deleteStatus?: Record<string, number>;
 }
 
 export function fakeJira(): FakeJira {
   let calls = 0;
   const j: FakeJira = {
     created: [],
+    deleted: [],
     properties: new Map(),
     fields: {},
     async issueInfo() {
@@ -55,6 +59,11 @@ export function fakeJira(): FakeJira {
     },
     async fieldValue(_issueKey, fieldId) {
       return j.fields[fieldId];
+    },
+    async deleteIssue(issueKey) {
+      const status = j.deleteStatus?.[issueKey];
+      if (status) throw new JiraError(status, "deleteIssue");
+      j.deleted.push(issueKey);
     },
   };
   return j;

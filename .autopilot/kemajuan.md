@@ -1,0 +1,3 @@
+- L6 bermula 22:40 UTC. Backend «Load/Remove sample» + ujian siap (39 lulus).
+- Seterusnya: panel UI, e2e pratonton, docs/JUDGES.md dijana dari fail emas.
+- Halangan: tiada.

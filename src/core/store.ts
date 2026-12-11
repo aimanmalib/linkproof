@@ -13,8 +13,16 @@ export interface ItemSettings {
   /** Optional Jira field the links are read from (PRD §6 item 1). */
   urlField?: string;
 }
+/** What «Load sample» added, so «Remove sample» takes away exactly that and nothing the user added (L6). */
+export interface SampleMark {
+  /** Sample links that were not on the list before. */
+  urls: string[];
+  /** Campaign name set by the sample (only when the work item had none). */
+  campaign?: string;
+}
 export interface ItemLinks extends ItemSettings {
   urls: string[];
+  sample?: SampleMark;
 }
 export interface StoredResult {
   url: string;

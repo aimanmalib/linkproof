@@ -28,6 +28,8 @@ export interface Jira {
   createSubtask(task: NewSubtask): Promise<string>;
   setProperty(issueKey: string, property: string, value: unknown): Promise<void>;
   fieldValue(issueKey: string, fieldId: string): Promise<unknown>;
+  /** Deletes a work item (only sample fix sub-tasks Linkproof created, on «Remove sample»). */
+  deleteIssue(issueKey: string): Promise<void>;
 }
 
 export class JiraError extends Error {

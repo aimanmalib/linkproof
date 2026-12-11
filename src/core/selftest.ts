@@ -1,4 +1,4 @@
-// Development self-test (PELAN «Bukti hidup Forge»): checks the fixed demo URLs from config/checks.json `selftest.urls` with the
+// Development self-test (PELAN «Bukti hidup Forge»): checks the fixed demo URLs from config/checks.json `sample.urls` with the
 // SAME runCheck the panel resolver uses, and logs one line per URL (check ids + verdicts, no page content). It has no input:
 // the function takes no request, so the trigger cannot be used to fetch a URL of the caller's choice.
 import type { ChecksConfig, Fetcher } from "../../engine";

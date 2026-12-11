@@ -100,7 +100,8 @@ describe("Forge wiring", () => {
 
   it("defines every backend call the panel needs", () => {
     expect(Object.keys(definitions).sort()).toEqual(
-      ["addLink", "checkLink", "createFixTasks", "importFromField", "load", "previewFixTasks", "removeLink", "saveSettings"].sort(),
+      ["addLink", "checkLink", "createFixTasks", "importFromField", "load", "previewFixTasks", "removeLink", "saveSettings",
+        "loadSample", "previewRemoveSample", "removeSample"].sort(),
     );
   });
 

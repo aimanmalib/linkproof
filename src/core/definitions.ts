@@ -3,6 +3,7 @@
 import { createFixTasks, previewFixTasks } from "./fix-tasks";
 import { addLink, checkLink, importFromField, load, removeLink, saveSettings } from "./handlers";
 import type { Deps, ItemContext } from "./ports";
+import { loadSample, previewRemoveSample, removeSample } from "./sample";
 
 export type Handler = (d: Deps, ctx: ItemContext, payload: Record<string, unknown>) => Promise<unknown>;
 
@@ -15,4 +16,7 @@ export const definitions: Record<string, Handler> = {
   checkLink,
   previewFixTasks: (d, ctx) => previewFixTasks(d, ctx),
   createFixTasks,
+  loadSample: (d, ctx) => loadSample(d, ctx),
+  previewRemoveSample: (d, ctx) => previewRemoveSample(d, ctx),
+  removeSample,
 };
