@@ -1,10 +1,15 @@
 # NEXT — Linkproof
 
-**Langkah seterusnya: L7 — halaman ringkasan semua pautan projek** (PELAN baris L7): `jira:projectPage` atau `jira:globalPage`
-(D-entri), jadual work item × URL × status, tapis ikut status, pautan ke work item; ujian komponen + e2e pratonton. UI = token Jira
-(D17), baca skil reka dahulu. Potong dahulu jika G belum ✅ pada Selasa 15 Dis 20:00 MYT (PRD §6).
+**Langkah seterusnya: L8 — ejen Rovo «Linkproof»** (PELAN baris L8): `rovo:agent` + tindakan `check-link`, `campaign-status`,
+baca-sahaja, tiada Forge LLM dipanggil oleh app; soalan skrip (3) dalam `docs/JUDGES.md` bahagian pilihan; ujian pengendali
+tindakan (input → jawapan berstruktur). `campaign-status` boleh membaca indeks `idx:` L7 (D39). Potong jika G belum ✅ pada
+Selasa 15 Dis 20:00 MYT (PRD §6).
 
 Keadaan:
+- L7 siap (D39–D40): halaman projek `jira:projectPage` (`static/summary/`, fungsi `summary-resolver`), indeks KVS `idx:<issueId>`,
+  pratonton `/summary/`, e2e `tests/e2e/summary.spec.ts`, tangkapan `docs/bukti/l7/`. Tiada skop baharu. Di G: selepas
+  `forge deploy` + `install --upgrade`, rekod butir wakil «buka Linkproof dalam sidebar projek di `one-atlas-asus`, tangkap skrin»
+  (resolver halaman dari pelayar = butir wakil, bukan syarat ✅).
 - L6 siap (D35–D37): «Load sample» / «Remove sample» (satu pengesahan, sub-tugas contoh dipadam dalam Jira) + «Try your own URL»;
   `docs/JUDGES.md` dengan blok angka dijana (`node scripts/judges-doc.mjs --write` selepas fail emas / `sample` / locales berubah).
   Tangkapan `docs/bukti/l6/` via `scripts/tangkap-sampel.mjs`.
