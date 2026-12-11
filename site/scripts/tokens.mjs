@@ -100,7 +100,8 @@ export function build(tokens, config) {
     "}",
   ];
   // The favicon cannot read CSS variables, so it is generated from the same values.
-  const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="${c.background}"/><circle cx="12" cy="9" r="6" fill="${accent}"/><rect x="3" y="18" width="18" height="3" rx="1.5" fill="${c.text}"/></svg>\n`;
+  // The mark: a link preview card (image band on top, outline) with the check stamp on its corner.
+  const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="${c.background}"/><rect x="3" y="4.5" width="15" height="14" rx="2.5" fill="none" stroke="${c.text}" stroke-width="2"/><path d="M3 7a2.5 2.5 0 0 1 2.5-2.5h10A2.5 2.5 0 0 1 18 7v4H3z" fill="${c.text}"/><circle cx="18" cy="17.5" r="4.5" fill="${accent}" stroke="${c.background}" stroke-width="1.5"/></svg>\n`;
   return { css: lines.join("\n") + "\n", icon, checks };
 }
 

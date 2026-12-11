@@ -93,9 +93,9 @@ test("animation moves transform and opacity only", () => {
 
 test("robots.txt does not hide the share card or the icons from preview bots", () => {
   // `Disallow: /og` is a PREFIX: it also blocks /og.png, and chat apps then show no preview.
-  const robots = readFileSync(join(root, "app/robots.ts"), "utf8");
+  const robots = readFileSync(join(root, "lib/robots-rules.ts"), "utf8");
   const disallowed = [...robots.matchAll(/disallow:\s*\[([^\]]*)\]/g)].flatMap((m) => [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]));
-  assert.ok(disallowed.length > 0, "robots.ts lists what it disallows");
+  assert.ok(disallowed.length > 0, "robots-rules.ts lists what it disallows");
   for (const asset of ["/og.png", "/icon.svg", "/apple-icon.png", "/fonts/"]) {
     for (const prefix of disallowed) assert.ok(!asset.startsWith(prefix), `Disallow: ${prefix} blocks ${asset}`);
   }

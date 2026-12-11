@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linkproof demo pages</title>
+  <meta name="description" content="Five fictional campaign pages, each with one deliberate defect, used to demonstrate Linkproof.">
+  <link rel="stylesheet" href="/demo/assets/demo.css">
+</head>
+<body>
+  <main>
+    <h1>Linkproof demo pages</h1>
+    <p>Five fictional campaign pages. Each one has exactly one deliberate defect for Linkproof to find.</p>
+    <ul class="list">
+      <li><a href="/demo/good"><code>/demo/good</code></a> every check passes</li>
+      <li><a href="/demo/no-image"><code>/demo/no-image</code></a> missing og:image</li>
+      <li><a href="/demo/noindex"><code>/demo/noindex</code></a> meta robots noindex + X-Robots-Tag: noindex</li>
+      <li><a href="/demo/robots-blocked"><code>/demo/robots-blocked</code></a> robots.txt blocks preview bots from this path only</li>
+      <li><a href="/demo/bad-utm"><code>/demo/bad-utm</code></a> campaign link with misspelled + upper-case UTM keys and no utm_medium</li>
+    </ul>
+  </main>
+</body>
+</html>

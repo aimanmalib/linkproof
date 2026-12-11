@@ -1,0 +1,17 @@
+/* Fictional brand «Marrowby Kites» for the Linkproof demo fixtures. Deliberately its own palette, not Linkproof's. */
+:root { --sea: #12343b; --sand: #f6efe3; --sun: #e8a33d; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--sand); color: var(--sea); font: 1.0625rem/1.6 Georgia, "Times New Roman", serif; }
+.bar { padding: 1rem 1.25rem; border-bottom: 2px solid var(--sea); }
+.brand { font: 700 1.125rem/1 system-ui, sans-serif; letter-spacing: -0.01em; }
+main { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+.hero { display: block; width: 100%; height: auto; border-radius: 0.75rem; }
+h1 { font-size: clamp(1.75rem, 6vw, 2.5rem); line-height: 1.15; margin: 1.5rem 0 0.75rem; text-wrap: balance; }
+.cta { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; border-radius: 999px;
+  background: var(--sea); color: var(--sand); font: 600 1rem/1 system-ui, sans-serif; text-decoration: none; }
+.cta:focus-visible, a:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+.list { padding: 0; list-style: none; }
+.list li { padding: 0.75rem 0; border-top: 1px solid color-mix(in srgb, var(--sea) 25%, transparent); overflow-wrap: anywhere; }
+.list a { display: inline-flex; min-height: 2.75rem; align-items: center; margin-right: 0.5rem; color: var(--sea); }
+footer { max-width: 42rem; margin: 0 auto; padding: 0 1.25rem 2rem; font-size: 0.875rem; }
+code { font-family: ui-monospace, monospace; font-size: 0.9em; }

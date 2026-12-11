@@ -1,0 +1,13 @@
+{
+  "_note": "The five fixture pages the Jira app checks (public/demo/<id>/index.html). Each page has exactly one defect; ids are part of the public URLs. previewBots = User-agent tokens of link-preview crawlers that robots.txt blocks from the robots-blocked page only.",
+  "base": "/demo",
+  "pages": [
+    { "id": "good", "defect": "none" },
+    { "id": "no-image", "defect": "missing og:image" },
+    { "id": "noindex", "defect": "meta robots noindex + X-Robots-Tag: noindex" },
+    { "id": "robots-blocked", "defect": "robots.txt blocks preview bots from this path only" },
+    { "id": "bad-utm", "defect": "campaign link with misspelled + upper-case UTM keys and no utm_medium" }
+  ],
+  "image": "/demo/assets/winter-flight.png",
+  "previewBots": ["facebookexternalhit", "Twitterbot", "LinkedInBot", "Slackbot", "WhatsApp", "TelegramBot", "Discordbot"]
+}
