@@ -1,4 +1,4 @@
 # Kemajuan L3 (sesi cloud)
-- Siap: config/checks.json + modul enjin (guard, http rantai, html, image-size, robots RFC 9309, utm, semakan halaman, og:image, runner). tsc bersih.
-- Sedang: ujian unit + fail emas lima halaman demo, locales reason/fix, docs/CHECKS.md dijana.
+- Siap: enjin semakan (7 semakan), config/checks.json, teks EN/BM, 108 ujian lulus, fail emas lima demo, docs/CHECKS.md dijana.
+- Sabotaj 13 perubahan = semua merah (docs/bukti/l3/sabotaj.txt). PELAN L3 ✅, NEXT = L4.
 - Halangan: tiada.

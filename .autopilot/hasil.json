@@ -1,0 +1,18 @@
+{
+  "status": "SIAP",
+  "potongan": "L3 enjin semakan",
+  "tugasan": "b6d786f95fc1",
+  "komit": [
+    "5bbbb25",
+    "a06a597",
+    "e587f55",
+    "5a03caf"
+  ],
+  "deploy": [],
+  "ringkasan": "Enjin semakan pautan siap: tujuh semakan (status halaman, tajuk dan keterangan, imej pratonton, jenis kad, noindex, robots.txt bot pratonton, UTM) dengan teks Inggeris dan Melayu. Lima halaman demo memberi hasil tepat yang dijangka dan 108 ujian lulus.",
+  "sebab": "",
+  "gambar": [],
+  "skil_reka": [],
+  "skil_reka_sebab": "Potongan ini tidak menyentuh fail UI (enjin TypeScript, config, locales JSON, ujian dan dokumen sahaja).",
+  "susulan_sebab": "Tiada item L3 ditangguhkan; ambang «had platform» sengaja dilabel lalai (D25) kerana tiada dokumen platform dipetik, dan L4 sudah baris ⬜ dalam PELAN."
+}
