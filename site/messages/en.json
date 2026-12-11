@@ -211,5 +211,52 @@
     "title": "This page does not exist.",
     "lead": "The link may be old, or mistyped.",
     "home": "Go to the start"
+  },
+  "launch": {
+    "metaTitle": "{name}: check campaign links before they ship",
+    "metaDescription": "A Jira app for marketing teams. It shows the preview card people will see and catches a forgotten noindex, a robots.txt that turns preview bots away, long redirect chains and broken UTM tags. Opens {date}.",
+    "title": "Check every campaign link before it ships.",
+    "lead": "{name} is a Jira app for marketing teams. Paste the links on a launch ticket and see the preview card people will get, plus anything that will quietly break it.",
+    "opens": "Opens {date}",
+    "trySample": "Open the sample pages",
+    "cardCaption": "The card for {path}, read from the page itself",
+    "chatFrom": "Campaign team",
+    "chatText": "Winter Flight goes live tomorrow:",
+    "checksLabel": "What {name} checked",
+    "pass": "pass",
+    "fail": "fail",
+    "checks": {
+      "image": "Share image is set",
+      "text": "Title and description are set",
+      "index": "Search engines may index it",
+      "robots": "Preview bots may read it",
+      "utm": "Campaign tags are clean"
+    },
+    "demoTitle": "Five sample pages, one defect each",
+    "demoLead": "The app's sample button checks these pages. They are open now: see what it will find.",
+    "demo": {
+      "good": "Every check passes.",
+      "no-image": "No share image, so the card shows as bare text.",
+      "noindex": "Hidden from search by a noindex tag and header left over from staging.",
+      "robots-blocked": "Its robots.txt turns preview bots away from this one page.",
+      "bad-utm": "Campaign tags misspelled, in capitals, and missing the medium."
+    },
+    "when": {
+      "title": "Launching {day}",
+      "body": "The full site opens on {date}, with the install link, a short video and the source code."
+    },
+    "forge": {
+      "title": "Built on Atlassian Forge",
+      "body": "{name} runs inside Jira on Atlassian's own cloud platform. It reads a page the way a link-preview bot does: it never runs the page's scripts, fetches https addresses only, and refuses private and internal hosts."
+    },
+    "who": {
+      "title": "Who it is for",
+      "body": "Marketing and launch teams who plan campaigns in Jira and have shipped a link with no image, a page still hidden from search, or a tag that split their reports in two."
+    },
+    "source": {
+      "title": "Source and licence",
+      "body": "MIT licence. The code goes public with the full site, together with a notice for every third-party package it uses."
+    },
+    "footer": "Built for {event}. The sample pages are fictional."
   }
 }

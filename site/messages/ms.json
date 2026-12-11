@@ -211,5 +211,52 @@
     "title": "Halaman ini tidak wujud.",
     "lead": "Pautan mungkin lama, atau tersilap taip.",
     "home": "Pergi ke permulaan"
+  },
+  "launch": {
+    "metaTitle": "{name}: semak pautan kempen sebelum dikongsi",
+    "metaDescription": "App Jira untuk pasukan pemasaran. Ia menunjukkan kad pratonton yang orang akan nampak dan menangkap noindex yang terlupa, robots.txt yang menghalau bot pratonton, rantai ubah hala yang panjang dan tag UTM yang rosak. Dibuka {date}.",
+    "title": "Semak setiap pautan kempen sebelum ia dikongsi.",
+    "lead": "{name} ialah app Jira untuk pasukan pemasaran. Tampal pautan pada tiket pelancaran dan lihat kad pratonton yang orang akan dapat, berserta apa sahaja yang akan merosakkannya secara senyap.",
+    "opens": "Dibuka {date}",
+    "trySample": "Buka halaman contoh",
+    "cardCaption": "Kad untuk {path}, dibaca dari halaman itu sendiri",
+    "chatFrom": "Pasukan kempen",
+    "chatText": "Winter Flight dilancar esok:",
+    "checksLabel": "Apa yang {name} semak",
+    "pass": "lulus",
+    "fail": "gagal",
+    "checks": {
+      "image": "Imej kongsi ada",
+      "text": "Tajuk dan keterangan ada",
+      "index": "Enjin carian boleh mengindeksnya",
+      "robots": "Bot pratonton boleh membacanya",
+      "utm": "Tag kempen bersih"
+    },
+    "demoTitle": "Lima halaman contoh, satu cacat setiap satu",
+    "demoLead": "Butang contoh dalam app menyemak halaman ini. Ia sudah dibuka: lihat apa yang akan ditemuinya.",
+    "demo": {
+      "good": "Semua semakan lulus.",
+      "no-image": "Tiada imej kongsi, jadi kad tampil sebagai teks kosong.",
+      "noindex": "Tersorok dari carian oleh tag dan pengepala noindex yang tertinggal dari staging.",
+      "robots-blocked": "robots.txt halaman ini menghalau bot pratonton dari halaman ini sahaja.",
+      "bad-utm": "Tag kempen salah eja, berhuruf besar, dan tiada medium."
+    },
+    "when": {
+      "title": "Dilancar {day}",
+      "body": "Laman penuh dibuka pada {date}, dengan pautan pasang, video pendek dan kod sumber."
+    },
+    "forge": {
+      "title": "Dibina atas Atlassian Forge",
+      "body": "{name} berjalan di dalam Jira atas platform awan Atlassian sendiri. Ia membaca halaman seperti bot pratonton pautan: tidak pernah menjalankan skrip halaman, hanya mengambil alamat https, dan menolak hos peribadi dan dalaman."
+    },
+    "who": {
+      "title": "Untuk siapa",
+      "body": "Pasukan pemasaran dan pelancaran yang merancang kempen dalam Jira dan pernah berkongsi pautan tanpa imej, halaman yang masih tersorok dari carian, atau tag yang membelah laporan mereka kepada dua."
+    },
+    "source": {
+      "title": "Kod sumber dan lesen",
+      "body": "Lesen MIT. Kod diterbitkan bersama laman penuh, berserta notis bagi setiap pakej pihak ketiga yang dipakainya."
+    },
+    "footer": "Dibina untuk {event}. Halaman contoh adalah rekaan."
   }
 }

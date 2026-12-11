@@ -19,6 +19,10 @@ main() {
   . "$ROOT/deploy/site.env"
   : "${SITE_ID:?site.env: SITE_ID}" "${SITE_URL:?site.env: SITE_URL}"
   export SITE_ID
+  # Preview token for the full site before site.publicAt (D18): a 0600 file ignored by git; no file = no preview.
+  PREVIEW_TOKEN=""
+  [ -f "$ROOT/deploy/preview.token" ] && PREVIEW_TOKEN=$(tr -d '[:space:]' < "$ROOT/deploy/preview.token")
+  export PREVIEW_TOKEN
   local COMPOSE="$ROOT/deploy/compose.yaml" CUR="$ROOT/deploy/CURRENT_TAG" PREV="$ROOT/deploy/PREVIOUS_TAG"
   local HIST="$ROOT/deploy/HISTORY.log" LOCK="$ROOT/deploy/.deploy.lock"
   local SITE=${SITE_URL%/} HOST=${SITE_URL#https://} CTR="$SITE_ID-web" RID="entri-$SITE_ID"

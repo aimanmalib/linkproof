@@ -16,6 +16,8 @@ export const config = kit as {
   accent: string;
   radius: number;
   currencySymbol: string;
+  /** Launch switch (lib/launch.ts): the waiting page is public until publicAt; dates are shown in timeZone. */
+  site: { publicAt: string; previewCookieDays: number; timeZone: string };
 };
 
 /** Public address. KIT_URL overrides kit.config.json for local checks and previews; production reads the file. */
