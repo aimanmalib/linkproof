@@ -1,0 +1,164 @@
+{
+  "input": "https://linkproof.sasateguh.com/demo/bad-utm?utm_sorce=newsletter&UTM_Campaign=Winter-Flight",
+  "url": "https://linkproof.sasateguh.com/demo/bad-utm?utm_sorce=newsletter&UTM_Campaign=Winter-Flight",
+  "finalUrl": "https://linkproof.sasateguh.com/demo/bad-utm?utm_sorce=newsletter&UTM_Campaign=Winter-Flight",
+  "chain": [
+    {
+      "url": "https://linkproof.sasateguh.com/demo/bad-utm?utm_sorce=newsletter&UTM_Campaign=Winter-Flight",
+      "status": 200
+    }
+  ],
+  "complete": true,
+  "results": [
+    {
+      "id": "http-status",
+      "verdict": "pass",
+      "reason": "reason.http-status.ok",
+      "findings": [
+        {
+          "verdict": "pass",
+          "code": "http-status.ok",
+          "params": {
+            "status": 200,
+            "hops": 0
+          }
+        }
+      ],
+      "params": {
+        "status": 200,
+        "hops": 0
+      }
+    },
+    {
+      "id": "og-text",
+      "verdict": "pass",
+      "reason": "reason.og-text.ok",
+      "findings": [
+        {
+          "verdict": "pass",
+          "code": "og-text.ok",
+          "params": {
+            "title": "Winter Flight: kites built for the monsoon wind"
+          }
+        }
+      ],
+      "params": {
+        "title": "Winter Flight: kites built for the monsoon wind"
+      }
+    },
+    {
+      "id": "og-image",
+      "verdict": "pass",
+      "reason": "reason.og-image.ok",
+      "findings": [
+        {
+          "verdict": "pass",
+          "code": "og-image.ok",
+          "params": {
+            "url": "https://linkproof.sasateguh.com/demo/assets/winter-flight.png",
+            "width": 1200,
+            "height": 630,
+            "bytes": 61475
+          }
+        }
+      ],
+      "params": {
+        "url": "https://linkproof.sasateguh.com/demo/assets/winter-flight.png",
+        "width": 1200,
+        "height": 630,
+        "bytes": 61475
+      }
+    },
+    {
+      "id": "twitter-card",
+      "verdict": "pass",
+      "reason": "reason.twitter-card.ok",
+      "findings": [
+        {
+          "verdict": "pass",
+          "code": "twitter-card.ok",
+          "params": {
+            "card": "summary_large_image"
+          }
+        }
+      ],
+      "params": {
+        "card": "summary_large_image"
+      }
+    },
+    {
+      "id": "noindex",
+      "verdict": "pass",
+      "reason": "reason.noindex.ok",
+      "findings": [
+        {
+          "verdict": "pass",
+          "code": "noindex.ok"
+        }
+      ]
+    },
+    {
+      "id": "robots-preview",
+      "verdict": "pass",
+      "reason": "reason.robots-preview.ok",
+      "findings": [
+        {
+          "verdict": "pass",
+          "code": "robots-preview.ok",
+          "params": {
+            "count": 7,
+            "path": "/demo/bad-utm?utm_sorce=newsletter&UTM_Campaign=Winter-Flight"
+          }
+        }
+      ],
+      "params": {
+        "count": 7,
+        "path": "/demo/bad-utm?utm_sorce=newsletter&UTM_Campaign=Winter-Flight"
+      }
+    },
+    {
+      "id": "utm",
+      "verdict": "fail",
+      "reason": "reason.utm.misspelled",
+      "findings": [
+        {
+          "verdict": "fail",
+          "code": "utm.misspelled",
+          "params": {
+            "key": "utm_sorce",
+            "expected": "utm_source"
+          }
+        },
+        {
+          "verdict": "fail",
+          "code": "utm.uppercase-key",
+          "params": {
+            "key": "UTM_Campaign",
+            "expected": "utm_campaign"
+          }
+        },
+        {
+          "verdict": "warn",
+          "code": "utm.uppercase-value",
+          "params": {
+            "key": "UTM_Campaign",
+            "value": "Winter-Flight"
+          }
+        },
+        {
+          "verdict": "fail",
+          "code": "utm.missing",
+          "params": {
+            "key": "utm_medium"
+          }
+        }
+      ],
+      "fix": "fix.utm.misspelled",
+      "params": {
+        "key": "utm_sorce",
+        "expected": "utm_source"
+      }
+    }
+  ],
+  "verdict": "fail"
+}

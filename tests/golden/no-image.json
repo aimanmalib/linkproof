@@ -1,0 +1,121 @@
+{
+  "input": "https://linkproof.sasateguh.com/demo/no-image?utm_source=newsletter&utm_medium=email&utm_campaign=winter-flight",
+  "url": "https://linkproof.sasateguh.com/demo/no-image?utm_source=newsletter&utm_medium=email&utm_campaign=winter-flight",
+  "finalUrl": "https://linkproof.sasateguh.com/demo/no-image?utm_source=newsletter&utm_medium=email&utm_campaign=winter-flight",
+  "chain": [
+    {
+      "url": "https://linkproof.sasateguh.com/demo/no-image?utm_source=newsletter&utm_medium=email&utm_campaign=winter-flight",
+      "status": 200
+    }
+  ],
+  "complete": true,
+  "results": [
+    {
+      "id": "http-status",
+      "verdict": "pass",
+      "reason": "reason.http-status.ok",
+      "findings": [
+        {
+          "verdict": "pass",
+          "code": "http-status.ok",
+          "params": {
+            "status": 200,
+            "hops": 0
+          }
+        }
+      ],
+      "params": {
+        "status": 200,
+        "hops": 0
+      }
+    },
+    {
+      "id": "og-text",
+      "verdict": "pass",
+      "reason": "reason.og-text.ok",
+      "findings": [
+        {
+          "verdict": "pass",
+          "code": "og-text.ok",
+          "params": {
+            "title": "Winter Flight: kites built for the monsoon wind"
+          }
+        }
+      ],
+      "params": {
+        "title": "Winter Flight: kites built for the monsoon wind"
+      }
+    },
+    {
+      "id": "og-image",
+      "verdict": "fail",
+      "reason": "reason.og-image.missing",
+      "findings": [
+        {
+          "verdict": "fail",
+          "code": "og-image.missing"
+        }
+      ],
+      "fix": "fix.og-image.missing"
+    },
+    {
+      "id": "twitter-card",
+      "verdict": "pass",
+      "reason": "reason.twitter-card.ok",
+      "findings": [
+        {
+          "verdict": "pass",
+          "code": "twitter-card.ok",
+          "params": {
+            "card": "summary"
+          }
+        }
+      ],
+      "params": {
+        "card": "summary"
+      }
+    },
+    {
+      "id": "noindex",
+      "verdict": "pass",
+      "reason": "reason.noindex.ok",
+      "findings": [
+        {
+          "verdict": "pass",
+          "code": "noindex.ok"
+        }
+      ]
+    },
+    {
+      "id": "robots-preview",
+      "verdict": "pass",
+      "reason": "reason.robots-preview.ok",
+      "findings": [
+        {
+          "verdict": "pass",
+          "code": "robots-preview.ok",
+          "params": {
+            "count": 7,
+            "path": "/demo/no-image?utm_source=newsletter&utm_medium=email&utm_campaign=winter-flight"
+          }
+        }
+      ],
+      "params": {
+        "count": 7,
+        "path": "/demo/no-image?utm_source=newsletter&utm_medium=email&utm_campaign=winter-flight"
+      }
+    },
+    {
+      "id": "utm",
+      "verdict": "pass",
+      "reason": "reason.utm.ok",
+      "findings": [
+        {
+          "verdict": "pass",
+          "code": "utm.ok"
+        }
+      ]
+    }
+  ],
+  "verdict": "fail"
+}
