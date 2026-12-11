@@ -13,6 +13,8 @@ menyekat bot pratonton (RFC 9309), rantai ubah hala, kebersihan UTM. Projek kedu
 - `engine/` = semakan TS tulen, tiada import Forge; pengambil HTTP disuntik. Ujian di `tests/` (vitest).
 - `config/checks.json` = semua ambang + senarai (had masa, saiz badan, had ubah hala, ejen bot pratonton, kunci UTM). Kod membaca;
   kod tidak menyimpan nilai.
+- Ubah `config/checks.json` atau `locales/en.json` → `node scripts/checks-doc.mjs --write` (`docs/CHECKS.md` basi = ujian merah);
+  fail emas `tests/golden/` dikemas dengan `npx vitest run tests/engine-demo.test.ts -u` + baca diff.
 - `locales/{en,ms}.json` = teks app; `scripts/semak-i18n.mjs` memastikan kunci sama.
 - `site/` = laman kit (Next) dengan `/demo/` statik; konfigurasi `site/kit.config.json`, teks `site/messages/`.
 
