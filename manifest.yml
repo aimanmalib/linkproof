@@ -1,0 +1,34 @@
+# Linkproof (Forge app, Jira). P0 manifest: work item panel + resolver; the P0 egress probe webtrigger is removed again in L1.
+modules:
+  jira:issuePanel:
+    - key: linkproof-panel
+      resource: panel
+      resolver:
+        function: resolver
+      title: Linkproof
+      icon: resource:panel;icon.svg
+  webtrigger:
+    - key: p0-probe
+      function: p0-probe-fn
+  function:
+    - key: resolver
+      handler: resolver.handler
+    - key: p0-probe-fn
+      handler: p0-probe.run
+resources:
+  - key: panel
+    path: static/panel/build
+permissions:
+  scopes:
+    - storage:app
+  external:
+    fetch:
+      backend:
+        - address: '*'
+app:
+  runtime:
+    name: nodejs22.x
+  package:
+    bundler: manual@2026
+    path: dist
+  id: ari:cloud:ecosystem::app/bb68df2b-974f-4c15-90fd-6b73471858ca

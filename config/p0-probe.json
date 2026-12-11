@@ -1,0 +1,13 @@
+{
+  "_note": "P0 egress probe (PELAN L1). Fixed targets only: the webtrigger takes no input URL. Removed with the probe module in L1.",
+  "bodyCapBytes": 2097152,
+  "targets": [
+    { "id": "page", "url": "https://ruangvr.sasateguh.com/", "redirect": "follow" },
+    { "id": "http-manual", "url": "http://ruangvr.sasateguh.com/", "redirect": "manual" },
+    { "id": "http-follow", "url": "http://ruangvr.sasateguh.com/", "redirect": "follow" },
+    { "id": "https-301-manual", "url": "https://www.sasateguh.com/", "redirect": "manual" },
+    { "id": "https-301-follow", "url": "https://www.sasateguh.com/", "redirect": "follow" },
+    { "id": "robots", "url": "https://ruangvr.sasateguh.com/robots.txt", "redirect": "manual" },
+    { "id": "ua-echo", "url": "https://httpbin.org/headers", "redirect": "manual", "headers": { "User-Agent": "LinkproofProbe/0.1 (+https://linkproof.sasateguh.com)" }, "keepBody": true }
+  ]
+}

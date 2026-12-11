@@ -1,0 +1,7 @@
+/* P0 placeholder; the full panel design lands in L3. Colours from the owner's tokens. */
+:root { --lp-text: #181818; --lp-muted: #5c5a55; --lp-accent: #ff2f00; --lp-border: #e3e1db; }
+@media (prefers-color-scheme: dark) { :root { --lp-text: #fafafa; --lp-muted: #b4b2ad; --lp-border: #282c2c; } }
+body { margin: 0; font: 14px/1.45 Figtree, system-ui, sans-serif; color: var(--lp-text); }
+.lp-panel { padding: 8px 0; border-left: 3px solid var(--lp-accent); padding-left: 12px; }
+.lp-status { margin: 0; overflow-wrap: anywhere; }
+.lp-status[data-state="checking"] { color: var(--lp-muted); }

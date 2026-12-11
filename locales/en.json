@@ -1,3 +1,6 @@
 {
-  "app.name": "Linkproof"
+  "app.name": "Linkproof",
+  "panel.p0.ready": "Linkproof is installed on this work item.",
+  "panel.p0.checking": "Connecting…",
+  "panel.p0.failed": "The app could not reach its backend. Reload the work item to try again."
 }

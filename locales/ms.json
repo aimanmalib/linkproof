@@ -1,3 +1,6 @@
 {
-  "app.name": "Linkproof"
+  "app.name": "Linkproof",
+  "panel.p0.ready": "Linkproof sudah dipasang pada work item ini.",
+  "panel.p0.checking": "Menyambung…",
+  "panel.p0.failed": "App tidak dapat menghubungi bahagian belakangnya. Muat semula work item untuk cuba lagi."
 }

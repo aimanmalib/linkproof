@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Full test gate (Depot CI runs this; on the shared host run single tests instead).
-#   root:  npm ci · tsc --noEmit · vitest · i18n · forge lint (when manifest.yml exists)
+#   root:  npm ci · tsc --noEmit · vitest · i18n · bina + semak-manifest (offline) · forge lint (only with Forge credentials, D10)
 #   site/: npm ci · npm test · npm run build · Playwright WebKit + Chromium e2e
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -11,8 +11,12 @@ step "root: npm ci";       npm ci --no-audit --no-fund
 step "root: typecheck";    npx tsc --noEmit
 step "root: vitest";       npx vitest run
 step "root: i18n";         node scripts/semak-i18n.mjs locales
-if [ -f manifest.yml ]; then
+step "root: bina";         npm run --silent bina
+step "root: manifest";     node scripts/semak-manifest.mjs
+if [ -n "${FORGE_API_TOKEN:-}" ]; then
   step "root: forge lint"; npx forge lint
+else
+  step "root: forge lint skipped (no Forge credentials in this shell; offline manifest check ran above)"
 fi
 
 cd site
