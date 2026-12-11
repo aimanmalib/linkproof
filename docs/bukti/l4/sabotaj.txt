@@ -1,0 +1,16 @@
+# L4 sabotaj (11 Dis 2026, sesi cloud): salinan sementara repo, satu perubahan setiap kali, ujian tests/forge-{handlers,fix-tasks,selftest}.test.ts
+# MERAH = ujian menangkap perubahan itu. Baris 'selftest import swap' asal hanyalah langkah pembantu (tambah import sahaja, tiada perubahan tingkah laku) dan diganti baris terakhir.
+MERAH | selftest calls engine directly | 2 failed | 26 passed (28)
+MERAH | fetcher follows redirects | 2 failed | 26 passed (28)
+MERAH | fetcher ignores proxy error | 1 failed | 27 passed (28)
+MERAH | fix tasks no confirm | 1 failed | 27 passed (28)
+MERAH | fix tasks not idempotent | 2 failed | 26 passed (28)
+MERAH | fix map saved only at end | 1 failed | 27 passed (28)
+MERAH | check any URL | 1 failed | 27 passed (28)
+MERAH | add without guard | 2 failed | 26 passed (28)
+MERAH | issue from payload | 1 failed | 27 passed (28)
+MERAH | no campaign passed | 1 failed | 27 passed (28)
+MERAH | property failure throws | 1 failed | 27 passed (28)
+MERAH | selftest list from request | 1 failed | 27 passed (28)
+MERAH | remove keeps result | 1 failed | 27 passed (28)
+MERAH | selftest memanggil checkUrl enjin terus (import sah, tiada ralat runtime) | 2 failed | 6 passed (8) | same runCheck as the panel; webtrigger ignores any URL

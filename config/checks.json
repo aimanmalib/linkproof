@@ -47,5 +47,25 @@
       "utm_name": "utm_campaign"
     },
     "maxEditDistance": { "value": 2, "source": "default" }
+  },
+  "app": {
+    "maxLinksPerItem": { "value": 20, "source": "default" },
+    "maxUrlChars": { "value": 2048, "source": "default" },
+    "maxCampaignChars": { "value": 120, "source": "default" },
+    "maxSummaryChars": { "value": 255, "source": "default" },
+    "statusProperty": "linkproof.status",
+    "fixTaskLabels": ["linkproof"],
+    "fieldIdPattern": "^(customfield_[0-9]{1,10}|description|environment)$",
+    "locales": ["en", "ms"]
+  },
+  "selftest": {
+    "_note": "Development webtrigger only (removed before production, J2). Fixed list; the trigger takes no URL from the request.",
+    "urls": [
+      "https://linkproof.sasateguh.com/demo/good?utm_source=newsletter&utm_medium=email&utm_campaign=winter-flight",
+      "https://linkproof.sasateguh.com/demo/no-image?utm_source=newsletter&utm_medium=email&utm_campaign=winter-flight",
+      "https://linkproof.sasateguh.com/demo/noindex?utm_source=newsletter&utm_medium=email&utm_campaign=winter-flight",
+      "https://linkproof.sasateguh.com/demo/robots-blocked?utm_source=newsletter&utm_medium=email&utm_campaign=winter-flight",
+      "https://linkproof.sasateguh.com/demo/bad-utm?utm_sorce=newsletter&UTM_Campaign=Winter-Flight"
+    ]
   }
 }

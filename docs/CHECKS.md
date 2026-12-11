@@ -21,6 +21,10 @@ names are refused, every redirect hop is checked again, and nothing on the page 
 | `image.largeHeight` | 630 | default threshold, configurable |
 | `robots.maxBytes` | 512000 | default threshold, configurable |
 | `utm.maxEditDistance` | 2 | default threshold, configurable |
+| `app.maxLinksPerItem` | 20 | default threshold, configurable |
+| `app.maxUrlChars` | 2048 | default threshold, configurable |
+| `app.maxCampaignChars` | 120 | default threshold, configurable |
+| `app.maxSummaryChars` | 255 | default threshold, configurable |
 
 ## Lists
 
