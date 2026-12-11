@@ -1,0 +1,218 @@
+[
+ {
+  "laluan": "/",
+  "muka": "iphone13",
+  "skema": "light",
+  "sw": 390,
+  "cw": 390,
+  "ok": true,
+  "fail": "root-iphone13-light.png"
+ },
+ {
+  "laluan": "/demo",
+  "muka": "iphone13",
+  "skema": "light",
+  "sw": 390,
+  "cw": 390,
+  "ok": true,
+  "fail": "demo-iphone13-light.png"
+ },
+ {
+  "laluan": "/demo/good",
+  "muka": "iphone13",
+  "skema": "light",
+  "sw": 390,
+  "cw": 390,
+  "ok": true,
+  "fail": "demo-good-iphone13-light.png"
+ },
+ {
+  "laluan": "/demo/robots-blocked",
+  "muka": "iphone13",
+  "skema": "light",
+  "sw": 390,
+  "cw": 390,
+  "ok": true,
+  "fail": "demo-robots-blocked-iphone13-light.png"
+ },
+ {
+  "laluan": "/",
+  "muka": "iphone13",
+  "skema": "dark",
+  "sw": 390,
+  "cw": 390,
+  "ok": true,
+  "fail": "root-iphone13-dark.png"
+ },
+ {
+  "laluan": "/demo",
+  "muka": "iphone13",
+  "skema": "dark",
+  "sw": 390,
+  "cw": 390,
+  "ok": true,
+  "fail": "demo-iphone13-dark.png"
+ },
+ {
+  "laluan": "/demo/good",
+  "muka": "iphone13",
+  "skema": "dark",
+  "sw": 390,
+  "cw": 390,
+  "ok": true,
+  "fail": "demo-good-iphone13-dark.png"
+ },
+ {
+  "laluan": "/demo/robots-blocked",
+  "muka": "iphone13",
+  "skema": "dark",
+  "sw": 390,
+  "cw": 390,
+  "ok": true,
+  "fail": "demo-robots-blocked-iphone13-dark.png"
+ },
+ {
+  "laluan": "/",
+  "muka": "w320",
+  "skema": "light",
+  "sw": 320,
+  "cw": 320,
+  "ok": true,
+  "fail": "root-w320-light.png"
+ },
+ {
+  "laluan": "/demo",
+  "muka": "w320",
+  "skema": "light",
+  "sw": 320,
+  "cw": 320,
+  "ok": true,
+  "fail": "demo-w320-light.png"
+ },
+ {
+  "laluan": "/demo/good",
+  "muka": "w320",
+  "skema": "light",
+  "sw": 320,
+  "cw": 320,
+  "ok": true,
+  "fail": "demo-good-w320-light.png"
+ },
+ {
+  "laluan": "/demo/robots-blocked",
+  "muka": "w320",
+  "skema": "light",
+  "sw": 320,
+  "cw": 320,
+  "ok": true,
+  "fail": "demo-robots-blocked-w320-light.png"
+ },
+ {
+  "laluan": "/",
+  "muka": "w320",
+  "skema": "dark",
+  "sw": 320,
+  "cw": 320,
+  "ok": true,
+  "fail": "root-w320-dark.png"
+ },
+ {
+  "laluan": "/demo",
+  "muka": "w320",
+  "skema": "dark",
+  "sw": 320,
+  "cw": 320,
+  "ok": true,
+  "fail": "demo-w320-dark.png"
+ },
+ {
+  "laluan": "/demo/good",
+  "muka": "w320",
+  "skema": "dark",
+  "sw": 320,
+  "cw": 320,
+  "ok": true,
+  "fail": "demo-good-w320-dark.png"
+ },
+ {
+  "laluan": "/demo/robots-blocked",
+  "muka": "w320",
+  "skema": "dark",
+  "sw": 320,
+  "cw": 320,
+  "ok": true,
+  "fail": "demo-robots-blocked-w320-dark.png"
+ },
+ {
+  "laluan": "/",
+  "muka": "desktop",
+  "skema": "light",
+  "sw": 1440,
+  "cw": 1440,
+  "ok": true,
+  "fail": "root-desktop-light.png"
+ },
+ {
+  "laluan": "/demo",
+  "muka": "desktop",
+  "skema": "light",
+  "sw": 1440,
+  "cw": 1440,
+  "ok": true,
+  "fail": "demo-desktop-light.png"
+ },
+ {
+  "laluan": "/demo/good",
+  "muka": "desktop",
+  "skema": "light",
+  "sw": 1440,
+  "cw": 1440,
+  "ok": true,
+  "fail": "demo-good-desktop-light.png"
+ },
+ {
+  "laluan": "/demo/robots-blocked",
+  "muka": "desktop",
+  "skema": "light",
+  "sw": 1440,
+  "cw": 1440,
+  "ok": true,
+  "fail": "demo-robots-blocked-desktop-light.png"
+ },
+ {
+  "laluan": "/",
+  "muka": "desktop",
+  "skema": "dark",
+  "sw": 1440,
+  "cw": 1440,
+  "ok": true,
+  "fail": "root-desktop-dark.png"
+ },
+ {
+  "laluan": "/demo",
+  "muka": "desktop",
+  "skema": "dark",
+  "sw": 1440,
+  "cw": 1440,
+  "ok": true,
+  "fail": "demo-desktop-dark.png"
+ },
+ {
+  "laluan": "/demo/good",
+  "muka": "desktop",
+  "skema": "dark",
+  "sw": 1440,
+  "cw": 1440,
+  "ok": true,
+  "fail": "demo-good-desktop-dark.png"
+ },
+ {
+  "laluan": "/demo/robots-blocked",
+  "muka": "desktop",
+  "skema": "dark",
+  "sw": 1440,
+  "cw": 1440,
+  "ok": true,
+  "fail": "demo-robots-blocked-desktop-dark.png"
+ }
+]
