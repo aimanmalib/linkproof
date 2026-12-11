@@ -1,0 +1,60 @@
+**Site needed: Jira only. Rovo is optional and not needed for any step below.**
+
+# Linkproof: guide for judges (about 10 minutes)
+
+Linkproof checks the campaign links on a Jira work item before launch: the share card people will see, `noindex` and
+`X-Robots-Tag`, robots.txt rules that block preview bots, the redirect chain, and UTM tags. The sample below uses five fictional
+demo pages, one for each kind of problem.
+
+## Install
+
+Open the install link on the submission page, choose your Jira site and accept. The app asks to read and write work items (to keep
+its status on the work item and to create fix sub-tasks only when you confirm) and to fetch public web pages (the links you check).
+
+## Steps
+
+1. Open a task or story in any project (not a sub-task: fix tasks are created as its sub-tasks). Click **Linkproof** under the work
+   item title; the panel opens on the work item.
+2. Click **Load sample**. The sample links are added and checked at once; the work item shows the status lozenge.
+3. Compare the results with the table below. Open a failing link to see the share card drawn from the page's own tags (three card
+   styles) and, for each check, the reason and the fix.
+4. Click **Create fix tasks**. Linkproof lists the sub-tasks first (the count is in the table below); **Create … sub-task(s)**
+   creates them. Ask again: none are added.
+5. Paste any public `https` link in **Try your own URL** and click **Add link**.
+6. Click **Remove sample** and confirm once. See [Remove](#remove) for what goes.
+
+## Numbers you should see
+
+<!-- numbers:start (scripts/judges-doc.mjs --write; do not edit by hand) -->
+| Sample link | Result | Checks passed | What it catches |
+|---|---|---|---|
+| `/demo/good` | Pass | 7 of 7 | — |
+| `/demo/no-image` | Fail | 6 of 7 | Preview image (Fail) |
+| `/demo/noindex` | Fail | 6 of 7 | Search indexing (Fail) |
+| `/demo/robots-blocked` | Fail | 6 of 7 | robots.txt and preview bots (Fail) |
+| `/demo/bad-utm` | Fail | 6 of 7 | UTM tags (Fail) |
+
+Work item after the checks: **Fix before launch**, 5 of 5 links checked, 4 failing.
+«Create fix tasks» offers **4** sub-tasks, one per failing check; asking again creates none.
+Your own link: answered within 10 s (default limit, configurable), or a clear error.
+<!-- numbers:end -->
+
+## Optional: Rovo
+
+Not needed for the steps above. The Rovo agent questions are added here when the agent ships.
+
+## Remove
+
+- **Remove sample** asks once and lists what goes: the five sample links and their stored results, the fix sub-tasks Linkproof made
+  for them (deleted in Jira, as you), and the campaign name the sample set. Links you added yourself stay. If Jira does not let you
+  delete a sub-task, Linkproof names it and removes nothing else, so you can delete it by hand and run **Remove sample** again.
+- To remove the app: Jira settings → Apps → Manage apps → Linkproof → Uninstall.
+
+## What the app creates on your site
+
+- App storage on your site: the links of each work item, the last result of each link, the campaign name and URL field you set,
+  and which fix sub-tasks it created.
+- The work item property `linkproof.status` (the lozenge value).
+- Sub-tasks labelled `linkproof`, only after you confirm.
+- Requests go only to the links you add (each redirect hop), their robots.txt and their preview image. Nothing on the checked page
+  is run, only `http(s)` links are fetched, and IP addresses and internal host names are refused.

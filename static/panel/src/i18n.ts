@@ -21,8 +21,8 @@ export function useWhen(): (iso: string) => string {
   };
 }
 
-/** Error answer → one sentence: `error.<code>`, plus the engine reason for a link that cannot be checked. */
-export function errorText(t: T, fail: { error: string; reason?: string }): string {
-  const head = t(`error.${fail.error}`);
+/** Error answer → one sentence: `error.<code>` (with its params), plus the engine reason for a link that cannot be checked. */
+export function errorText(t: T, fail: { error: string; reason?: string; params?: Record<string, string | number> }): string {
+  const head = t(`error.${fail.error}`, fail.params);
   return fail.reason ? `${head} ${t(fail.reason)}` : head;
 }

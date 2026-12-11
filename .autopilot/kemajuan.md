@@ -1,3 +1,3 @@
-- L6 bermula 22:40 UTC. Backend «Load/Remove sample» + ujian siap (39 lulus).
-- Seterusnya: panel UI, e2e pratonton, docs/JUDGES.md dijana dari fail emas.
-- Halangan: tiada.
+- L6: backend + panel «Load/Remove sample» + «Try your own URL» + docs/JUDGES.md (dijana) siap; 172 ujian unit + 16 e2e Chromium lulus.
+- Sedang: D35–D37, PELAN ✅, NEXT, hasil.json.
+- Halangan: tiada (WebKit tiada dalam sesi cloud; Depot menjalankannya).

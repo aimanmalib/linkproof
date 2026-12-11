@@ -6,7 +6,7 @@ import { readFile } from "node:fs/promises";
 import { createServer, type IncomingMessage } from "node:http";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { selftestUrls } from "../../src/core/app-config";
+import { sample } from "../../src/core/app-config";
 import { definitions } from "../../src/core/definitions";
 import type { Deps, ItemContext } from "../../src/core/ports";
 import { demoRoutes } from "../../tests/helpers/demo-site";
@@ -24,13 +24,12 @@ let deps: Deps;
 const ctx = (locale = "en_US"): ItemContext => ({ ...ITEM, locale });
 const run = (name: string, payload: Record<string, unknown> = {}, locale?: string) => definitions[name]!(deps, ctx(locale), payload);
 
-/** empty = no links · demo = the five demo campaign links + campaign name, unchecked · checked = the same, checked. */
+/** empty = no links · demo = «Load sample» (five demo campaign links + campaign name), unchecked · checked = the same, checked. */
 async function reset(seed: string) {
   deps = { kv: memoryKv(), jira: fakeJira(), fetcher: fakeWeb(routes) };
   if (seed === "empty") return;
-  await run("saveSettings", { campaign: "winter-flight", urlField: "" });
-  for (const url of selftestUrls) await run("addLink", { url });
-  if (seed === "checked") for (const url of selftestUrls) await run("checkLink", { url });
+  await run("loadSample");
+  if (seed === "checked") for (const url of sample.urls) await run("checkLink", { url });
 }
 
 const body = async (req: IncomingMessage) => {

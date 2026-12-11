@@ -90,6 +90,35 @@ test("fix tasks: preview, confirm, and no duplicates when asked again", async ({
   await expect(page.locator(".lp-confirm")).toHaveCount(0);
 });
 
+test("sample: Load gives five results, own URL beside them, Remove takes away exactly the sample in one step", async ({ page }) => {
+  await open(page, "empty");
+  await expect(page.getByLabel("Campaign link")).toBeVisible();
+  await page.getByRole("button", { name: "Load sample" }).click();
+  await expect(page.locator(".lp-link")).toHaveCount(5);
+  await expect(page.locator(".lp-head__count")).toHaveText("5 of 5 links checked", { timeout: 20_000 });
+  await expect(page.locator(".lp-link[data-verdict]")).toHaveCount(5);
+  await expect(link(page, "good")).toHaveAttribute("data-verdict", "pass");
+  const own = page.getByLabel("Try your own URL");
+  await own.fill("https://linkproof.sasateguh.com/demo/good");
+  await page.getByRole("button", { name: "Add link" }).click();
+  await expect(page.locator(".lp-link")).toHaveCount(6);
+  await page.getByRole("button", { name: "Create fix tasks" }).click();
+  await page.locator(".lp-fix .lp-confirm").getByRole("button", { name: /^Create \d+ sub-task/ }).click();
+  await expect(page.locator(".lp-fix .lp-notice")).toContainText("Created LP-101");
+  await page.getByRole("button", { name: "Remove sample" }).click();
+  const confirm = page.locator(".lp-sample .lp-confirm");
+  await expect(confirm.locator("h3")).toHaveText("Remove the sample from this work item?");
+  await expect(confirm).toContainText("5 sample link(s) and 5 stored result(s)");
+  await expect(confirm).toContainText("Sample fix sub-tasks, deleted from Jira: LP-101");
+  await expect(confirm).toContainText("Campaign name winter-flight");
+  await confirm.getByRole("button", { name: "Remove sample" }).click();
+  await expect(page.locator(".lp-sample .lp-notice")).toContainText("Sample removed: 5 link(s), 5 result(s)");
+  await expect(page.locator(".lp-link")).toHaveCount(1);
+  await expect(page.locator(".lp-link")).toHaveAttribute("data-verdict", "fail");
+  await expect(page.getByRole("button", { name: "Load sample" })).toBeVisible();
+  expect(await noOverflow(page)).toBe(true);
+});
+
 test("Malay text from the Jira locale, dark theme tokens, no sideways scroll", async ({ page }) => {
   await open(page, "checked", "theme=dark&locale=ms_MY");
   await expect(page.locator("html")).toHaveAttribute("lang", "ms");

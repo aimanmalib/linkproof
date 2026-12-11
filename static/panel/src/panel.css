@@ -187,7 +187,7 @@ p { margin: 0; }
 }
 
 /* Fix tasks (inline confirm) */
-.lp-fix { display: grid; gap: 8px; justify-items: start; }
+.lp-fix, .lp-sample { display: grid; gap: 8px; justify-items: start; }
 .lp-confirm {
   display: grid; gap: 10px; width: 100%; padding: 12px; border-radius: 6px;
   border: 1px solid var(--ds-border, #091E4224); background: var(--ds-surface-raised, #FFFFFF);

@@ -81,6 +81,7 @@ describe("remove sample", () => {
     const r = await removeSample(d, ctx, { confirm: true });
     expect(r).toMatchObject({ ok: true, sample: false, settings: {}, links: [{ url: own }], removed: { urls: 5, results: 5, campaign: sample.campaign } });
     expect(r.ok && "removed" in r && r.removed.tasks).toEqual(keysMade);
+    expect(r.ok && r.settings).toEqual({});
     expect(d.jira.deleted).toEqual(keysMade);
     for (const u of sample.urls) expect(d.kv.data.has(keys.result(ctx.issueId, u))).toBe(false);
     expect(d.kv.data.get(keys.fix(ctx.issueId))).toEqual({});

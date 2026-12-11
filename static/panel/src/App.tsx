@@ -3,12 +3,13 @@
 // app.panelConcurrentChecks at a time; links without a result are checked when the panel opens.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { appConfig } from "../../../src/core/app-config";
-import { call, isFail, type FixPreview, type ItemView } from "./api";
+import { call, isFail, type FixPreview, type ItemView, type SamplePlan } from "./api";
 import { AddLink } from "./components/AddLink";
 import { FixTasks } from "./components/FixTasks";
 import { Header } from "./components/Header";
 import { LinkItem } from "./components/LinkItem";
 import type { CardStyle } from "./components/PreviewCards";
+import { Sample } from "./components/Sample";
 import { Settings } from "./components/Settings";
 import { errorText, useT } from "./i18n";
 import { runLimited } from "./model";
@@ -26,6 +27,8 @@ export function App() {
   const [fixNotice, setFixNotice] = useState<string>();
   const [settingsMsg, setSettingsMsg] = useState<{ notice?: string; error?: string }>({});
   const [statusNote, setStatusNote] = useState<string>();
+  const [samplePlan, setSamplePlan] = useState<SamplePlan>();
+  const [sampleMsg, setSampleMsg] = useState<{ notice?: string; error?: string }>({});
   const viewRef = useRef(view);
   viewRef.current = view;
 
@@ -123,6 +126,41 @@ export function App() {
     await checkMany(fresh);
   };
 
+  const loadSample = async () => {
+    setBusy(true);
+    setSampleMsg({});
+    const a = await call("loadSample", {});
+    setBusy(false);
+    if (isFail(a)) return setSampleMsg({ error: errorText(t, a) });
+    setView(a);
+    setPlan(undefined);
+    setOpen(a.links.find((l) => !l.result)?.url);
+    setSampleMsg({ notice: t("panel.sample.loaded", { added: a.added }) });
+    await checkMany(a.links.filter((l) => !l.result).map((l) => l.url));
+  };
+
+  const previewRemoveSample = async () => {
+    setBusy(true);
+    setSampleMsg({});
+    const a = await call("previewRemoveSample", {});
+    setBusy(false);
+    if (isFail(a)) return setSampleMsg({ error: errorText(t, a) });
+    setSamplePlan(a);
+  };
+
+  const removeSample = async () => {
+    setBusy(true);
+    const a = await call("removeSample", { confirm: true });
+    setBusy(false);
+    setSamplePlan(undefined);
+    if (isFail(a)) return setSampleMsg({ error: errorText(t, a) });
+    const { urls, results, tasks } = a.removed;
+    setView(a);
+    setPlan(undefined);
+    setFixNotice(undefined);
+    setSampleMsg({ notice: t("panel.sample.removed", { links: urls, results, tasks: tasks.length }) });
+  };
+
   if (fatal) return <p className="lp-error" role="alert">{fatal}</p>;
   if (!view) return <p className="lp-muted" role="status">{t("panel.loading")}</p>;
   const anyChecking = checking.size > 0;
@@ -142,7 +180,10 @@ export function App() {
           ))}
         </ul>
       )}
-      {!full && <AddLink onAdd={add} disabled={busy} />}
+      <Sample loaded={view.sample} plan={samplePlan} busy={busy || anyChecking} notice={sampleMsg.notice} error={sampleMsg.error}
+        onLoad={() => void loadSample()} onPreviewRemove={() => void previewRemoveSample()} onConfirmRemove={() => void removeSample()}
+        onCancel={() => setSamplePlan(undefined)} />
+      {!full && <AddLink onAdd={add} disabled={busy} label={t(view.sample ? "panel.add.labelTry" : "panel.add.label")} />}
       {view.status.failing > 0 && (
         <FixTasks plan={plan} busy={busy || anyChecking} notice={fixNotice} onPreview={previewFix} onConfirm={confirmFix}
           onCancel={() => setPlan(undefined)} />

@@ -30,6 +30,15 @@ export interface FixCreated {
   skipped: number;
 }
 export type Imported = ItemView & { added: number; skipped: number };
+export type SampleLoaded = ItemView & { added: number };
+export interface SamplePlan {
+  ok: true;
+  urls: string[];
+  results: number;
+  tasks: string[];
+  campaign?: string;
+}
+export type SampleRemoved = ItemView & { removed: { urls: number; results: number; tasks: string[]; campaign?: string } };
 
 interface Calls {
   load: [Record<string, never>, ItemView];
@@ -40,6 +49,9 @@ interface Calls {
   checkLink: [{ url: string }, CheckAnswer];
   previewFixTasks: [Record<string, never>, FixPreview];
   createFixTasks: [{ confirm: true }, FixCreated];
+  loadSample: [Record<string, never>, SampleLoaded];
+  previewRemoveSample: [Record<string, never>, SamplePlan];
+  removeSample: [{ confirm: true }, SampleRemoved];
 }
 
 export async function call<K extends keyof Calls>(name: K, payload: Calls[K][0]): Promise<Calls[K][1] | Fail> {
