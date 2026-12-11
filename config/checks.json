@@ -1,0 +1,51 @@
+{
+  "_note": "Every threshold and list the check engine uses (engine/config.ts reads this file; code holds no values). source = 'default' means «default threshold, configurable»; a value labelled as a platform limit must quote the platform's own document in docs/SOURCES.md. docs/CHECKS.md is generated from this file: node scripts/checks-doc.mjs --write.",
+  "fetch": {
+    "timeoutMs": { "value": 10000, "source": "default" },
+    "maxBodyBytes": { "value": 2097152, "source": "default" },
+    "maxRedirects": { "value": 5, "source": "default" },
+    "userAgent": "Linkproof/0.1 (+https://linkproof.sasateguh.com; link preview check)",
+    "accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5"
+  },
+  "guard": {
+    "schemes": ["http:", "https:"],
+    "blockedHosts": ["localhost", "localhost.localdomain", "metadata.google.internal"],
+    "blockedSuffixes": [".localhost", ".local", ".internal", ".intranet", ".lan", ".home.arpa", ".corp", ".private"],
+    "requireDot": true
+  },
+  "text": {
+    "titleMaxChars": { "value": 90, "source": "default" },
+    "descriptionMaxChars": { "value": 200, "source": "default" }
+  },
+  "image": {
+    "maxBytes": { "value": 5242880, "source": "default" },
+    "minWidth": { "value": 200, "source": "default" },
+    "minHeight": { "value": 200, "source": "default" },
+    "largeWidth": { "value": 1200, "source": "default" },
+    "largeHeight": { "value": 630, "source": "default" },
+    "types": ["image/png", "image/jpeg", "image/gif", "image/webp"]
+  },
+  "twitter": {
+    "cards": ["summary", "summary_large_image", "app", "player"]
+  },
+  "robots": {
+    "maxBytes": { "value": 512000, "source": "default" },
+    "previewBots": ["facebookexternalhit", "Twitterbot", "LinkedInBot", "Slackbot", "WhatsApp", "TelegramBot", "Discordbot"]
+  },
+  "noindex": {
+    "directives": ["noindex", "none"]
+  },
+  "utm": {
+    "required": ["utm_source", "utm_medium", "utm_campaign"],
+    "known": ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id"],
+    "misspellings": {
+      "utm_src": "utm_source",
+      "utm_sorce": "utm_source",
+      "utm_med": "utm_medium",
+      "utm_camp": "utm_campaign",
+      "utm_cmp": "utm_campaign",
+      "utm_name": "utm_campaign"
+    },
+    "maxEditDistance": { "value": 2, "source": "default" }
+  }
+}
