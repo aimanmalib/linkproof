@@ -1,4 +1,5 @@
 // P0 panel: calls the "hello" resolver once and shows a localized status. Strings come from locales/*.json.
+// Colours follow the Jira theme: view.theme.enable() loads the --ds-* tokens that panel.css reads.
 import { invoke, view } from "@forge/bridge";
 import en from "../../../locales/en.json";
 import ms from "../../../locales/ms.json";
@@ -9,6 +10,9 @@ const pick = (locale: string | undefined): Strings => (locale?.toLowerCase().sta
 async function main() {
   const el = document.getElementById("status");
   if (!el) return;
+  try {
+    await view.theme.enable();
+  } catch { /* fallbacks in panel.css keep the light theme readable */ }
   let t: Strings = en;
   try {
     const ctx = await view.getContext();
