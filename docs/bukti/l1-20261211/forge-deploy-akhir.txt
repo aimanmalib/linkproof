@@ -1,0 +1,4 @@
+bina: 1 functions -> dist/, 1 panel(s) -> static/*/build
+semak-manifest: ok (1 functions, 1 resources)
+✔ Deployed
+forge-deploy: development = 71ed35f; rollback target = 9f84e37
