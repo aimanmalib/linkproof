@@ -1,9 +1,12 @@
 # NEXT — Linkproof
 
-**Langkah seterusnya:** **J5** (PELAN baris J5): README akar EN (+ `README.ms.md`) — ayat Impact dari `docs/TEST-RESULTS.md`
-«Real pages», pautan dek `docs/deck.pdf`, video, panduan juri; lulus `semak_hantar` item README. Kemudian J7, J6b (pusingan 2, Isn 21 Dis).
-J3b bila `k-81a4c941` ditutup (Jum 18 Dis). J6c (pendekkan huraian laman) bersama deploy laman `v0.2.x` seterusnya; J4s (salinan
-dek di laman + `slides`) dalam deploy laman SELEPAS suis Sel 22 Dis 04:00 MYT.
+**Langkah seterusnya:** **J7** (PELAN baris J7): `docs/SUBMISSION.md` + medan item Linkproof ikut PRD §9; About memakai ayat Impact
+`docs/TEST-RESULTS.md` «Real pages» (sama dengan README). Kemudian J6b (pusingan 2, Isn 21 Dis), J5p di pintu awam (tag `v1.0.0`, nota dalaman,
+pautan video kepala README). J3b bila `k-81a4c941` ditutup (Jum 18 Dis). J6c (huraian laman + buang lookbehind `guide.tsx`) bersama deploy laman
+`v0.2.x` seterusnya; J4s (salinan dek di laman + `slides`) dalam deploy laman SELEPAS suis Sel 22 Dis 04:00 MYT.
+
+J5 ✅ (12 Dis, D63): `README.md` + `README.ms.md` + fail komuniti; `cd ~/gilap && python3 -m gilap readme ~/linkproof` LULUS ⚠3; ubah angka korpus
+= kemas ayat README (ujian `tests/readme.test.ts` merah bila basi).
 
 J4 ✅ (12 Dis, D62): dek akhir 12 slaid `docs/deck.pdf` (sha `5a31010…`, `deck/JANA.json`); `semak.py` LULUS, `gilap sumbang --gaya`
 lulus, `tests/deck.test.ts` mengunci sha + kriteria + angka korpus. Ubah dek = `python3 -P -E ~/hackathon/pakej dek ~/linkproof` +
@@ -49,8 +52,8 @@ Butir wakil terbuka (bukan sekatan):
 Keadaan lain:
 - **RT-P6 legasi:** status entri masih `minat` (belum `masuk`) → ulang dalam setiap potongan J; `legasi semak` teks awam
   menunggu ciptaan `hk-2026-codegeist-2026-linkproof` didaftar.
-- `semak_hantar` baki: README (J5), `youtube[]` (`k-bd6f96f7`).
-- Undur: J4 = revert komit J4 (D62); J3 = revert komit J3 (D59); Forge dev `scripts/forge-undur.sh development` (→ tag `forge-development-sebelum`; R2 = buang modul D57); production `scripts/forge-undur.sh production` (→ `f7b9061`, D58); laman
+- `semak_hantar` baki: `youtube[]` (`k-bd6f96f7`); README ⚠ P10 (pautan video kepala, J5p).
+- Undur: J5 = revert komit J5 (D63); J4 = revert komit J4 (D62); J3 = revert komit J3 (D59); Forge dev `scripts/forge-undur.sh development` (→ tag `forge-development-sebelum`; R2 = buang modul D57); production `scripts/forge-undur.sh production` (→ `f7b9061`, D58); laman
   `site/deploy/deploy.sh --rollback` (→ v0.2.0).
 - Pemantau cron `LINKPROOF-PANTAU`; semakan selepas suis = kerja barisan **#7297**.
 - Sab 12 Dis 16:00 MYT: jika butir `k-4cae9954` entri kembar masih terbuka, rekod butir tetapan laluan pelayar sendiri (PRD §12).
