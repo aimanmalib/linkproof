@@ -9,7 +9,7 @@ import { LangToggle } from "@/components/kit/lang-toggle";
 const linkClass = "inline-flex min-h-touch min-w-touch items-center font-semibold underline-offset-4 hover:underline";
 
 /**
- * The event strip: what this build is, what is simulated, and the three things a judge looks for (slides, video, source).
+ * The event strip: what this build is, what the checker can read, and the three things a judge looks for (slides, video, source).
  * Links appear only when set in kit.config.json. They leave the site, so they do not compete with the one primary action.
  * Not sticky, no glass.
  */
@@ -42,11 +42,11 @@ export async function SiteHeader() {
         <Logo />
       </Link>
       <nav className="flex items-center gap-5 text-sm">
-        <Link href="/try" prefetch={false} className={`${linkClass} max-md:hidden`}>
-          {t("hero.primary")}
-        </Link>
-        <Link href="/stage" prefetch={false} className={`${linkClass} max-md:hidden`}>
-          {t("hero.secondary")}
+        <a href="/#check" className={`${linkClass} max-md:hidden`}>
+          {t("home.nav.check")}
+        </a>
+        <Link href="/judges" prefetch={false} className={`${linkClass} max-md:hidden`}>
+          {t("home.nav.guide")}
         </Link>
         <LangToggle />
       </nav>
@@ -63,11 +63,11 @@ export async function SiteFooter() {
           {t("footer.built")} {t("footer.limits")}
         </p>
         <nav className="flex flex-wrap items-center gap-x-6">
-          <Link href="/try" prefetch={false} className={linkClass}>
-            {t("hero.primary")}
-          </Link>
-          <Link href="/stage" prefetch={false} className={linkClass}>
-            {t("hero.secondary")}
+          <a href="/#check" className={linkClass}>
+            {t("home.nav.check")}
+          </a>
+          <Link href="/judges" prefetch={false} className={linkClass}>
+            {t("home.nav.guide")}
           </Link>
           <Link href="/privacy" prefetch={false} className={linkClass}>
             {t("privacy.title")}

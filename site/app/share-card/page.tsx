@@ -14,10 +14,10 @@ export default async function ShareCardPage() {
       <div data-og="card" className="flex aspect-[1200/630] w-300 flex-col justify-between border-b-8 border-primary bg-background p-16">
         <div className="flex items-center justify-between">
           <Logo className="text-3xl" />
-          <Stamp className="text-3xl">{t("stamp.arrived")}</Stamp>
+          <Stamp className="text-3xl">{t("launch.pass")}</Stamp>
         </div>
-        <p className="max-w-240 text-7xl font-bold tracking-display">{t("hero.title")}</p>
-        <p className="max-w-240 text-xl text-muted-foreground">{t("hero.lead")}</p>
+        <p className="max-w-240 text-7xl font-bold tracking-display">{t("launch.title")}</p>
+        <p className="max-w-240 text-xl text-muted-foreground">{t("launch.lead")}</p>
       </div>
       <div data-og="icon" className="grid size-45 place-items-center bg-background">
         <Mark className="size-32" />

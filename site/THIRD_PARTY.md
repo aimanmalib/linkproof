@@ -31,4 +31,11 @@ Licences were read from each package's `package.json` in `node_modules` at insta
 ## Our own pre-event code
 
 This repository started from our own starter kit (`mula/app` at kit commit `40c5151ae4f0cb4b6233d2a476efb1e2c2bd487f`, copied 2026-12-11): design tokens, `components/kit`, the test floor, the deploy template and a sample product (`components/product`, `messages/`, `data/demo.json`).
-Replaced during the event: _list every file you rewrote here before you submit_.
+Replaced during the event (Linkproof):
+- Removed the sample product: `components/product/*`, `app/(site)/{try,stage,dev}`, `lib/run.ts`, `lib/money.ts`, `data/demo.json`,
+  `components/kit/{stepper,count-up,build-status}.tsx`.
+- Rewritten: `app/(site)/page.tsx` (front page), `messages/{en,ms}.json`, `lib/config.ts`, `components/kit/site-chrome.tsx` links,
+  `tests/e2e/{judge-path,floor}.spec.ts`, `scripts/shots.mjs`, `app/sitemap.ts`, `app/share-card/page.tsx` text.
+- Written for Linkproof: `app/(launch)/*`, `app/(site)/judges`, `components/check/*`, `components/judges/*`, `components/launch/*`,
+  `lib/{launch,demo-tags,robots-rules,robots-match}.ts`, `lib/engine/` (generated from the repo's own `engine/`), `public/demo/`,
+  `data/{demo-pages,judges}.json`, `tests/e2e/launch.spec.ts`.

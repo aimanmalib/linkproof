@@ -1,14 +1,16 @@
 import kit from "@/kit.config.json";
-import raw from "@/data/demo.json";
 
-// Identity of this entry (name, URL, event, accent, radius) lives in kit.config.json.
+// Identity of this entry (name, URL, event, accent, radius, links) lives in kit.config.json.
 export const config = kit as {
   name: string;
   slug: string;
   url: string;
   repo: string;
   slides: string;
+  /** Demo video page (a YouTube link); embedded on the front page when set. */
   video: string;
+  /** Jira install link of the judges' app (Forge distribution link); the install button appears when set. */
+  install: string;
   event: string;
   defaultLocale: string;
   locales: string[];
@@ -25,21 +27,12 @@ export const config = kit as {
 /** Public address. KIT_URL overrides kit.config.json for local checks and previews; production reads the file. */
 export const siteUrl = (process.env.KIT_URL || config.url).replace(/\/$/, "");
 
-export type Step = { id: string; ms: number; simSeconds: number };
-export type Scenario = { id: string; paidRatio: number; failsAt: string | null; simSecondsAtFail?: number };
-export type LedgerRow = { id: string; customer: string; amount: number; time: string };
-export type StatusRow = { id: string; state: "works" | "scripted" | "notBuilt" };
-
-// Everything the demo plays (steps, timings, scenarios, seed rows) lives in data/demo.json.
-export const demo = raw as {
-  sellerName: string;
-  hero: { scenario: string };
-  request: { defaultAmount: number; min: number; max: number };
-  steps: Step[];
-  scenarios: Scenario[];
-  clock: { startsAt: string };
-  ledger: { arrivedBefore: number; rows: LedgerRow[]; newRow: { id: string; customer: string } };
-  build: StatusRow[];
-};
-
-export const scenarioById = (id: string) => demo.scenarios.find((s) => s.id === id) ?? demo.scenarios[0];
+/** YouTube watch/short/embed link → privacy-enhanced embed URL; anything else → null (not embedded). */
+export function videoEmbed(link: string): string | null {
+  if (!URL.canParse(link)) return null;
+  const u = new URL(link);
+  const host = u.hostname.replace(/^www\./, "");
+  const id =
+    host === "youtu.be" ? u.pathname.slice(1) : host === "youtube.com" ? (u.searchParams.get("v") ?? u.pathname.match(/^\/(?:embed|shorts)\/([\w-]+)/)?.[1]) : null;
+  return id && /^[\w-]{6,}$/.test(id) ? `https://www.youtube-nocookie.com/embed/${id}` : null;
+}

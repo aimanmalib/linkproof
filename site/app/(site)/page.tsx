@@ -1,91 +1,110 @@
 import Link from "next/link";
-import { demo } from "@/lib/config";
+import { config, siteUrl, videoEmbed } from "@/lib/config";
 import { getT } from "@/lib/i18n-server";
-import { BuildStatus } from "@/components/kit/build-status";
+import { demoCard } from "@/lib/demo-tags";
+import demoPages from "@/data/demo-pages.json";
 import { Button } from "@/components/ui/button";
-import { HeroCard, HeroPhone, HeroRail, HeroRun } from "@/components/product/hero-run";
+import { ProofCard } from "@/components/launch/proof-card";
+import { Checker } from "@/components/check/checker";
 
 const section = "mx-auto max-w-content px-5 sm:px-8";
-// A long translation wraps inside the button instead of pushing the page wider than a small phone.
 const cta = "h-auto min-h-13 max-w-full py-2 text-center whitespace-normal max-sm:w-full";
+// The hero rests on the conflict (DESIGN.md): a live demo page whose card is broken, with its checks stamped beside it.
+const HERO_DEMO = "no-image";
 
-// First screen, in the order a stranger reads it: ONE sentence that names the problem, what the product is, the product
-// itself (in a frame on a laptop, as its key card on a phone), the one thing to click, then how it works in one sentence.
-// Two blind readers scored the earlier version 3/5 on a phone because the product was below the fold: keep it above.
 export default async function Home() {
   const { t } = await getT();
+  const card = await demoCard(HERO_DEMO);
+  const cardPath = `${demoPages.base}/${HERO_DEMO}`;
+  const embed = videoEmbed(config.video);
 
   return (
     <>
-      <HeroRun>
-        <section className={`${section} pt-4 lg:pt-6`}>
-          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]">
-            <div className="min-w-0">
-              <h1 className="text-7xl font-bold tracking-display">{t("hero.title")}</h1>
-              <p className="mt-4 max-w-prose text-muted-foreground lg:mt-6 lg:text-lg">{t("hero.lead")}</p>
-              <div className="mt-4">
-                <HeroCard />
-              </div>
-              {/* on a phone the reassurance sits above the buttons it belongs to, inside the first screen */}
-              <p className="mt-3 text-sm text-muted-foreground lg:hidden">{t("hero.proofTry")}</p>
-              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2.5 lg:mt-8">
-                <Button asChild size="lg" className={cta}>
-                  <Link href="/try" prefetch={false}>{t("hero.primary")}</Link>
-                </Button>
-                <Button asChild size="lg" variant="outline" className={cta}>
-                  <Link href="/stage" prefetch={false}>{t("hero.secondary")}</Link>
-                </Button>
-              </div>
-              <div className="mt-8 max-w-prose border-l-2 border-primary pl-4">
-                <p>{t("hero.how")}</p>
-                <p className="mt-2 text-sm text-muted-foreground max-lg:hidden">{t("hero.proofTry")}</p>
-              </div>
+      <section className={`${section} pt-6 lg:pt-12`}>
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,calc(var(--spacing)*80))] lg:items-end xl:grid-cols-[minmax(0,1fr)_minmax(0,calc(var(--spacing)*144))]">
+          <div className="min-w-0">
+            <h1 className="text-7xl font-bold tracking-display">{t("home.title")}</h1>
+            <p className="mt-6 max-w-prose text-lg">{t("home.lead")}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2.5">
+              <Button asChild size="lg" className={cta}>
+                <a href="#check">{t("home.primary")}</a>
+              </Button>
+              <Button asChild size="lg" variant="outline" className={cta}>
+                <Link href="/judges" prefetch={false}>{t("home.secondary")}</Link>
+              </Button>
             </div>
-            <HeroPhone note={t("try.notePlaceholder")} />
+            <p className="mt-8 max-w-prose text-muted-foreground">{t("home.how")}</p>
           </div>
-          <div className="mt-10 border-t border-foreground pt-6 lg:mt-6">
-            <HeroRail />
-          </div>
-        </section>
-      </HeroRun>
-
-      <section className={`${section} mt-section pt-section`}>
-        <h2 className="text-3xl font-bold tracking-display">{t("how.title")}</h2>
-        <p className="mt-3 text-lg text-muted-foreground">{t("how.lead")}</p>
-        <ol className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-5">
-          {demo.steps.map((step) => (
-            <li key={step.id} className="border-t border-foreground pt-4">
-              <h3 className="font-semibold">{t(`steps.${step.id}.label`)}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{t(`steps.${step.id}.detail`)}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className={`${section} mt-section pt-section`}>
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-          <div>
-            <h2 className="text-3xl font-bold tracking-display">{t("endings.title")}</h2>
-            <p className="mt-3 text-lg text-muted-foreground">{t("endings.lead")}</p>
-            <Button asChild variant="outline" className="mt-6">
-              <Link href="/stage" prefetch={false}>{t("endings.cta")}</Link>
-            </Button>
-          </div>
-          <dl className="flex flex-col">
-            {(["short", "expired"] as const).map((id) => (
-              <div key={id} className="border-t border-foreground py-5">
-                <dt className="text-xl font-semibold">{t(`endings.${id}Title`)}</dt>
-                <dd className="mt-2 max-w-prose text-muted-foreground">{t(`endings.${id}Body`)}</dd>
-              </div>
-            ))}
-          </dl>
+          <ProofCard
+            card={card}
+            url={`${siteUrl}${cardPath}`}
+            s={{
+              from: t("home.heroChatFrom"),
+              text: t("home.heroChatText"),
+              caption: t("home.heroCaption", { path: cardPath }),
+              checksLabel: t("home.checksLabel"),
+              pass: t("launch.pass"),
+              fail: t("launch.fail"),
+              checks: Object.fromEntries(card.checks.map((c) => [c.id, t(`launch.checks.${c.id}`)])),
+            }}
+          />
         </div>
       </section>
 
-      <section className={`${section} mt-section pt-section`}>
-        <h2 className="text-3xl font-bold tracking-display">{t("build.title")}</h2>
-        <p className="mt-3 mb-8 text-lg text-muted-foreground">{t("build.lead")}</p>
-        <BuildStatus />
+      <section id="check" className={`${section} mt-section scroll-mt-4 pt-section`} aria-labelledby="check-title">
+        <h2 id="check-title" className="text-3xl font-bold tracking-display">{t("checker.title")}</h2>
+        <p className="mt-3 mb-10 max-w-prose text-lg text-muted-foreground">{t("checker.lead")}</p>
+        <Checker />
+      </section>
+
+      {embed && (
+        <section className={`${section} mt-section pt-section`} aria-labelledby="watch-title">
+          <h2 id="watch-title" className="text-3xl font-bold tracking-display">{t("home.watch.title")}</h2>
+          <p className="mt-3 mb-8 max-w-prose text-lg text-muted-foreground">{t("home.watch.lead")}</p>
+          <div className="aspect-video w-full max-w-4xl overflow-hidden rounded-xl border bg-foreground">
+            <iframe
+              src={embed}
+              title={t("home.watch.title")}
+              className="size-full"
+              loading="lazy"
+              allow="encrypted-media; picture-in-picture; fullscreen"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </div>
+        </section>
+      )}
+
+      <section id="install" className={`${section} mt-section scroll-mt-4 pt-section`}>
+        <div className="grid gap-x-16 gap-y-10 md:grid-cols-2">
+          <div className="border-t border-foreground pt-5">
+            <h2 className="text-3xl font-bold tracking-display">{t("home.install.title")}</h2>
+            <p className="mt-3 max-w-prose">{t("home.install.lead")}</p>
+            {config.install ? (
+              <Button asChild variant="outline" size="lg" className={`mt-6 ${cta}`}>
+                <a href={config.install}>{t("home.install.button")}</a>
+              </Button>
+            ) : (
+              <p className="mt-3 max-w-prose text-muted-foreground" data-testid="install-none">{t("home.install.none")}</p>
+            )}
+            <Link href="/judges" prefetch={false} className="mt-4 inline-flex min-h-touch items-center font-semibold underline underline-offset-4">
+              {t("home.secondary")}
+            </Link>
+            <ul className="mt-6 space-y-2 border-t pt-4 text-sm text-muted-foreground">
+              {(["storage", "fetch", "tasks"] as const).map((id) => (
+                <li key={id}>{t(`home.install.facts.${id}`)}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="border-t border-foreground pt-5">
+            <h2 className="text-3xl font-bold tracking-display">{t("home.real.title")}</h2>
+            <ul className="mt-3 space-y-3">
+              {(["engine", "pages", "limits"] as const).map((id) => (
+                <li key={id} className="max-w-prose">{t(`home.real.items.${id}`)}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </section>
     </>
   );

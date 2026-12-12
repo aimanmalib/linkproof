@@ -71,7 +71,7 @@ test("before launch: privacy and support are open, indexable, linked from the fo
 });
 
 test("before launch: every full-site page shows the waiting page", async ({ page }) => {
-  for (const path of ["/try", "/stage", "/dev"]) {
+  for (const path of ["/judges", "/anything"]) {
     const response = await page.goto(`${PRE}${path}`);
     expect(response?.headers()["x-robots-tag"]).toBe("noindex");
     await isWaiting(page);
@@ -81,8 +81,8 @@ test("before launch: every full-site page shows the waiting page", async ({ page
 test("before launch: the preview token opens the full site and leaves the address clean", async ({ page }) => {
   await page.goto(`${PRE}/?preview=wrong-token`);
   await isWaiting(page);
-  await page.goto(`${PRE}/try?preview=${E2E_PREVIEW_TOKEN}`);
-  expect(new URL(page.url()).pathname).toBe("/try");
+  await page.goto(`${PRE}/judges?preview=${E2E_PREVIEW_TOKEN}`);
+  expect(new URL(page.url()).pathname).toBe("/judges");
   expect(page.url()).not.toContain("preview=");
   await expect(page.getByRole("heading", { level: 1 })).not.toHaveText(en.launch.title);
   await page.goto(`${PRE}/`);

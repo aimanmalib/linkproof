@@ -1,24 +1,22 @@
-# Linkproof
+# Linkproof site
 
-A payment screenshot is not a payment. Linkproof gives chat sellers one link, and both sides watch the same status until the money has actually arrived.
+The public site of Linkproof, a Jira app that checks campaign links before launch: the waiting page, the five `/demo/` pages the
+app checks, `/privacy` and `/support`, and (behind the preview token until `site.publicAt`) the full site with a live checker.
 
-> Sample product of the entry starter kit. Replace this file with your own; keep the section order.
+## Judges: quick start (under 5 minutes)
 
-## Judges: quick start (2 minutes)
+No login, no API key. The checker runs the Jira app's own check code in the browser.
 
-No wallet, no login, no API key. Everything runs in the browser on demo data.
-
-1. Open the site. The phone in the hero plays one payment from request to "Paid".
-2. Click **Create a payment request**, type what it is for, submit. Watch it go from waiting to arrived.
-3. Run it again with **Pays too little**, then **Never pays**. These are the endings that fail.
-4. Click **Watch one payment**: seller, customer and ledger on one screen. Press **Play**, or **Next step** to walk it.
+1. Open the site. The hero shows the real share card of `/demo/no-image`, its image check stamped as failing.
+2. Click **Check a demo link**. The first page is checked on arrival; pick each of the five pages and find the one check it fails.
+3. Switch the card style (chat, professional, social feed) to see the same tags drawn three ways.
+4. Click **Read the judge guide** for the steps inside Jira.
 
 | Where to look | What it shows |
 |---|---|
-| `/` | The problem in one sentence, the product in a frame, what is real in this build |
-| `/try` | The whole product on one screen, with every state and both failures |
-| `/stage` | All three actors at once, a timed stepper, a clock that runs fast |
-| `/dev` | Every component in every state |
+| `/` | The problem in one sentence, the live checker, install, what is real |
+| `/judges` | The judge guide (`docs/JUDGES.md`, generated into `data/judges.json`) |
+| `/demo/` | The five fixture pages, open before launch |
 
 ## Run it
 
@@ -36,7 +34,8 @@ Node 22 or newer. `npm run dev` for development.
 |---|---|
 | Name, event, URL, links to slides / video / source, accent colour, corner radius, languages | `kit.config.json` |
 | Every visible sentence, in English and Malay | `messages/en.json`, `messages/ms.json` |
-| Steps, timings, scenarios, seed data, the build-status table | `data/demo.json` |
+| Demo pages and preview bots | `data/demo-pages.json` |
+| Video link, install link, launch time | `kit.config.json` (`video`, `install`, `site.publicAt`) |
 | Fonts, type scale, spacing, base colours | `design/tokens.json`, then `npm run tokens` |
 
 The design rules are in [DESIGN.md](DESIGN.md).
@@ -48,7 +47,7 @@ npm test             # no colour or size outside tokens, same keys in every lang
 npm run e2e          # judge path + visual floor, WebKit iPhone 13 and Chromium 1440 (needs a build)
 ```
 
-The e2e suite walks the judge path above, both failures, the language switch and reduced motion. The floor checks
+The e2e suite walks the judge path above (every demo page fails exactly its one defect), the language switch and the launch switch. The floor checks
 every page at 320 px and in both languages: no horizontal overflow, every tappable thing at least 44 px, clean console.
 
 ## Deploy
@@ -62,7 +61,6 @@ See [THIRD_PARTY.md](THIRD_PARTY.md): shadcn/ui components (MIT), Figtree and Ge
 
 ## Honest limits
 
-- Payments are simulated. No bank, wallet or payment provider is called, and no money moves.
-- The demo customer follows a script: pays in full, pays too little, or never pays.
-- There is no account system and nothing is stored; a reload starts clean.
-- Payout to the seller's account is not built.
+- The checker on the site reads only this site's demo pages: a browser may not read other sites. The Jira app checks any public
+  https link.
+- The demo pages are a fictional campaign.

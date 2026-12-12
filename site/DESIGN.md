@@ -4,43 +4,25 @@ Read this before writing a screen. It is the contract the code follows, and the 
 
 ## The first screen
 
-A stranger decides in the first screen whether to keep looking. It carries five things, in this order, and nothing else:
+A stranger decides in the first screen whether to keep looking. In this order, and nothing else:
 
-1. **One sentence that names the problem.** Not the product, not the technology. `hero.title` in `messages/*.json`.
-   Here: "A payment screenshot is not a payment." If a stranger cannot say what is wrong in the world after reading it, rewrite it.
-2. **What the product is, for whom**, in one sentence (`hero.lead`).
-3. **The product itself**, built from the same components the app uses, playing one run on load. On a laptop it sits in a
-   drawn phone (`HeroPhone`). On a phone it is the product's key card with no frame around it (`HeroCard`), ABOVE the button:
-   a phone does not need a picture of a phone, and a first screen that is only text loses the reader.
-4. **One primary action** that starts the real product (`hero.primary` → `/try`). One accent-coloured button per screen.
-   No second link that goes to the same place under another name.
-5. **How it works, in one sentence** (`hero.how`): the mechanism, not a slogan. "How does it know?" is the first question
-   anyone asks. Then one line on what trying it costs them (`hero.proofTry`). Write to the user, not to the judge.
+1. **One sentence that names the problem** (`home.title`): "The link works. The card it shares is broken."
+2. **What the product is, for whom** (`home.lead`): a Jira app for marketing teams.
+3. **One primary action** (`home.primary` → `#check`, the live checker) and one outlined action (the judge guide).
+4. **How it checks, in one sentence** (`home.how`): the mechanism, not a slogan.
+5. **The product**: the real share card of `/demo/no-image` (tags read from the served file, `lib/demo-tags.ts`) in a drawn phone
+   on wider screens, its checks stamped beside it. The hero rests on the conflict: the image check fails.
 
-Above it sits the event strip: what this build is, what is simulated, and links to slides, demo video and source
-(`kit.config.json`; all eight BCH BLAZE 2026 winners we captured carry such a strip).
-Below it: the steps, the endings that fail, and "What is real in this build" (honest limits, low on the page, written by us).
-
-**At least one real image on the first screen.** The logo is an `<img>` of the generated `app/icon.svg`, which is the floor
-(a first screen of text and line icons only reads as a generic dashboard). Add a real product capture or photo as soon as you have one.
-
-**The hero rests on the conflict, not on the happy ending.** If the headline says "a screenshot is not a payment", the
-picture beside it must show a screenshot that says one thing and a bank that says another (`data/demo.json` → `hero.scenario`).
-A resting state where everything went fine tells the reader the product added nothing.
-
-Keep one name for one thing. If a step is called "Sent", the final stamp can say "Paid"; if a step is called "Paid", it cannot.
-Words a visitor has never heard ("demo stage", "judge path", "endings") do not go on the first screen.
-
-This list was corrected by measurement. Pairs of readers with no context read the first screen four times (29 Nov 2026); each
-round removed what they named: no product above the fold on a phone, no mechanism, "Paid" meaning two things, unlabelled
-cards, a hero that showed the happy ending. Run that test on your own first screen before you ship: two fresh readers, two
-images, six questions (what is this, for whom, what would you click, what proof, what confuses, score 1 to 5).
+Above it sits the event strip (`notice.*`): what this build is and what the checker can read; slides / video / source links
+appear when `kit.config.json` sets them.
 
 ## One vertical flow
 
-The app is one flow, end to end, on synthetic data, with no wallet, login or key:
-`/` (the pitch) → `/try` (form → waiting → arrived, plus two endings that fail) → `/stage` (every actor on one screen).
-`/dev` shows every component in every state. A second flow is a second product; do not start one.
+`/` (pitch → checker → video when `video` is set → install + what is real) → `/judges` (docs/JUDGES.md, generated into
+`data/judges.json` by `scripts/judges-laman.mjs` at the repo root). The checker (`components/check/checker.tsx`) runs the Jira
+app's engine, bundled for the browser into `lib/engine/linkproof-engine.min.js` (`scripts/enjin-laman.mjs`, D51), on the five
+`/demo/` pages of this origin; results read in the panel's order (card, robots, indexing, redirects, UTM). Before
+`site.publicAt` all of this sits behind the preview token; `/demo/`, `/privacy`, `/support` are always open.
 
 ## Tokens
 
