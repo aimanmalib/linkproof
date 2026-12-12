@@ -1,8 +1,10 @@
 # Linkproof: Marketplace listing draft
 
 Draft fields for the listing form of the listing app (`config/forge-apps.json` `listing.id`, D48). The form is filled by hand
-in the partner account; this file is the source for every text field. Screenshots: `docs/bukti/l5/`, `docs/bukti/l7/` (light and
-dark Jira themes); the panel and project page only, demo pages are fictional.
+in the partner account. Machine-readable source: `listing.json` (field limits in `limits.json`; the test
+`tests/marketplace-listing.test.ts` keeps this file and `listing.json` equal). Images: `logo.png` (144×144) and `banner.png`
+(1120×548), rendered by `node scripts/marketplace-aset.mjs` (D55). Policy texts: `PRIVACY.md`, `SUPPORT.md`. Screenshots:
+`docs/bukti/l5/`, `docs/bukti/l7/` (light and dark Jira themes); the panel and project page only, demo pages are fictional.
 
 ## App name
 
@@ -25,6 +27,12 @@ preview bots, the redirect chain and UTM tags. Failing checks become fix sub-tas
    (RFC 9309), and redirect chains that are too long or leave `https`.
 3. **Turn failures into work.** One fix sub-task per failing check, listed for you to confirm first, never duplicated. The work
    item shows one status, and the project page lists every link with its last result.
+
+## Product, pricing, categories
+
+- Product: Jira, Cloud (Atlassian Forge). Pricing: free (D5).
+- Categories: Utilities, Project management. If the form names them differently, pick the closest two.
+- Keywords: campaign, links, utm, seo, launch.
 
 ## More details
 

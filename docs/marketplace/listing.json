@@ -1,0 +1,34 @@
+{
+  "_note": "Source for the text fields and images of the Marketplace listing form (listing app = config/forge-apps.json listing.id, D48). LISTING.md carries the same text for the person filling the form; tests/marketplace-listing.test.ts keeps them equal and checks every field against limits.json. Images: node scripts/marketplace-aset.mjs (D55).",
+  "name": "Linkproof",
+  "product": "Jira",
+  "hosting": "Cloud (Atlassian Forge)",
+  "pricing": "free",
+  "tagline": "Check campaign links on a Jira work item before launch.",
+  "summary": "Linkproof checks each campaign link on a work item: the share card people will see, search indexing, robots.txt rules for preview bots, the redirect chain and UTM tags. Failing checks become fix sub-tasks you confirm first.",
+  "highlights": [
+    {
+      "title": "See the share card before you post.",
+      "body": "The panel draws the card from the page's own tags in three generic card styles, and says when the image is missing, too small or blocked."
+    },
+    {
+      "title": "Catch what hides a page.",
+      "body": "noindex in the page or in the X-Robots-Tag header, robots.txt rules that block preview bots (RFC 9309), and redirect chains that are too long or leave https."
+    },
+    {
+      "title": "Turn failures into work.",
+      "body": "One fix sub-task per failing check, listed for you to confirm first, never duplicated. The work item shows one status, and the project page lists every link with its last result."
+    }
+  ],
+  "categories": ["Utilities", "Project management"],
+  "keywords": ["campaign", "links", "utm", "seo", "launch"],
+  "links": {
+    "documentation": "https://linkproof.sasateguh.com/",
+    "privacy": "https://linkproof.sasateguh.com/privacy",
+    "support": "https://linkproof.sasateguh.com/support"
+  },
+  "images": {
+    "logo": "logo.png",
+    "banner": "banner.png"
+  }
+}

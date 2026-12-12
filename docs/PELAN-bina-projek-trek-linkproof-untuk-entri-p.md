@@ -72,19 +72,18 @@ Pakej juri penuh: video 90–150 s bersuara, dek, README dan laman demo.
 ## ⭐ MULA DI SINI: keadaan
 
 <!-- Pembina: GANTI blok ini setiap potongan (jangan tambah blok bertarikh). -->
-- **W2h ✅ (12 Dis 04:50 UTC, D54):** laman `v0.2.0` hidup (Depot; `v0.1.3` dipegang untuk undur). Awam tanpa kuki: `/` +
-  `/judges` = halaman menunggu `noindex`; `/demo/*`, `/privacy`, `/support` 200. Pratonton bertoken di asal hidup = spec e2e yang
-  sama (`site/playwright.hidup.config.ts`, D54): 20/20 WebKit iPhone 13 + Chromium 1440 (lantai 390 + 320 px, lima demo gagal
-  tepat satu kecacatan). `meta-awam` rc 0. Bukti `docs/bukti/w2h/`.
-- **W2 ✅ (D51–D53):** laman penuh + penyemak interaktif (enjin sama, `site/lib/engine/`) + `/judges`; video + pautan pasang dari
-  `site/kit.config.json` (`video`, `install` kosong = tidak dipapar).
-- **J2b ✅ / J2 ✅ (D47–D50):** `/privacy` + `/support` hidup; app juri + app penyenaraian production versi 2.
+- **M0 ✅ (12 Dis, D55):** `docs/marketplace/` = `listing.json` (sumber teks borang) + `limits.json` (had rasmi) + `logo.png`
+  144×144 + `banner.png` 1120×548 (`node scripts/marketplace-aset.mjs`) + `PRIVACY.md` + `SUPPORT.md`; `LISTING.md` = salinan
+  untuk borang RT-P8 `k-55766e58`. `tests/marketplace-listing.test.ts` 15 ujian (sabotaj 4× merah). Baki hos: `gilap sumbang
+  --gaya` atas empat teks Inggeris (susulan).
+- **W2h ✅ (D54):** laman `v0.2.0` hidup; awam `/` + `/judges` = halaman menunggu; `/demo/*`, `/privacy`, `/support` 200.
 - **Butir wakil (bukan sekatan):** `k-104f2813` Sharing (Isn 14 Dis; bila ditutup → isi `site/kit.config.json install`) →
-  `k-b5b88b2e` `sasateguh-dev` + H1 · `k-55766e58` RT-P8 borang · `k-fdf4ed9d` panel P0 · `k-76db7cd1` halaman projek ·
-  `k-bd6f96f7` YouTube (bila ditutup → isi `site/kit.config.json video`) · `k-06dbbe15` Rovo.
+  `k-b5b88b2e` `sasateguh-dev` + H1 · `k-55766e58` RT-P8 borang (guna `docs/marketplace/`) · `k-fdf4ed9d` panel P0 ·
+  `k-76db7cd1` halaman projek · `k-bd6f96f7` YouTube (bila ditutup → isi `site/kit.config.json video`) · `k-06dbbe15` Rovo.
 - **RT-P6 legasi:** status entri masih `minat` → ulang dalam setiap potongan J sehingga `masuk`.
-- **Potongan seterusnya: M0** — bahan penyenaraian Marketplace `docs/marketplace/` (`listing.json`, logo + sepanduk sendiri,
-  `PRIVACY.md`, `SUPPORT.md`; teks lulus `gilap sumbang --gaya`; ujian skema ringkas). Langkah pertama SETIAP potongan (PRD §0):
+- **Potongan seterusnya: R1** — `rovo:mcp` + alat `check_link` + `skill.md` (P0: lint + deploy menerima `rovo:mcp` hingga 5 Jan
+  2027; `app.rovo` hanya bila `forge lint` menerimanya). Mesti bermula sebelum Kha 17 Dis 08:00 MYT (beku keluasan); jika tidak,
+  potong + angka dalam NEXT. Langkah pertama SETIAP potongan (PRD §0):
   1. `date -u`
   2. `python3 ~/kit-pemenang/alat/cari.py giliran ~/linkproof`
   3. baca `NEXT.md`
@@ -93,7 +92,7 @@ Pakej juri penuh: video 90–150 s bersuara, dek, README dan laman demo.
   - Selepas **Khamis 17 Dis 08:00 MYT** (beku keluasan PRD §13): tiada permukaan baharu, jadi R1/R2 yang belum bermula dipotong + angka
     dalam NEXT.
 - **Undur:** Forge dev `scripts/forge-undur.sh development` (→ `b2cf2ad`); production = uninstall (D49); laman
-  `site/deploy/deploy.sh --rollback` (→ v0.1.3); W2 kod = revert komit W2 (D51).
+  `site/deploy/deploy.sh --rollback` (→ v0.1.3); W2 kod = revert komit W2 (D51); M0 = buang `docs/marketplace/` baharu (D55).
 
 ## Kemajuan
 
@@ -127,7 +126,7 @@ Tanda dan istilah:
 | L8h | [hos] **Rovo hidup + bukti.** `forge deploy -e development` + `forge install --upgrade`; rekod butir **wakil** «tanya ejen Linkproof tiga soalan skrip JUDGES di `one-atlas-asus`, simpan transkrip ke `~/linkproof/docs/bukti/rovo/`» (sasaran Jum 18 Dis). | agen | Kha 17 Dis | `forge deploy list` + `forge install list` versi baharu; `forge lint` 0; id butir wakil dalam NEXT (baris `forge logs` tindakan Rovo = dipetik bila butir wakil ditutup, BUKAN syarat ✅) | §6 butir 5 | ✅ 12 Dis (deploy dalam G, versi 4; `docs/bukti/l8h/`; wakil `k-06dbbe15`) |
 | W2 | **Laman penuh (di belakang pratonton L2).** Penyemak interaktif memakai `engine/` YANG SAMA dikompil untuk pelayar atas lima halaman demo (dakwaan tajuk ≤ 5 minit dengan nota panduan, M4), video terbenam, pautan pasang, panduan juri (salinan `docs/JUDGES.md`), `deck.pdf` selepas suis; EN + BM; ganti produk contoh kit sepenuhnya; `THIRD_PARTY.md` «Replaced during the event». Kad pratonton laman = gaya generik L5 (tiada logo pihak ketiga). | agen | Kha 17 – Jum 18 Dis | e2e kit (WebKit iPhone 13 + Chromium 1440) lulus Depot atas laluan juri baharu | §10 M1, M4; §15; RT-P9 | ✅ 12 Dis (D51–D52; e2e 30/30 `docs/bukti/w2/`; `deck.pdf` = medan `slides` kit selepas J4) |
 | W2h | [hos] **Deploy laman penuh (pratonton).** `deploy.sh v0.2.0`; `/` awam masih halaman menunggu (sebelum `publicAt`), `/demo/` kekal; pratonton bertoken dirender WebKit iPhone 13 tanpa limpahan (`ujian-pelayar.sh`); `meta-awam` rc 0. | agen | Jum 18 Dis | tangkapan `docs/bukti/w2h/`; rc 0 | §10 M1–M10 | ✅ |
-| M0 | **Bahan penyenaraian Marketplace** (`docs/marketplace/`): `listing.json` (nama, tagline, ringkasan, tiga sorotan, kategori, pautan sokongan + privasi di laman), logo + sepanduk (aset sendiri, tiada cap dagang pihak ketiga), `PRIVACY.md` (data: URL + hasil dalam storan Forge tapak pengguna; app mengambil URL yang pengguna beri sahaja), `SUPPORT.md`. Teks Inggeris lulus `gilap sumbang --gaya`. | agen | Kha 17 Dis | fail wujud; ujian ringkas skema `listing.json` | §6 bonus; §4.3(f) corak; RT-P8 | ⬜ |
+| M0 | **Bahan penyenaraian Marketplace** (`docs/marketplace/`): `listing.json` (nama, tagline, ringkasan, tiga sorotan, kategori, pautan sokongan + privasi di laman), logo + sepanduk (aset sendiri, tiada cap dagang pihak ketiga), `PRIVACY.md` (data: URL + hasil dalam storan Forge tapak pengguna; app mengambil URL yang pengguna beri sahaja), `SUPPORT.md`. Teks Inggeris lulus `gilap sumbang --gaya`. | agen | Kha 17 Dis | fail wujud; ujian ringkas skema `listing.json` | §6 bonus; §4.3(f) corak; RT-P8 | ✅ 12 Dis (D55; `gilap sumbang --gaya` = susulan hos) |
 | J2 | [hos] **Production + dua app + tapak kedua.** `forge deploy -e production` + install production di `one-atlas-asus`; buang webtrigger `selftest` dev dari manifest sebelum deploy production (versi major; D-entri). **Dua app Forge dari kod yang sama** (forum 45952 «Please provide the unlicensed copy.»): app juri (tanpa lesen, pautan Sharing) dan app penyenaraian (`forge register "Linkproof"` kedua dalam Developer Space sama, `scripts/forge-salinan.sh` menukar `app.id` dalam salinan sementara sebelum deploy; D-entri). Rekod butir **wakil**: (1) konsol → Distribution → Sharing app juri → pautan pasang + App ID ke `~/ops/codegeist/pautan-pasang.txt` (baris berlabel `linkproof`); (2) pasang melalui pautan itu di `sasateguh-dev.atlassian.net`, ikut `JUDGES.md` dari langkah 1, rekod masa sehingga kad pratonton pertama → `docs/bukti/h1/` (≤ 2 minit); (3) **RT-P8:** butir `wakil:draf-borang` «hantar app penyenaraian Linkproof untuk penyenaraian dalam Developer Space sedia ada guna `docs/marketplace/`; rekod pautan tiket semakan ke `~/linkproof/docs/bukti/marketplace-tiket.txt`» (sasaran ≤ Jum 18 Dis; asas kebenaran tetap D365a + `ops/peti#D-TS14e`; akaun rakan = butir `k-46c4e602` entri kembar, jangan cipta akaun kedua). | agen | Jum 18 Dis | `docs/TEST-RESULTS.md` (H1, lima demo pada dua tapak); dua `app.id` direkod D-entri; id tiga butir wakil dalam NEXT | §6 bonus, «Hasil diukur»; §12; RT-P8 | ✅ 12 Dis (D47–D49; H1 + dua tapak = `k-b5b88b2e`) |
 | J2b | [hos] **Halaman privasi + sokongan laman (prasyarat borang RT-P8 `k-55766e58`).** `site/`: `/privacy` dan `/support` BM + EN (teks dalam `site/messages/`, isi dari bahagian «Privacy and security answers» `docs/marketplace/LISTING.md`), terbuka SEBELUM `site.publicAt` seperti `/demo/*` (`lib/launch.ts` + ujian `site/tests/launch.test.mjs` merah atas kod lama); pautan dari kaki laman; skil `impeccable` + `frontend-design`; WebKit iPhone 13 + 320 px. Deploy `site/deploy/deploy.sh vX.Y.Z` + `meta-awam` kedua-dua URL rc 0; isi dua URL dalam `LISTING.md` «Links». | agen | Rab 16 Dis | dua URL awam 200 sebelum suis; `meta-awam` rc 0; `LISTING.md` tanpa «not built yet» | §6 bonus; RT-P8 | ✅ 12 Dis (`a23c58a`, `f52c2ce`; laman v0.1.3; `docs/bukti/j2b/hidup.txt`; D50) |
 | J3 | [hos] **Video akhir (V1–V12).** Rekod butir **wakil** senarai syot `video/SHOTS.md` (URL, keadaan, nama fail; tapak `one-atlas-asus`; sasaran Jum 18 Dis). Susunan V9 RT-P9: kad pratonton kosong / UTM hilang → tampal pautan → semakan → tugasan pembaikan + (bila R2 ada) peralihan tertahan → ringkasan → bonus; sebut cara Forge dipakai + ciri bonus (petua 47934); produk sebenar dalam Jira ≤ 15 s; kapsyen EN dibakar; tiada logo / rupa platform sosial (V8); setiap angka bersumber. `pakej video init\|suara\|bina\|akhir ~/linkproof` (suara `vp`), 90–150 s, −16…−17 LUFS, ≤ −1.5 dBTP. Draf ≤ Sab 19, akhir ≤ Isn 21. Dari J1: rangka 102.5 s ada (`video/render-jauh.sh`); produk muncul pada 18.4 s → bawa ≤ 15 s (V7); tambah fail `.srt` bersebelahan (AMARAN `video:sari_kata`). Semakan reka J1 (impeccable/frontend-design): baris kecil `.s` dalam `index.tmpl` = Figtree, bukan mono (REKA: mono untuk data sahaja). Rekod butir **wakil** gantikan YouTube Unlisted dengan fail akhir (sha = `video/JANA.json`). | agen | Sab 19 – Isn 21 Dis | `video/demo.mp4` + `video/JANA.json`; `semak_hantar` item video/youtube Linkproof lulus | §10 V1–V12; RT-P9 | ⬜ |

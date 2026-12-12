@@ -1,0 +1,14 @@
+{
+  "_note": "Field limits of the Marketplace listing form, as published by Atlassian. tests/marketplace-listing.test.ts reads them; change a value here only with a newer source.",
+  "_sources": [
+    "https://developer.atlassian.com/platform/marketplace/marketplace-app-listing-principles/",
+    "https://developer.atlassian.com/platform/marketplace/building-your-presence-on-marketplace/"
+  ],
+  "taglineMax": 130,
+  "summaryMax": 250,
+  "highlights": 3,
+  "highlightTitleMax": 50,
+  "highlightBodyMax": 220,
+  "logo": { "width": 144, "height": 144, "formats": ["png", "jpg"] },
+  "banner": { "width": 1120, "height": 548, "formats": ["png", "jpg"] }
+}

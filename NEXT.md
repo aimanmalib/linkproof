@@ -1,8 +1,12 @@
 # NEXT — Linkproof
 
-**Langkah seterusnya: M0 — bahan penyenaraian Marketplace** (PELAN baris M0): `docs/marketplace/` = `listing.json` (nama,
-tagline, ringkasan, tiga sorotan, kategori, pautan `/support` + `/privacy` laman), logo + sepanduk (aset sendiri, tiada cap dagang
-pihak ketiga), `PRIVACY.md`, `SUPPORT.md`; teks Inggeris lulus `gilap sumbang --gaya`; ujian ringkas skema `listing.json`.
+**Langkah seterusnya: R1 — `rovo:mcp` dengan alat `check_link` + `skill.md`** (PELAN baris R1): ujian pengendali alat + `forge lint`
+lulus; `app.rovo` hanya bila `forge lint` menerimanya (P0: `rovo:mcp` diterima hingga 5 Jan 2027). Mesti bermula sebelum
+Kha 17 Dis 08:00 MYT; selepas itu potong + angka di sini.
+
+M0 ✅ (12 Dis, D55): `docs/marketplace/` lengkap untuk borang RT-P8 `k-55766e58` (`listing.json`, `logo.png`, `banner.png`,
+`PRIVACY.md`, `SUPPORT.md`, `LISTING.md`); `tests/marketplace-listing.test.ts`. Baki hos: `gilap sumbang --gaya` atas
+`LISTING.md`, `PRIVACY.md`, `SUPPORT.md`, `listing.json` (susulan).
 
 W2h ✅ (12 Dis, D54): laman `v0.2.0` hidup; awam `/` + `/judges` = halaman menunggu, `/demo/*` + `/privacy` + `/support` 200;
 pratonton bertoken 20/20 di asal hidup (`cd site && ~/ops/autopilot/bin/ujian-pelayar.sh npx playwright test -c

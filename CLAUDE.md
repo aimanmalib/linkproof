@@ -18,6 +18,7 @@ menyekat bot pratonton (RFC 9309), rantai ubah hala, kebersihan UTM. Projek kedu
 - `docs/JUDGES.md` blok angka = `node scripts/judges-doc.mjs --write` (dari fail emas + `sample.urls`; basi = ujian merah);
   ubah JUDGES.md → `node scripts/judges-laman.mjs` (salinan `/judges` laman).
 - Ubah `engine/`, `locales/`, `config/checks.json` atau `src/site/engine.ts` → `node scripts/enjin-laman.mjs` (bundel penyemak laman, D51).
+- Bahan Marketplace `docs/marketplace/`: `listing.json` = sumber, `LISTING.md` mesti sama (ujian); imej = `node scripts/marketplace-aset.mjs` (D55).
 - `locales/{en,ms}.json` = teks app; `scripts/semak-i18n.mjs` memastikan kunci sama.
 - `site/` = laman kit (Next) dengan `/demo/` statik; konfigurasi `site/kit.config.json`, teks `site/messages/`.
 - Selepas deploy laman: `cd site && ~/ops/autopilot/bin/ujian-pelayar.sh npx playwright test -c playwright.hidup.config.ts`
