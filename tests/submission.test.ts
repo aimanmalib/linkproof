@@ -55,7 +55,7 @@ describe("submission text (J7)", () => {
 
   it("testing instructions open with the site requirement line of docs/JUDGES.md", () => {
     const first = field(md, "Testing instructions").split("\n")[0];
-    const judges = read("docs/JUDGES.md").split("\n")[0].replace(/\*\*/g, "");
+    const judges = (read("docs/JUDGES.md").split("\n")[0] ?? "").replace(/\*\*/g, "");
     expect(first).toBe(judges);
   });
 
