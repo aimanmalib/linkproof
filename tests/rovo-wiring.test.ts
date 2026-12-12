@@ -29,13 +29,15 @@ describe("Rovo manifest", () => {
     expect(more).toEqual([]);
     expect(agent.name).toBe("Linkproof");
     expect(agent.actions).toEqual(["check-link", "campaign-status"]);
-    expect(actions.map((a) => a.key)).toEqual(agent.actions);
+    // The third action is the MCP tool (R1, tests/rovo-mcp.test.ts); it is not one of the agent's actions.
+    expect(actions.map((a) => a.key)).toEqual(["check_link", ...agent.actions]);
     for (const a of actions) expect(a.actionVerb).toBe("GET");
   });
 
   it("maps each action to an export of src/rovo.ts with the inputs the handler reads", () => {
     const want: Record<string, { exp: string; inputs: string[]; required: string[] }> = {
       "check-link": { exp: "checkLink", inputs: ["url", "campaign"], required: ["url"] },
+      check_link: { exp: "checkLink", inputs: ["url", "campaign"], required: ["url"] },
       "campaign-status": { exp: "campaignStatus", inputs: ["workItem", "project"], required: [] },
     };
     for (const a of actions) {

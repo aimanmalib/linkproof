@@ -1,5 +1,8 @@
 # Linkproof (Forge app, Jira). Work item panel + project summary page (L7, no new scope: read:jira-work search) + resolvers.
-# Rovo agent (L8): two read-only actions (GET) over the same check and the same stored results; no new scope, no model called by the app. Egress '*' because users check any public https URL (PRD §6);
+# Rovo agent (L8): two read-only actions (GET) over the same check and the same stored results; no new scope, no model called by the app.
+# MCP (R1): `rovo:mcp` exposes one tool, the read-only action `check_link` (same function as the agent's `check-link`), to MCP
+# clients at https://mcp.atlassian.com/forge/<app id> once a site admin turns it on; `app.rovo` waits until @forge/manifest
+# accepts it (D56). Egress '*' because users check any public https URL (PRD §6);
 # the engine guards (https only, no IP literals or internal hosts) live in engine/. Images '*': the panel shows each page's
 # own og:image in its preview card (only absolute https addresses, engine/preview.ts). Jira scopes: read the work item + its
 # optional URL field, create fix sub-tasks, write the status property (as the signed-in user, D27).
@@ -31,7 +34,28 @@ modules:
       actions:
         - check-link
         - campaign-status
+  rovo:mcp:
+    - key: linkproof-mcp
+      name: Linkproof
+      tools:
+        - check_link
   action:
+    - key: check_link
+      name: Check a link (MCP)
+      function: rovo-check-link
+      actionVerb: GET
+      description: Checks one public https web address now and returns each check with its verdict, reason and fix (share card, noindex, robots.txt for preview bots, redirects, UTM). Read-only; stores nothing.
+      inputs:
+        url:
+          title: URL
+          type: string
+          required: true
+          description: The public http or https address to check.
+        campaign:
+          title: Campaign
+          type: string
+          required: false
+          description: Campaign name the link's utm_campaign must equal, when one is known.
     - key: check-link
       name: Check a link
       function: rovo-check-link
