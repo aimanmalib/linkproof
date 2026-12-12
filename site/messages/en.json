@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "{name}: launch checks for campaign links in Jira",
-    "description": "{name} is a Jira app for marketing teams. It checks each campaign link on a work item: the share card, noindex, robots.txt rules for preview bots, redirects and UTM tags, then opens fix tasks."
+    "description": "{name} is a Jira app for marketing teams. It checks each campaign link on a work item: share card, noindex, robots.txt, redirects and UTM tags, then opens fix tasks."
   },
   "notice": {
     "text": "Built for {event}. The checker on this page reads the five demo pages of this site; the Jira app checks any public link.",
@@ -26,7 +26,7 @@
   },
   "launch": {
     "metaTitle": "{name}: check campaign links before they ship",
-    "metaDescription": "A Jira app for marketing teams. It shows the preview card people will see and catches a forgotten noindex, a robots.txt that turns preview bots away, long redirect chains and broken UTM tags. Opens {date}.",
+    "metaDescription": "A Jira app for marketing teams. It shows the real share card and catches a stray noindex, robots.txt rules that block preview bots, long redirects and broken UTM tags. Opens {date}.",
     "title": "Check every campaign link before it ships.",
     "lead": "{name} is a Jira app for marketing teams. Paste the links on a launch ticket and see the preview card people will get, plus anything that will quietly break it.",
     "opens": "Opens {date}",

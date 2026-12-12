@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import guide from "@/data/judges.json";
+import { pathParts } from "@/lib/path-parts";
 
 // docs/JUDGES.md as the site shows it (site/data/judges.json, written by scripts/judges-laman.mjs; stale = red test).
 type Run = { t: "text" | "strong" | "em" | "code" | "link"; v: string; href?: string };
@@ -23,7 +24,7 @@ function Runs({ runs, inTable = false }: { runs: Run[]; inTable?: boolean }): Re
       const text = inTable && href !== r.href ? r.v.replace(new URL(r.href!).host, "") : r.v;
       if (!inTable) return <a key={i} href={href || "/"} className={`${link} inline-flex min-h-touch items-center break-all`}>{text}</a>;
       // a path may break after a slash, never inside a segment (/demo/ + robots-blocked at 320 px)
-      const parts = text.split(/(?<=\/)(?=.)/);
+      const parts = pathParts(text);
       return (
         <a key={i} href={href || "/"} className={`${link} inline-block min-h-touch py-3`}>
           {parts.map((part, j) => <span key={j}>{j > 0 && <wbr />}<span className="whitespace-nowrap">{part}</span></span>)}

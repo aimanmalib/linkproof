@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "{name}: semakan pelancaran untuk pautan kempen dalam Jira",
-    "description": "{name} ialah app Jira untuk pasukan pemasaran. Ia menyemak setiap pautan kempen pada work item: kad pratonton, noindex, peraturan robots.txt untuk bot pratonton, ubah hala dan tag UTM, kemudian membuka tugasan pembaikan."
+    "description": "{name} ialah app Jira untuk pasukan pemasaran. Ia menyemak setiap pautan kempen pada work item: kad pratonton, noindex, robots.txt, ubah hala dan UTM, kemudian membuka tugasan pembaikan."
   },
   "notice": {
     "text": "Dibina untuk {event}. Penyemak di halaman ini membaca lima halaman demo laman ini; app Jira menyemak mana-mana pautan awam.",
@@ -26,7 +26,7 @@
   },
   "launch": {
     "metaTitle": "{name}: semak pautan kempen sebelum dikongsi",
-    "metaDescription": "App Jira untuk pasukan pemasaran. Ia menunjukkan kad pratonton yang orang akan nampak dan menangkap noindex yang terlupa, robots.txt yang menghalau bot pratonton, rantai ubah hala yang panjang dan tag UTM yang rosak. Dibuka {date}.",
+    "metaDescription": "App Jira untuk pasukan pemasaran. Ia menunjukkan kad pratonton sebenar dan menangkap noindex terlupa, robots.txt yang menyekat bot pratonton, ubah hala panjang dan UTM rosak. Dibuka {date}.",
     "title": "Semak setiap pautan kempen sebelum ia dikongsi.",
     "lead": "{name} ialah app Jira untuk pasukan pemasaran. Tampal pautan pada tiket pelancaran dan lihat kad pratonton yang orang akan dapat, berserta apa sahaja yang akan merosakkannya secara senyap.",
     "opens": "Dibuka {date}",
