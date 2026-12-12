@@ -1,9 +1,12 @@
 # NEXT — Linkproof
 
-**Langkah seterusnya:** **J7** (PELAN baris J7): `docs/SUBMISSION.md` + medan item Linkproof ikut PRD §9; About memakai ayat Impact
-`docs/TEST-RESULTS.md` «Real pages» (sama dengan README). Kemudian J6b (pusingan 2, Isn 21 Dis), J5p di pintu awam (tag `v1.0.0`, nota dalaman,
-pautan video kepala README). J3b bila `k-81a4c941` ditutup (Jum 18 Dis). J6c (huraian laman + buang lookbehind `guide.tsx`) bersama deploy laman
-`v0.2.x` seterusnya; J4s (salinan dek di laman + `slides`) dalam deploy laman SELEPAS suis Sel 22 Dis 04:00 MYT.
+**Langkah seterusnya:** ikut jadual: **J6b** (juri rumah pusingan 2, Isn 21 Dis) dan **J7b** (Isn 21 Dis 12:00 MYT: pilih bonus ikut
+`docs/SUBMISSION.md` «Bonus prize», isi video/pautan pasang, `legasi semak` bila ciptaan `hk-2026-codegeist-2026-linkproof` didaftar).
+J5p di pintu awam (tag `v1.0.0`, nota dalaman, pautan video kepala README). J3b bila `k-81a4c941` ditutup (Jum 18 Dis). J6c bersama
+deploy laman `v0.2.x` seterusnya; J4s dalam deploy laman SELEPAS suis Sel 22 Dis 04:00 MYT.
+
+J7 ✅ (12 Dis, D64): `docs/SUBMISSION.md` (semua medan borang PRD §9; About dengan ayat korpus J6a); `tests/submission.test.ts`
+mengunci had + pitch + ayat korpus + baris tapak JUDGES + App ID; ubah JUDGES baris 1 / korpus = kemas SUBMISSION (ujian merah).
 
 J5 ✅ (12 Dis, D63): `README.md` + `README.ms.md` + fail komuniti; `cd ~/gilap && python3 -m gilap readme ~/linkproof` LULUS ⚠3; ubah angka korpus
 = kemas ayat README (ujian `tests/readme.test.ts` merah bila basi).
