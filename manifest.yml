@@ -3,7 +3,7 @@
 # the engine guards (https only, no IP literals or internal hosts) live in engine/. Images '*': the panel shows each page's
 # own og:image in its preview card (only absolute https addresses, engine/preview.ts). Jira scopes: read the work item + its
 # optional URL field, create fix sub-tasks, write the status property (as the signed-in user, D27).
-# webtrigger `selftest` = development proof only (fixed demo URLs, no input); removed before production (J2).
+# No web trigger: the development `selftest` proof was removed before production (D47); scripts/semak-manifest.mjs refuses one.
 modules:
   jira:issuePanel:
     - key: linkproof-panel
@@ -64,16 +64,11 @@ modules:
           type: string
           required: false
           description: Project key such as LP. Leave empty to use the project the conversation is on.
-  webtrigger:
-    - key: selftest
-      function: selftest-fn
   function:
     - key: resolver
       handler: resolver.handler
     - key: summary-resolver
       handler: summary.handler
-    - key: selftest-fn
-      handler: selftest.run
     - key: rovo-check-link
       handler: rovo.checkLink
     - key: rovo-campaign-status

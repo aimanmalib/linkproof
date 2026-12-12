@@ -20,7 +20,5 @@ export const appConfig: AppConfig = raw.app as AppConfig;
 export const sample: { readonly campaign: string; readonly urls: readonly string[] } = raw.sample;
 /** Project summary page (L7): list limits. */
 export const summaryConfig: { readonly maxItems: Threshold; readonly pageSize: Threshold; readonly searchBatch: Threshold } = raw.summary;
-/** The development selftest checks the same fixed list (one source). */
-export const selftestUrls: readonly string[] = sample.urls;
 /** Rovo agent actions (L8): how many work items one project answer lists (the project page lists them all). */
 export const rovoConfig: { readonly maxItems: Threshold } = raw.rovo;

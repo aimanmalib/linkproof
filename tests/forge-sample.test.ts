@@ -1,7 +1,7 @@
 // «Load sample» / «Remove sample» (L6): the sample adds the five demo campaign links and removes exactly what it added —
 // links, stored results, the fix sub-tasks made for them, and the campaign name it set — never the user's own links.
 import { describe, expect, it } from "vitest";
-import { appConfig, sample, selftestUrls } from "../src/core/app-config";
+import { appConfig, sample } from "../src/core/app-config";
 import { definitions } from "../src/core/definitions";
 import { createFixTasks } from "../src/core/fix-tasks";
 import { addLink, checkLink, load, removeLink, saveSettings } from "../src/core/handlers";
@@ -20,9 +20,8 @@ async function loadedAndChecked() {
 }
 
 describe("sample config", () => {
-  it("is the five demo campaign links, the same list the selftest checks", () => {
+  it("is the five demo campaign links", () => {
     expect(sample.urls).toEqual(DEMO_IDS.map(campaignUrl));
-    expect(selftestUrls).toBe(sample.urls);
     for (const u of sample.urls.filter((u) => !u.includes("bad-utm"))) expect(new URL(u).searchParams.get("utm_campaign")).toBe(sample.campaign);
   });
 

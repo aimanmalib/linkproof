@@ -1,5 +1,5 @@
-// THE link check of the Forge app. The panel resolver (handlers.checkLink) and the development webtrigger (selftest) both call
-// runCheck, and nothing else in src/ calls the engine's checkUrl: tests/forge-selftest.test.ts proves it by spying on this module.
+// THE link check of the Forge app. The panel resolver (handlers.checkLink) and the Rovo action call runCheck, and nothing else
+// in src/ calls the engine's checkUrl: tests/forge-wiring.test.ts proves it by spying on this module.
 import { checkUrl, defaultConfig, type ChecksConfig, type Fetcher, type Report } from "../../engine";
 
 export interface RunOptions {

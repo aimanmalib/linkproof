@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const functions = ["resolver", "summary", "selftest", "rovo"];
+const functions = ["resolver", "summary", "rovo"];
 // Each Custom UI page; `shared` files are copied in from other pages' src (the summary page reuses the panel's base styles).
 const panels = [
   { name: "panel", shared: [] },

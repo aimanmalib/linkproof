@@ -4,7 +4,8 @@
 //   1. schema + module rules from the pinned @forge/manifest package (same major as the CLI's own copy);
 //   2. every function handler "<file>.<export>" resolves to an exported function in dist/<file>.cjs (run `npm run bina` first);
 //   3. every Custom UI resource path exists and holds an index.html; a Rovo prompt resource holds its prompt file;
-//   4. every Rovo agent action is declared, and every action names a declared function.
+//   4. every Rovo agent action is declared, and every action names a declared function;
+//   5. no web trigger: production installs must not carry a public URL that runs checks (D47, the dev `selftest` is gone).
 import { createRequire } from "node:module";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -42,6 +43,8 @@ for (const r of manifest.resources ?? []) {
   if (!existsSync(path.join(root, r.path, file))) problems.push(`resource ${r.key}: ${r.path}/${file} missing`);
 }
 for (const key of promptFiles.keys()) if (!(manifest.resources ?? []).some((r) => r.key === key)) problems.push(`prompt resource ${key} not declared`);
+
+for (const w of manifest.modules?.webtrigger ?? []) problems.push(`webtrigger ${w.key}: not allowed (D47, production has no web trigger)`);
 
 if (problems.length) { for (const p of problems) console.error(`semak-manifest: ${p}`); process.exit(1); }
 console.log(`semak-manifest: ok (${(manifest.modules?.function ?? []).length} functions, ${(manifest.resources ?? []).length} resources)`);
