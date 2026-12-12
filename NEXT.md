@@ -1,8 +1,12 @@
 # NEXT — Linkproof
 
-**Langkah seterusnya:** **J6a** (PELAN baris J6a): larian diukur enjin atas halaman awam milik rumah `*.sasateguh.com` →
-`docs/bukti/korpus/` + jadual agregat TEST-RESULTS dijana skrip (ujian basi merah), JUDGES langkah 6 dengan URL bukan demo, ayat
-angka untuk README/About. Kemudian J4, J5, J7, J6b (pusingan 2, Isn 21 Dis). J3b bila `k-81a4c941` ditutup (Jum 18 Dis).
+**Langkah seterusnya:** **J4** (PELAN baris J4): dek akhir `docs/deck.pdf` + `deck/JANA.json` (≤ 12 slaid, tajuk = empat kriteria
+rasmi), memakai angka korpus J6a. Kemudian J5 (README: ayat Impact dari `docs/TEST-RESULTS.md` «Real pages»), J7, J6b (pusingan 2,
+Isn 21 Dis). J3b bila `k-81a4c941` ditutup (Jum 18 Dis). J6c (pendekkan huraian laman) bersama deploy laman `v0.2.x` seterusnya.
+
+J6a ✅ (12 Dis, D61): enjin atas 19 halaman awam rumah `*.sasateguh.com` → `docs/bukti/korpus/` + blok TEST-RESULTS «Real pages»
+(`node scripts/korpus.mjs --run --write`; `tests/korpus-doc.test.ts` merah bila basi). 10/19 gagal ≥ 1 semakan halaman, maks 4.5 s.
+JUDGES langkah 6 memberi `https://linkproof.sasateguh.com/` (`site/data/judges.json` dikemas; masuk laman hidup pada deploy seterusnya).
 
 J6 ✅ (12 Dis, D60): `docs/juri/banding-1.md` — Linkproof 35/50 GAGAL lawan Claim Check 42 (Launch Desk 32, BrandProof 25);
 tiada hasil pra-hantar rumah lagi (entri `minat`).
