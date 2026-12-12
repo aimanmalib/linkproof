@@ -72,26 +72,22 @@ Pakej juri penuh: video 90–150 s bersuara, dek, README dan laman demo.
 ## ⭐ MULA DI SINI: keadaan
 
 <!-- Pembina: GANTI blok ini setiap potongan (jangan tambah blok bertarikh). -->
-- **G ✅ (12 Dis 00:19–00:30 UTC):** gerbang teras Linkproof (D43).
-  - `forge-deploy.sh development --terima-major` → versi **4** (L4–L8 sekali gus) + `forge install --upgrade` di `one-atlas-asus`
-    (skop `read:jira-work` + `write:jira-work`); `forge install list` = 4 Up-to-date; `forge lint` 0 ralat.
-  - `curl` webtrigger `selftest` → HTTP 200 dalam 5.3 s; lima baris `linkproof.selftest` dalam `forge logs`;
-    `scripts/banding-selftest.mjs` = 5/5 sama dengan fail emas (= jadual JUDGES). e2e pratonton 26/26 (WebKit + Chromium).
-    Bukti `docs/bukti/g/`. Butir wakil halaman projek = `k-76db7cd1`.
-- **L8 ✅, L7 ✅:** ejen Rovo (D41–D42); halaman ringkasan projek (D39–D40).
-- **Potongan seterusnya: L8h** (deploy sudah dibawa G: hanya rekod butir wakil «tiga soalan JUDGES kepada ejen Rovo», sasaran Jum
-  18 Dis, + petik `forge deploy list`/`install list` versi 4), kemudian J1. Langkah pertama SETIAP potongan (PRD §0):
+- **L8h ✅ (12 Dis 00:43 UTC):** versi dev **4** (deploy G 00:19 UTC, membawa ejen Rovo L8) = `forge deploy list` Success +
+  `forge install list` 4 Up-to-date di `one-atlas-asus`; `forge lint` 0 ralat (2 amaran egress `*`, disengajakan PRD §6). Bukti
+  `docs/bukti/l8h/`. Butir wakil Rovo «tiga soalan JUDGES» = **`k-06dbbe15`** (Jum 18 Dis 12:00 MYT) → transkrip
+  `docs/bukti/rovo/transkrip.md`; bila ditutup, petik baris `forge logs` tindakan Rovo pada potongan seterusnya (D44).
+- **G ✅, L8 ✅, L7 ✅:** gerbang teras (D43), ejen Rovo (D41–D42), halaman ringkasan projek (D39–D40).
+- **Butir wakil terbuka (bukan sekatan):** `k-fdf4ed9d` panel P0 (Ahd 13 Dis) · `k-76db7cd1` halaman projek (Isn 14 Dis) ·
+  `k-06dbbe15` Rovo (Jum 18 Dis).
+- **Potongan seterusnya: J1** — rangka pakej juri (≤ Sel 15 Dis 23:59 MYT). Langkah pertama SETIAP potongan (PRD §0):
   1. `date -u`
   2. `python3 ~/kit-pemenang/alat/cari.py giliran ~/linkproof`
   3. baca `NEXT.md`
 - **Peraturan susunan masa (bukan menunggu):**
   - Sab 12 Dis 16:00 MYT dan `k-4cae9954` (entri kembar) masih terbuka → rekod butir tetapan laluan pelayar sendiri (PRD §12).
-  - Jam ≥ **Selasa 15 Dis 12:00 MYT** dan J1 belum ✅ → buat J1 SEBELUM baki L3–L8.
-  - Jam ≥ **Selasa 15 Dis 20:00 MYT** dan G belum ✅ → buat G dengan apa yang ada. Potong L7 dahulu, kemudian L8 (PRD §6 «Gerbang
-    Linkproof»), dan rekod D-entri potong.
   - Selepas **Khamis 17 Dis 08:00 MYT** (beku keluasan PRD §13): tiada permukaan baharu, jadi R1/R2 yang belum bermula dipotong + angka
     dalam NEXT.
-- **Sekatan diketahui:** cakera hos 22 GB bebas (11 Dis 22:30 UTC), dekat lantai pelari 20 GB. Keutamaan barisan = 22 (PRD §12).
+- **Sekatan diketahui:** cakera hos dekat lantai pelari 20 GB — `df -h /` sebelum pakej video. Keutamaan barisan = 22 (PRD §12).
 
 ## Kemajuan
 
@@ -122,7 +118,7 @@ Tanda dan istilah:
 | G | [hos] **Gerbang teras Linkproof (≤ Selasa 15 Dis 23:59 MYT).** `forge deploy -e development` + `forge install --upgrade` di `one-atlas-asus`; `forge lint` 0; webtrigger `selftest` (L4) dipanggil dengan `curl` ke URL `forge webtrigger` → lima URL demo HIDUP disemak dari runtime Forge = jadual JUDGES (baris `linkproof.selftest` dipetik dari `forge logs`); panel dari pelayar = butir wakil (petik baris resolver bila butir ditutup, bukan syarat); rekod butir wakil halaman projek L7 «buka Linkproof dalam sidebar projek, tangkap skrin» (bukan syarat); e2e pratonton laluan PRD §6 butir 1–4 + 6. Laporan gerbang dalam NEXT (apa boleh diklik, jurang). Teras tidak siap → potong L7 dahulu, kemudian L8 (D-entri + angka). RT-P6 legasi diulang bila belum. | agen | Sel 15 Dis 23:59 | `forge install list`; petikan `forge logs` lima baris `linkproof.selftest` = jadual JUDGES; laporan gerbang dalam NEXT; D-entri potong bila ada | §6 «Gerbang Linkproof», §13 fasa 2 | ✅ 12 Dis (D43, `docs/bukti/g/`) |
 | L7 | **Halaman ringkasan semua pautan projek** (`jira:projectPage` atau `jira:globalPage`, D-entri): jadual work item × URL × status, tapis ikut status, pautan ke work item. Potong dahulu jika G tidak siap (PRD §6). | agen | Rab 16 Dis | ujian komponen + e2e pratonton | §6 butir 4 | ✅ |
 | L8 | **Ejen Rovo «Linkproof»** (`rovo:agent` + tindakan `check-link`, `campaign-status`). Baca-sahaja; tiada Forge LLM dipanggil oleh app. Soalan skrip (3) dalam `docs/JUDGES.md` bahagian pilihan. Potong kedua jika G tidak siap. | agen | Rab 16 Dis | ujian pengendali tindakan (input → jawapan berstruktur); `forge lint` lulus | §6 butir 5 | ✅ |
-| L8h | [hos] **Rovo hidup + bukti.** `forge deploy -e development` + `forge install --upgrade`; rekod butir **wakil** «tanya ejen Linkproof tiga soalan skrip JUDGES di `one-atlas-asus`, simpan transkrip ke `~/linkproof/docs/bukti/rovo/`» (sasaran Jum 18 Dis). | agen | Kha 17 Dis | `forge deploy list` + `forge install list` versi baharu; `forge lint` 0; id butir wakil dalam NEXT (baris `forge logs` tindakan Rovo = dipetik bila butir wakil ditutup, BUKAN syarat ✅) | §6 butir 5 | ⬜ |
+| L8h | [hos] **Rovo hidup + bukti.** `forge deploy -e development` + `forge install --upgrade`; rekod butir **wakil** «tanya ejen Linkproof tiga soalan skrip JUDGES di `one-atlas-asus`, simpan transkrip ke `~/linkproof/docs/bukti/rovo/`» (sasaran Jum 18 Dis). | agen | Kha 17 Dis | `forge deploy list` + `forge install list` versi baharu; `forge lint` 0; id butir wakil dalam NEXT (baris `forge logs` tindakan Rovo = dipetik bila butir wakil ditutup, BUKAN syarat ✅) | §6 butir 5 | ✅ 12 Dis (deploy dalam G, versi 4; `docs/bukti/l8h/`; wakil `k-06dbbe15`) |
 | W2 | **Laman penuh (di belakang pratonton L2).** Penyemak interaktif memakai `engine/` YANG SAMA dikompil untuk pelayar atas lima halaman demo (dakwaan tajuk ≤ 5 minit dengan nota panduan, M4), video terbenam, pautan pasang, panduan juri (salinan `docs/JUDGES.md`), `deck.pdf` selepas suis; EN + BM; ganti produk contoh kit sepenuhnya; `THIRD_PARTY.md` «Replaced during the event». Kad pratonton laman = gaya generik L5 (tiada logo pihak ketiga). | agen | Kha 17 – Jum 18 Dis | e2e kit (WebKit iPhone 13 + Chromium 1440) lulus Depot atas laluan juri baharu | §10 M1, M4; §15; RT-P9 | ⬜ |
 | W2h | [hos] **Deploy laman penuh (pratonton).** `deploy.sh v0.2.0`; `/` awam masih halaman menunggu (sebelum `publicAt`), `/demo/` kekal; pratonton bertoken dirender WebKit iPhone 13 tanpa limpahan (`ujian-pelayar.sh`); `meta-awam` rc 0. | agen | Jum 18 Dis | tangkapan `docs/bukti/w2h/`; rc 0 | §10 M1–M10 | ⬜ |
 | M0 | **Bahan penyenaraian Marketplace** (`docs/marketplace/`): `listing.json` (nama, tagline, ringkasan, tiga sorotan, kategori, pautan sokongan + privasi di laman), logo + sepanduk (aset sendiri, tiada cap dagang pihak ketiga), `PRIVACY.md` (data: URL + hasil dalam storan Forge tapak pengguna; app mengambil URL yang pengguna beri sahaja), `SUPPORT.md`. Teks Inggeris lulus `gilap sumbang --gaya`. | agen | Kha 17 Dis | fail wujud; ujian ringkas skema `listing.json` | §6 bonus; §4.3(f) corak; RT-P8 | ⬜ |

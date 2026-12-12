@@ -1,9 +1,11 @@
 # NEXT — Linkproof
 
-**Langkah seterusnya: L8h — Rovo hidup + bukti** (PELAN baris L8h). Deploy + `install --upgrade` SUDAH dibuat dalam G (versi 4 di
-`one-atlas-asus`, Up-to-date). Yang tinggal: rekod butir **wakil** «tanya ejen Linkproof tiga soalan skrip JUDGES di `one-atlas-asus`,
-simpan transkrip ke `~/linkproof/docs/bukti/rovo/`» (sasaran Jum 18 Dis) + petik `forge deploy list`/`forge install list` ke
-`docs/bukti/l8h/`, tanda ✅. Kemudian **J1** (rangka pakej juri, ≤ Sel 15 Dis 23:59 MYT).
+**Langkah seterusnya: J1 — rangka pakej juri** (PELAN baris J1, ≤ Sel 15 Dis 23:59 MYT): item Linkproof dalam `hantar.json`
+(cipta melalui `entri.py hantar` jika tiada; tambah sahaja, `os.replace`), video rangka + dek rangka melalui `~/hackathon/pakej`,
+butir wakil YouTube Unlisted, `semak_hantar` dipetik, RT-P6 legasi bila status `masuk`. `df -h /` sebelum video.
+
+L8h ✅ (12 Dis 00:43 UTC): versi dev 4 Success + Up-to-date, lint 0 ralat (`docs/bukti/l8h/`, D44). Butir wakil Rovo = `k-06dbbe15`
+(Jum 18 Dis 12:00 MYT, transkrip → `docs/bukti/rovo/transkrip.md`).
 
 ## Laporan gerbang G (12 Dis 00:30 UTC)
 - **Boleh diklik di `one-atlas-asus` (app dev versi 4):** panel work item (semak pautan, Load sample, Create fix tasks, Re-check),
@@ -13,7 +15,7 @@ simpan transkrip ke `~/linkproof/docs/bukti/rovo/`» (sasaran Jum 18 Dis) + peti
   baris `linkproof.selftest` dalam `forge logs`, `node scripts/banding-selftest.mjs` = 5/5 sama dengan fail emas / jadual JUDGES;
   e2e pratonton panel + ringkasan 26/26 (WebKit iPhone 13 + Chromium). Bukti `docs/bukti/g/`.
 - **Jurang (butir wakil, bukan sekatan):** baris resolver dari pelayar — panel P0 `k-fdf4ed9d` (Ahd 13 Dis 12:00 MYT), halaman
-  projek `k-76db7cd1` (Isn 14 Dis 12:00 MYT), Rovo (L8h, belum direkod). JUDGES langkah 1–6 dari pelayar = sebahagian butir itu.
+  projek `k-76db7cd1` (Isn 14 Dis 12:00 MYT), Rovo `k-06dbbe15` (Jum 18 Dis 12:00 MYT). JUDGES langkah 1–6 dari pelayar = sebahagian butir itu.
 - **Tiada potongan:** L7 + L8 kekal dalam teras (D43).
 - **RT-P6 legasi:** status entri masih `minat` (belum `masuk`), `hantar.json` belum wujud → ulang dalam J1.
 - Webtrigger dev kekal sehingga J2 (dibuang sebelum production, D29). Undur = `scripts/forge-undur.sh development` (→ `139c41d`).

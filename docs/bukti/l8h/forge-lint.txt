@@ -1,0 +1,10 @@
+# 2026-12-12T00:43:56Z npx forge lint
+/home/claude/linkproof/manifest.yml
+94:4    warning  Global URL usage detected for 'external.fetch.backend' permission in the manifest.yml file. We recommend using a more specific URL.  valid-permissions-required
+
+97:4    warning  Global URL usage detected for 'external.images' permission in the manifest.yml file. We recommend using a more specific URL.  valid-permissions-required
+
+⚠ 2 issues (0 errors, 2 warnings, 0 approvals)
+  Run forge lint --fix to automatically fix 0 errors and 2 warnings.
+
+rc=0
