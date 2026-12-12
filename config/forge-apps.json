@@ -1,0 +1,5 @@
+{
+  "_note": "Two Forge apps from the same code (D48). judges = manifest.yml app.id, shared with judges through a Sharing link (no licence). listing = the copy submitted for Marketplace listing; scripts/forge-salinan.sh deploys it from a temporary copy with this id.",
+  "judges": { "id": "ari:cloud:ecosystem::app/bb68df2b-974f-4c15-90fd-6b73471858ca" },
+  "listing": { "id": "ari:cloud:ecosystem::app/d528bd8f-6b4e-4700-892d-5e1e1599e6ad" }
+}
