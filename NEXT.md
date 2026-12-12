@@ -1,7 +1,11 @@
 # NEXT — Linkproof
 
-**Langkah seterusnya:** **J6** juri rumah pusingan 1 (PELAN baris J6) atas draf video J3 + laman `v0.2.1`; kemudian J4, J5, J7.
-J3b (syot dalam-Jira) bila butir `k-81a4c941` ditutup (Jum 18 Dis); tanpa syot pada Isn 21 Dis = draf J3 ialah video akhir.
+**Langkah seterusnya:** **J6a** (PELAN baris J6a): larian diukur enjin atas halaman awam milik rumah `*.sasateguh.com` →
+`docs/bukti/korpus/` + jadual agregat TEST-RESULTS dijana skrip (ujian basi merah), JUDGES langkah 6 dengan URL bukan demo, ayat
+angka untuk README/About. Kemudian J4, J5, J7, J6b (pusingan 2, Isn 21 Dis). J3b bila `k-81a4c941` ditutup (Jum 18 Dis).
+
+J6 ✅ (12 Dis, D60): `docs/juri/banding-1.md` — Linkproof 34/50 GAGAL lawan Claim Check 42 (Launch Desk 32, BrandProof 25);
+tiada hasil pra-hantar rumah lagi (entri `minat`).
 
 J3 draf ✅ (12 Dis, D59): `video/demo.mp4` 106.2 s (sha `8d0aba45`, −16.5 LUFS, −3.3 dBTP), susunan V9 dengan babak peralihan
 tertahan (mesej sebenar pengesah, `tests/video-filem.test.ts`), panel sebenar pada 14.0 s, `video/demo.srt` 48 baris; `semak_hantar`
