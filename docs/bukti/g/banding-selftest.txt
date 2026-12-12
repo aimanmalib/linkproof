@@ -1,0 +1,6 @@
+good            live pass 7/7  golden pass
+no-image        live fail 6/7  golden fail
+noindex         live fail 6/7  golden fail
+robots-blocked  live fail 6/7  golden fail
+bad-utm         live fail 6/7  golden fail
+banding-selftest: 5 of 5 match the golden reports

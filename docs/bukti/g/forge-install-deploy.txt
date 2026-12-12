@@ -1,0 +1,8 @@
+# forge install list (2026-12-12T00:26:06Z)
+│ Installation ID                      │ Environment │ Installed in │ Connected to                       │ Version │ Status     │
+│ a47e58e8-fd09-46c3-98b0-a90247677270 │ development │ Site         │ one-atlas-asus.atlassian.net: Jira │ 4       │ Up-to-date │
+
+# forge deploy list -e development (latest 3)
+│ 2026-12-12T00:19:29.157Z │ <pembangun>           │ default          │ 4             │ Success │ N/A       │ Active (expires 2027-03-12) │
+│ 2026-12-11T15:56:58.724Z │ <pembangun>           │ default          │ 3             │ Success │ N/A       │ N/A                         │
+│ 2026-12-11T15:17:54.233Z │ <pembangun>           │ default          │ 3             │ Success │ N/A       │ N/A                         │

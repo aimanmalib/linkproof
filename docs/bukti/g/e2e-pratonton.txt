@@ -1,0 +1,1 @@
+npx playwright test -c tests/e2e (ujian-pelayar.sh, 2026-12-12T00:28:13Z): 26 passed (1.5m) — WebKit iPhone 13 + Chromium, panel.spec.ts + summary.spec.ts
