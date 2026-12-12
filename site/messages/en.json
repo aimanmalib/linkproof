@@ -258,5 +258,83 @@
       "body": "MIT licence. The code goes public with the full site, together with a notice for every third-party package it uses."
     },
     "footer": "Built for {event}. The sample pages are fictional."
+  },
+  "policy": {
+    "updated": "Last changed",
+    "nav": "Privacy and support"
+  },
+  "privacy": {
+    "metaTitle": "Privacy · Linkproof",
+    "title": "Privacy",
+    "lead": "What the Linkproof app for Jira keeps, what it fetches, and what this website does with your visit.",
+    "rows": {
+      "stored": {
+        "title": "What the app keeps",
+        "answer": "Your links and their last result, on your own Jira site.",
+        "body": "For each work item: the links you add, their campaign name and the last result of each check, kept in the app's own Forge storage on your site. A status is written to a work item property. No page content is stored."
+      },
+      "personal": {
+        "title": "Personal data",
+        "answer": "None collected.",
+        "body": "Work item ids and keys are used to file results. No user names, e-mail addresses or account ids are stored."
+      },
+      "leaving": {
+        "title": "What leaves Atlassian",
+        "answer": "Only requests to the public addresses you add.",
+        "body": "The app fetches the page you add, its robots.txt and its share image, over https only. Nothing is sent to any other service: no analytics and no AI model."
+      },
+      "permissions": {
+        "title": "Permissions",
+        "answer": "Read and write work items, app storage, and fetching public pages.",
+        "body": "Write access is used for the status property, and for fix sub-tasks only after you confirm them. Jira calls run as the signed-in user, so Jira's own permissions apply."
+      },
+      "hosting": {
+        "title": "Where it runs",
+        "answer": "On Atlassian Forge. There is no external server.",
+        "body": "Checks run inside the app on Atlassian's platform. Pages are read as text; their scripts are never run."
+      },
+      "site": {
+        "title": "This website",
+        "answer": "No analytics and no tracking scripts.",
+        "body": "The site sets a cookie for your language choice, and a second one only if you open a preview link before launch. Pages are delivered through a content delivery network."
+      }
+    }
+  },
+  "support": {
+    "metaTitle": "Support · Linkproof",
+    "title": "Support",
+    "lead": "How to read a result, where to try the checks, and how to reach us when something looks wrong.",
+    "rows": {
+      "start": {
+        "title": "Reading a result",
+        "answer": "Every check says pass, warning or fail, with the reason and the fix.",
+        "body": "Open the Linkproof panel on the work item. Each link shows its share card and one line per check. Failing checks can become fix sub-tasks, which you confirm first."
+      },
+      "samples": {
+        "title": "Try it first",
+        "answer": "Five sample pages on this site each break one thing on purpose.",
+        "body": "Paste any address under /demo/ into the panel to see a pass and each kind of failure. The pages and the campaign on them are fictional."
+      },
+      "blocked": {
+        "title": "A link is not checked",
+        "answer": "Linkproof refuses IP addresses, internal host names and private networks.",
+        "body": "Use the public domain name of the page. Pages behind a sign-in cannot be checked, because the app reads pages as a signed-out visitor."
+      },
+      "insecure": {
+        "title": "An http:// link fails",
+        "answer": "The app checks the https:// version and reports that.",
+        "body": "Share the https:// address, and redirect http to https on your site."
+      },
+      "security": {
+        "title": "A security problem",
+        "answer": "Report it privately, not in a public thread.",
+        "body": "Use the contact below and describe what you found and how to see it. Please allow time for a fix before you share details publicly."
+      }
+    },
+    "contact": {
+      "title": "Contact",
+      "with": "Write to",
+      "listing": "Use the support contact on the app's listing page in the Atlassian Marketplace. Include the work item link and the address you checked."
+    }
   }
 }

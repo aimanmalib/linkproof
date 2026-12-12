@@ -18,6 +18,8 @@ export const config = kit as {
   currencySymbol: string;
   /** Launch switch (lib/launch.ts): the waiting page is public until publicAt; dates are shown in timeZone. */
   site: { publicAt: string; previewCookieDays: number; timeZone: string };
+  /** /privacy and /support: date of the last text change (YYYY-MM-DD) and an optional public contact address. */
+  policy: { updated: string; contact: string };
 };
 
 /** Public address. KIT_URL overrides kit.config.json for local checks and previews; production reads the file. */

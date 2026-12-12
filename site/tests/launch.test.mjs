@@ -43,6 +43,14 @@ test("demo pages and the waiting page itself are always open", () => {
   assert.deepEqual(decide({ ...base, pathname: "/demonstration" }), { kind: "waiting" });
 });
 
+test("privacy and support pages are open before launch: the app listing links to them", () => {
+  for (const pathname of ["/privacy", "/support"]) {
+    assert.deepEqual(decide({ ...base, pathname }), { kind: "open" }, pathname);
+    assert.deepEqual(decide({ ...base, pathname, now: after }), { kind: "open" }, pathname);
+  }
+  assert.deepEqual(decide({ ...base, pathname: "/privacy-extra" }), { kind: "waiting" });
+});
+
 test("a valid ?preview= grants the cookie and drops the token from the address", () => {
   assert.deepEqual(decide({ ...base, search: "?preview=s3cret-token" }), { kind: "grant", location: "/" });
   assert.deepEqual(decide({ ...base, pathname: "/try", search: "?lang=ms&preview=s3cret-token" }), { kind: "grant", location: "/try?lang=ms" });

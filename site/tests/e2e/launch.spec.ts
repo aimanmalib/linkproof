@@ -48,6 +48,28 @@ test("before launch: / is the waiting page, noindex, with a full share card in t
   log.expectClean();
 });
 
+test("before launch: privacy and support are open, indexable, linked from the footer, in both languages", async ({ page }) => {
+  const log = watch(page);
+  for (const kind of ["privacy", "support"] as const) {
+    const response = await page.goto(`${PRE}/${kind}`);
+    expect(response?.status()).toBe(200);
+    expect(response?.headers()["x-robots-tag"]).toBeUndefined();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(en[kind].title);
+    await expect(page.getByTestId(`policy-${kind}`).getByRole("heading", { level: 2 })).toHaveCount(Object.keys(en[kind].rows).length + 1);
+    await expectFloor(page);
+  }
+  await page.goto(`${PRE}/`);
+  await page.getByRole("contentinfo").getByRole("link", { name: en.privacy.title }).click();
+  await expect(page).toHaveURL(/\/privacy$/);
+  await page.getByRole("button", { name: "BM" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(ms.privacy.title);
+  await page.setViewportSize(NARROW);
+  await expectFloor(page);
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expectFloor(page);
+  log.expectClean();
+});
+
 test("before launch: every full-site page shows the waiting page", async ({ page }) => {
   for (const path of ["/try", "/stage", "/dev"]) {
     const response = await page.goto(`${PRE}${path}`);

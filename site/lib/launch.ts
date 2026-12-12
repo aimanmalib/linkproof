@@ -1,8 +1,11 @@
 // The launch switch: before `site.publicAt` (kit.config.json) the public sees the waiting page; a preview token opens the
 // full site. Pure functions with no imports, so proxy.ts, pages and `node --test` all share them.
 
-/** Paths that are always public, whatever the clock says: the demo fixtures the Jira app checks, and the waiting page. */
-export const ALWAYS_OPEN = ["/demo", "/launch"];
+/**
+ * Paths that are always public, whatever the clock says: the demo fixtures the Jira app checks, the waiting page, and the
+ * privacy and support pages that the app listing links to.
+ */
+export const ALWAYS_OPEN = ["/demo", "/launch", "/privacy", "/support"];
 export const WAITING_PATH = "/launch";
 export const PREVIEW_COOKIE = "lp_preview";
 export const PREVIEW_PARAM = "preview";

@@ -69,6 +69,12 @@ export async function SiteFooter() {
           <Link href="/stage" prefetch={false} className={linkClass}>
             {t("hero.secondary")}
           </Link>
+          <Link href="/privacy" prefetch={false} className={linkClass}>
+            {t("privacy.title")}
+          </Link>
+          <Link href="/support" prefetch={false} className={linkClass}>
+            {t("support.title")}
+          </Link>
           {config.repo && (
             <a href={config.repo} className={linkClass}>
               {t("footer.source")}

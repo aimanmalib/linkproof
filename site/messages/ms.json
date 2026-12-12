@@ -258,5 +258,83 @@
       "body": "Lesen MIT. Kod diterbitkan bersama laman penuh, berserta notis bagi setiap pakej pihak ketiga yang dipakainya."
     },
     "footer": "Dibina untuk {event}. Halaman contoh adalah rekaan."
+  },
+  "policy": {
+    "updated": "Kali terakhir diubah",
+    "nav": "Privasi dan sokongan"
+  },
+  "privacy": {
+    "metaTitle": "Privasi · Linkproof",
+    "title": "Privasi",
+    "lead": "Apa yang app Linkproof untuk Jira simpan, apa yang ia ambil, dan apa yang laman ini buat dengan lawatan anda.",
+    "rows": {
+      "stored": {
+        "title": "Apa yang app simpan",
+        "answer": "Pautan anda dan keputusan terakhirnya, di tapak Jira anda sendiri.",
+        "body": "Untuk setiap work item: pautan yang anda tambah, nama kempennya dan keputusan terakhir setiap semakan, disimpan dalam storan Forge app di tapak anda. Satu status ditulis ke property work item. Kandungan halaman tidak disimpan."
+      },
+      "personal": {
+        "title": "Data peribadi",
+        "answer": "Tiada yang dikumpul.",
+        "body": "Id dan kunci work item dipakai untuk menyimpan keputusan. Tiada nama pengguna, alamat e-mel atau id akaun disimpan."
+      },
+      "leaving": {
+        "title": "Apa yang keluar dari Atlassian",
+        "answer": "Hanya permintaan ke alamat awam yang anda tambah.",
+        "body": "App mengambil halaman yang anda tambah, robots.txt dan imej kongsinya, melalui https sahaja. Tiada apa dihantar ke servis lain: tiada analitik dan tiada model AI."
+      },
+      "permissions": {
+        "title": "Kebenaran",
+        "answer": "Baca dan tulis work item, storan app, dan mengambil halaman awam.",
+        "body": "Akses tulis dipakai untuk property status, dan untuk sub-task pembaikan hanya selepas anda mengesahkannya. Panggilan Jira berjalan sebagai pengguna yang log masuk, jadi kebenaran Jira sendiri terpakai."
+      },
+      "hosting": {
+        "title": "Di mana ia berjalan",
+        "answer": "Di Atlassian Forge. Tiada pelayan luar.",
+        "body": "Semakan berjalan di dalam app pada platform Atlassian. Halaman dibaca sebagai teks; skripnya tidak pernah dijalankan."
+      },
+      "site": {
+        "title": "Laman ini",
+        "answer": "Tiada analitik dan tiada skrip penjejak.",
+        "body": "Laman ini menetapkan satu kuki untuk pilihan bahasa anda, dan kuki kedua hanya jika anda membuka pautan pratonton sebelum pelancaran. Halaman dihantar melalui rangkaian penghantaran kandungan."
+      }
+    }
+  },
+  "support": {
+    "metaTitle": "Sokongan · Linkproof",
+    "title": "Sokongan",
+    "lead": "Cara membaca keputusan, tempat mencuba semakan, dan cara menghubungi kami bila sesuatu kelihatan salah.",
+    "rows": {
+      "start": {
+        "title": "Membaca keputusan",
+        "answer": "Setiap semakan menyatakan lulus, amaran atau gagal, dengan sebab dan pembaikan.",
+        "body": "Buka panel Linkproof pada work item. Setiap pautan menunjukkan kad kongsinya dan satu baris bagi setiap semakan. Semakan yang gagal boleh menjadi sub-task pembaikan, yang anda sahkan dahulu."
+      },
+      "samples": {
+        "title": "Cuba dahulu",
+        "answer": "Lima halaman contoh di laman ini, setiap satu sengaja merosakkan satu perkara.",
+        "body": "Tampal mana-mana alamat di bawah /demo/ ke dalam panel untuk melihat lulus dan setiap jenis kegagalan. Halaman dan kempen di dalamnya adalah rekaan."
+      },
+      "blocked": {
+        "title": "Pautan tidak disemak",
+        "answer": "Linkproof menolak alamat IP, nama hos dalaman dan rangkaian peribadi.",
+        "body": "Guna nama domain awam halaman itu. Halaman di sebalik log masuk tidak boleh disemak, kerana app membaca halaman sebagai pelawat yang tidak log masuk."
+      },
+      "insecure": {
+        "title": "Pautan http:// gagal",
+        "answer": "App menyemak versi https:// dan melaporkannya.",
+        "body": "Kongsi alamat https://, dan ubah hala http ke https di laman anda."
+      },
+      "security": {
+        "title": "Masalah keselamatan",
+        "answer": "Laporkan secara peribadi, bukan dalam perbincangan awam.",
+        "body": "Guna hubungan di bawah dan terangkan apa yang anda temui serta cara melihatnya. Beri masa untuk pembaikan sebelum anda berkongsi butirannya secara awam."
+      }
+    },
+    "contact": {
+      "title": "Hubungi",
+      "with": "Tulis kepada",
+      "listing": "Guna hubungan sokongan pada halaman penyenaraian app di Atlassian Marketplace. Sertakan pautan work item dan alamat yang anda semak."
+    }
   }
 }
