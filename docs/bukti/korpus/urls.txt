@@ -1,0 +1,22 @@
+# J6a corpus: public pages owned by the house (*.sasateguh.com), checked as published — no client sites, no third-party brands.
+# One https URL per line; `node scripts/korpus.mjs --run` reads this list (code holds no URLs). Left out: pages behind a
+# login (dobi, studio) and hosts that did not answer on 12 Dec 2026 (digital, aifatwa).
+https://sasateguh.com/
+https://www.sasateguh.com/
+https://linkproof.sasateguh.com/
+https://izin.sasateguh.com/
+https://pustaka.sasateguh.com/
+https://tambat.sasateguh.com/
+https://lafaz.sasateguh.com/
+https://bayarkit.sasateguh.com/
+https://semak-mypii.sasateguh.com/
+https://mypii.sasateguh.com/
+https://sampan.sasateguh.com/
+https://roadrisk.sasateguh.com/
+https://mengaji.sasateguh.com/
+https://hadir.sasateguh.com/
+https://sisir.sasateguh.com/
+https://ruangvr.sasateguh.com/
+https://kalis.sasateguh.com/
+https://amanah.sasateguh.com/
+https://redah.sasateguh.com/

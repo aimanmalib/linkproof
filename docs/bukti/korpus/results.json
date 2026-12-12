@@ -1,0 +1,861 @@
+{
+  "ranAt": "2026-12-12T08:15:41.959Z",
+  "runtime": "node v22.23.5",
+  "reports": [
+    {
+      "url": "https://sasateguh.com/",
+      "finalUrl": "https://sasateguh.com/",
+      "hops": 0,
+      "verdict": "fail",
+      "complete": true,
+      "elapsedMs": 982,
+      "results": [
+        {
+          "id": "http-status",
+          "verdict": "pass",
+          "reason": "reason.http-status.ok"
+        },
+        {
+          "id": "og-text",
+          "verdict": "pass",
+          "reason": "reason.og-text.ok"
+        },
+        {
+          "id": "og-image",
+          "verdict": "pass",
+          "reason": "reason.og-image.ok"
+        },
+        {
+          "id": "twitter-card",
+          "verdict": "pass",
+          "reason": "reason.twitter-card.ok"
+        },
+        {
+          "id": "noindex",
+          "verdict": "pass",
+          "reason": "reason.noindex.ok"
+        },
+        {
+          "id": "robots-preview",
+          "verdict": "pass",
+          "reason": "reason.robots-preview.ok"
+        },
+        {
+          "id": "utm",
+          "verdict": "fail",
+          "reason": "reason.utm.missing"
+        }
+      ]
+    },
+    {
+      "url": "https://www.sasateguh.com/",
+      "finalUrl": "https://sasateguh.com/",
+      "hops": 1,
+      "verdict": "fail",
+      "complete": true,
+      "elapsedMs": 548,
+      "results": [
+        {
+          "id": "http-status",
+          "verdict": "pass",
+          "reason": "reason.http-status.redirected"
+        },
+        {
+          "id": "og-text",
+          "verdict": "pass",
+          "reason": "reason.og-text.ok"
+        },
+        {
+          "id": "og-image",
+          "verdict": "pass",
+          "reason": "reason.og-image.ok"
+        },
+        {
+          "id": "twitter-card",
+          "verdict": "pass",
+          "reason": "reason.twitter-card.ok"
+        },
+        {
+          "id": "noindex",
+          "verdict": "pass",
+          "reason": "reason.noindex.ok"
+        },
+        {
+          "id": "robots-preview",
+          "verdict": "pass",
+          "reason": "reason.robots-preview.ok"
+        },
+        {
+          "id": "utm",
+          "verdict": "fail",
+          "reason": "reason.utm.missing"
+        }
+      ]
+    },
+    {
+      "url": "https://linkproof.sasateguh.com/",
+      "finalUrl": "https://linkproof.sasateguh.com/",
+      "hops": 0,
+      "verdict": "fail",
+      "complete": true,
+      "elapsedMs": 596,
+      "results": [
+        {
+          "id": "http-status",
+          "verdict": "pass",
+          "reason": "reason.http-status.ok"
+        },
+        {
+          "id": "og-text",
+          "verdict": "warn",
+          "reason": "reason.og-text.description-long"
+        },
+        {
+          "id": "og-image",
+          "verdict": "pass",
+          "reason": "reason.og-image.ok"
+        },
+        {
+          "id": "twitter-card",
+          "verdict": "pass",
+          "reason": "reason.twitter-card.ok"
+        },
+        {
+          "id": "noindex",
+          "verdict": "fail",
+          "reason": "reason.noindex.meta"
+        },
+        {
+          "id": "robots-preview",
+          "verdict": "pass",
+          "reason": "reason.robots-preview.ok"
+        },
+        {
+          "id": "utm",
+          "verdict": "fail",
+          "reason": "reason.utm.missing"
+        }
+      ]
+    },
+    {
+      "url": "https://izin.sasateguh.com/",
+      "finalUrl": "https://izin.sasateguh.com/",
+      "hops": 0,
+      "verdict": "fail",
+      "complete": true,
+      "elapsedMs": 4499,
+      "results": [
+        {
+          "id": "http-status",
+          "verdict": "pass",
+          "reason": "reason.http-status.ok"
+        },
+        {
+          "id": "og-text",
+          "verdict": "pass",
+          "reason": "reason.og-text.ok"
+        },
+        {
+          "id": "og-image",
+          "verdict": "pass",
+          "reason": "reason.og-image.ok"
+        },
+        {
+          "id": "twitter-card",
+          "verdict": "pass",
+          "reason": "reason.twitter-card.ok"
+        },
+        {
+          "id": "noindex",
+          "verdict": "pass",
+          "reason": "reason.noindex.ok"
+        },
+        {
+          "id": "robots-preview",
+          "verdict": "pass",
+          "reason": "reason.robots-preview.ok"
+        },
+        {
+          "id": "utm",
+          "verdict": "fail",
+          "reason": "reason.utm.missing"
+        }
+      ]
+    },
+    {
+      "url": "https://pustaka.sasateguh.com/",
+      "finalUrl": "https://pustaka.sasateguh.com/",
+      "hops": 0,
+      "verdict": "fail",
+      "complete": true,
+      "elapsedMs": 282,
+      "results": [
+        {
+          "id": "http-status",
+          "verdict": "pass",
+          "reason": "reason.http-status.ok"
+        },
+        {
+          "id": "og-text",
+          "verdict": "pass",
+          "reason": "reason.og-text.ok"
+        },
+        {
+          "id": "og-image",
+          "verdict": "pass",
+          "reason": "reason.og-image.ok"
+        },
+        {
+          "id": "twitter-card",
+          "verdict": "pass",
+          "reason": "reason.twitter-card.ok"
+        },
+        {
+          "id": "noindex",
+          "verdict": "fail",
+          "reason": "reason.noindex.meta"
+        },
+        {
+          "id": "robots-preview",
+          "verdict": "fail",
+          "reason": "reason.robots-preview.blocked"
+        },
+        {
+          "id": "utm",
+          "verdict": "fail",
+          "reason": "reason.utm.missing"
+        }
+      ]
+    },
+    {
+      "url": "https://tambat.sasateguh.com/",
+      "finalUrl": "https://tambat.sasateguh.com/",
+      "hops": 0,
+      "verdict": "fail",
+      "complete": true,
+      "elapsedMs": 303,
+      "results": [
+        {
+          "id": "http-status",
+          "verdict": "pass",
+          "reason": "reason.http-status.ok"
+        },
+        {
+          "id": "og-text",
+          "verdict": "pass",
+          "reason": "reason.og-text.ok"
+        },
+        {
+          "id": "og-image",
+          "verdict": "pass",
+          "reason": "reason.og-image.ok"
+        },
+        {
+          "id": "twitter-card",
+          "verdict": "pass",
+          "reason": "reason.twitter-card.ok"
+        },
+        {
+          "id": "noindex",
+          "verdict": "pass",
+          "reason": "reason.noindex.ok"
+        },
+        {
+          "id": "robots-preview",
+          "verdict": "pass",
+          "reason": "reason.robots-preview.ok"
+        },
+        {
+          "id": "utm",
+          "verdict": "fail",
+          "reason": "reason.utm.missing"
+        }
+      ]
+    },
+    {
+      "url": "https://lafaz.sasateguh.com/",
+      "finalUrl": "https://lafaz.sasateguh.com/",
+      "hops": 0,
+      "verdict": "fail",
+      "complete": true,
+      "elapsedMs": 301,
+      "results": [
+        {
+          "id": "http-status",
+          "verdict": "pass",
+          "reason": "reason.http-status.ok"
+        },
+        {
+          "id": "og-text",
+          "verdict": "pass",
+          "reason": "reason.og-text.ok"
+        },
+        {
+          "id": "og-image",
+          "verdict": "pass",
+          "reason": "reason.og-image.ok"
+        },
+        {
+          "id": "twitter-card",
+          "verdict": "pass",
+          "reason": "reason.twitter-card.ok"
+        },
+        {
+          "id": "noindex",
+          "verdict": "fail",
+          "reason": "reason.noindex.header"
+        },
+        {
+          "id": "robots-preview",
+          "verdict": "pass",
+          "reason": "reason.robots-preview.ok"
+        },
+        {
+          "id": "utm",
+          "verdict": "fail",
+          "reason": "reason.utm.missing"
+        }
+      ]
+    },
+    {
+      "url": "https://bayarkit.sasateguh.com/",
+      "finalUrl": "https://bayarkit.sasateguh.com/",
+      "hops": 0,
+      "verdict": "fail",
+      "complete": true,
+      "elapsedMs": 284,
+      "results": [
+        {
+          "id": "http-status",
+          "verdict": "pass",
+          "reason": "reason.http-status.ok"
+        },
+        {
+          "id": "og-text",
+          "verdict": "pass",
+          "reason": "reason.og-text.ok"
+        },
+        {
+          "id": "og-image",
+          "verdict": "pass",
+          "reason": "reason.og-image.ok"
+        },
+        {
+          "id": "twitter-card",
+          "verdict": "pass",
+          "reason": "reason.twitter-card.ok"
+        },
+        {
+          "id": "noindex",
+          "verdict": "fail",
+          "reason": "reason.noindex.meta"
+        },
+        {
+          "id": "robots-preview",
+          "verdict": "pass",
+          "reason": "reason.robots-preview.ok"
+        },
+        {
+          "id": "utm",
+          "verdict": "fail",
+          "reason": "reason.utm.missing"
+        }
+      ]
+    },
+    {
+      "url": "https://semak-mypii.sasateguh.com/",
+      "finalUrl": "https://semak-mypii.sasateguh.com/",
+      "hops": 0,
+      "verdict": "fail",
+      "complete": true,
+      "elapsedMs": 202,
+      "results": [
+        {
+          "id": "http-status",
+          "verdict": "pass",
+          "reason": "reason.http-status.ok"
+        },
+        {
+          "id": "og-text",
+          "verdict": "warn",
+          "reason": "reason.og-text.title-fallback"
+        },
+        {
+          "id": "og-image",
+          "verdict": "fail",
+          "reason": "reason.og-image.missing"
+        },
+        {
+          "id": "twitter-card",
+          "verdict": "warn",
+          "reason": "reason.twitter-card.missing"
+        },
+        {
+          "id": "noindex",
+          "verdict": "fail",
+          "reason": "reason.noindex.meta"
+        },
+        {
+          "id": "robots-preview",
+          "verdict": "fail",
+          "reason": "reason.robots-preview.blocked"
+        },
+        {
+          "id": "utm",
+          "verdict": "fail",
+          "reason": "reason.utm.missing"
+        }
+      ]
+    },
+    {
+      "url": "https://mypii.sasateguh.com/",
+      "finalUrl": "https://mypii.sasateguh.com/",
+      "hops": 0,
+      "verdict": "fail",
+      "complete": true,
+      "elapsedMs": 606,
+      "results": [
+        {
+          "id": "http-status",
+          "verdict": "pass",
+          "reason": "reason.http-status.ok"
+        },
+        {
+          "id": "og-text",
+          "verdict": "pass",
+          "reason": "reason.og-text.ok"
+        },
+        {
+          "id": "og-image",
+          "verdict": "pass",
+          "reason": "reason.og-image.ok"
+        },
+        {
+          "id": "twitter-card",
+          "verdict": "pass",
+          "reason": "reason.twitter-card.ok"
+        },
+        {
+          "id": "noindex",
+          "verdict": "pass",
+          "reason": "reason.noindex.ok"
+        },
+        {
+          "id": "robots-preview",
+          "verdict": "pass",
+          "reason": "reason.robots-preview.ok"
+        },
+        {
+          "id": "utm",
+          "verdict": "fail",
+          "reason": "reason.utm.missing"
+        }
+      ]
+    },
+    {
+      "url": "https://sampan.sasateguh.com/",
+      "finalUrl": "https://sampan.sasateguh.com/",
+      "hops": 0,
+      "verdict": "fail",
+      "complete": true,
+      "elapsedMs": 293,
+      "results": [
+        {
+          "id": "http-status",
+          "verdict": "pass",
+          "reason": "reason.http-status.ok"
+        },
+        {
+          "id": "og-text",
+          "verdict": "pass",
+          "reason": "reason.og-text.ok"
+        },
+        {
+          "id": "og-image",
+          "verdict": "pass",
+          "reason": "reason.og-image.ok"
+        },
+        {
+          "id": "twitter-card",
+          "verdict": "pass",
+          "reason": "reason.twitter-card.ok"
+        },
+        {
+          "id": "noindex",
+          "verdict": "pass",
+          "reason": "reason.noindex.ok"
+        },
+        {
+          "id": "robots-preview",
+          "verdict": "pass",
+          "reason": "reason.robots-preview.ok"
+        },
+        {
+          "id": "utm",
+          "verdict": "fail",
+          "reason": "reason.utm.missing"
+        }
+      ]
+    },
+    {
+      "url": "https://roadrisk.sasateguh.com/",
+      "finalUrl": "https://roadrisk.sasateguh.com/",
+      "hops": 0,
+      "verdict": "fail",
+      "complete": true,
+      "elapsedMs": 210,
+      "results": [
+        {
+          "id": "http-status",
+          "verdict": "pass",
+          "reason": "reason.http-status.ok"
+        },
+        {
+          "id": "og-text",
+          "verdict": "pass",
+          "reason": "reason.og-text.ok"
+        },
+        {
+          "id": "og-image",
+          "verdict": "pass",
+          "reason": "reason.og-image.ok"
+        },
+        {
+          "id": "twitter-card",
+          "verdict": "pass",
+          "reason": "reason.twitter-card.ok"
+        },
+        {
+          "id": "noindex",
+          "verdict": "fail",
+          "reason": "reason.noindex.meta"
+        },
+        {
+          "id": "robots-preview",
+          "verdict": "pass",
+          "reason": "reason.robots-preview.ok"
+        },
+        {
+          "id": "utm",
+          "verdict": "fail",
+          "reason": "reason.utm.missing"
+        }
+      ]
+    },
+    {
+      "url": "https://mengaji.sasateguh.com/",
+      "finalUrl": "https://iqra.sasateguh.com/",
+      "hops": 1,
+      "verdict": "fail",
+      "complete": true,
+      "elapsedMs": 694,
+      "results": [
+        {
+          "id": "http-status",
+          "verdict": "pass",
+          "reason": "reason.http-status.redirected"
+        },
+        {
+          "id": "og-text",
+          "verdict": "pass",
+          "reason": "reason.og-text.ok"
+        },
+        {
+          "id": "og-image",
+          "verdict": "pass",
+          "reason": "reason.og-image.ok"
+        },
+        {
+          "id": "twitter-card",
+          "verdict": "pass",
+          "reason": "reason.twitter-card.ok"
+        },
+        {
+          "id": "noindex",
+          "verdict": "fail",
+          "reason": "reason.noindex.meta"
+        },
+        {
+          "id": "robots-preview",
+          "verdict": "pass",
+          "reason": "reason.robots-preview.ok"
+        },
+        {
+          "id": "utm",
+          "verdict": "fail",
+          "reason": "reason.utm.missing"
+        }
+      ]
+    },
+    {
+      "url": "https://hadir.sasateguh.com/",
+      "finalUrl": "https://hadir.sasateguh.com/",
+      "hops": 0,
+      "verdict": "fail",
+      "complete": true,
+      "elapsedMs": 321,
+      "results": [
+        {
+          "id": "http-status",
+          "verdict": "pass",
+          "reason": "reason.http-status.ok"
+        },
+        {
+          "id": "og-text",
+          "verdict": "pass",
+          "reason": "reason.og-text.ok"
+        },
+        {
+          "id": "og-image",
+          "verdict": "pass",
+          "reason": "reason.og-image.ok"
+        },
+        {
+          "id": "twitter-card",
+          "verdict": "pass",
+          "reason": "reason.twitter-card.ok"
+        },
+        {
+          "id": "noindex",
+          "verdict": "fail",
+          "reason": "reason.noindex.meta"
+        },
+        {
+          "id": "robots-preview",
+          "verdict": "fail",
+          "reason": "reason.robots-preview.blocked"
+        },
+        {
+          "id": "utm",
+          "verdict": "fail",
+          "reason": "reason.utm.missing"
+        }
+      ]
+    },
+    {
+      "url": "https://sisir.sasateguh.com/",
+      "finalUrl": "https://sisir.sasateguh.com/",
+      "hops": 0,
+      "verdict": "fail",
+      "complete": true,
+      "elapsedMs": 306,
+      "results": [
+        {
+          "id": "http-status",
+          "verdict": "pass",
+          "reason": "reason.http-status.ok"
+        },
+        {
+          "id": "og-text",
+          "verdict": "pass",
+          "reason": "reason.og-text.ok"
+        },
+        {
+          "id": "og-image",
+          "verdict": "pass",
+          "reason": "reason.og-image.ok"
+        },
+        {
+          "id": "twitter-card",
+          "verdict": "pass",
+          "reason": "reason.twitter-card.ok"
+        },
+        {
+          "id": "noindex",
+          "verdict": "pass",
+          "reason": "reason.noindex.ok"
+        },
+        {
+          "id": "robots-preview",
+          "verdict": "pass",
+          "reason": "reason.robots-preview.ok"
+        },
+        {
+          "id": "utm",
+          "verdict": "fail",
+          "reason": "reason.utm.missing"
+        }
+      ]
+    },
+    {
+      "url": "https://ruangvr.sasateguh.com/",
+      "finalUrl": "https://ruangvr.sasateguh.com/",
+      "hops": 0,
+      "verdict": "fail",
+      "complete": true,
+      "elapsedMs": 268,
+      "results": [
+        {
+          "id": "http-status",
+          "verdict": "pass",
+          "reason": "reason.http-status.ok"
+        },
+        {
+          "id": "og-text",
+          "verdict": "warn",
+          "reason": "reason.og-text.title-fallback"
+        },
+        {
+          "id": "og-image",
+          "verdict": "fail",
+          "reason": "reason.og-image.missing"
+        },
+        {
+          "id": "twitter-card",
+          "verdict": "warn",
+          "reason": "reason.twitter-card.missing"
+        },
+        {
+          "id": "noindex",
+          "verdict": "fail",
+          "reason": "reason.noindex.meta"
+        },
+        {
+          "id": "robots-preview",
+          "verdict": "pass",
+          "reason": "reason.robots-preview.ok"
+        },
+        {
+          "id": "utm",
+          "verdict": "fail",
+          "reason": "reason.utm.missing"
+        }
+      ]
+    },
+    {
+      "url": "https://kalis.sasateguh.com/",
+      "finalUrl": "https://kalis.sasateguh.com/",
+      "hops": 0,
+      "verdict": "fail",
+      "complete": true,
+      "elapsedMs": 322,
+      "results": [
+        {
+          "id": "http-status",
+          "verdict": "pass",
+          "reason": "reason.http-status.ok"
+        },
+        {
+          "id": "og-text",
+          "verdict": "pass",
+          "reason": "reason.og-text.ok"
+        },
+        {
+          "id": "og-image",
+          "verdict": "pass",
+          "reason": "reason.og-image.ok"
+        },
+        {
+          "id": "twitter-card",
+          "verdict": "pass",
+          "reason": "reason.twitter-card.ok"
+        },
+        {
+          "id": "noindex",
+          "verdict": "pass",
+          "reason": "reason.noindex.ok"
+        },
+        {
+          "id": "robots-preview",
+          "verdict": "pass",
+          "reason": "reason.robots-preview.ok"
+        },
+        {
+          "id": "utm",
+          "verdict": "fail",
+          "reason": "reason.utm.missing"
+        }
+      ]
+    },
+    {
+      "url": "https://amanah.sasateguh.com/",
+      "finalUrl": "https://amanah.sasateguh.com/",
+      "hops": 0,
+      "verdict": "fail",
+      "complete": true,
+      "elapsedMs": 207,
+      "results": [
+        {
+          "id": "http-status",
+          "verdict": "pass",
+          "reason": "reason.http-status.ok"
+        },
+        {
+          "id": "og-text",
+          "verdict": "pass",
+          "reason": "reason.og-text.ok"
+        },
+        {
+          "id": "og-image",
+          "verdict": "pass",
+          "reason": "reason.og-image.ok"
+        },
+        {
+          "id": "twitter-card",
+          "verdict": "pass",
+          "reason": "reason.twitter-card.ok"
+        },
+        {
+          "id": "noindex",
+          "verdict": "fail",
+          "reason": "reason.noindex.meta"
+        },
+        {
+          "id": "robots-preview",
+          "verdict": "pass",
+          "reason": "reason.robots-preview.ok"
+        },
+        {
+          "id": "utm",
+          "verdict": "fail",
+          "reason": "reason.utm.missing"
+        }
+      ]
+    },
+    {
+      "url": "https://redah.sasateguh.com/",
+      "finalUrl": "https://redah.sasateguh.com/",
+      "hops": 0,
+      "verdict": "fail",
+      "complete": true,
+      "elapsedMs": 875,
+      "results": [
+        {
+          "id": "http-status",
+          "verdict": "pass",
+          "reason": "reason.http-status.ok"
+        },
+        {
+          "id": "og-text",
+          "verdict": "pass",
+          "reason": "reason.og-text.ok"
+        },
+        {
+          "id": "og-image",
+          "verdict": "pass",
+          "reason": "reason.og-image.ok"
+        },
+        {
+          "id": "twitter-card",
+          "verdict": "pass",
+          "reason": "reason.twitter-card.ok"
+        },
+        {
+          "id": "noindex",
+          "verdict": "pass",
+          "reason": "reason.noindex.ok"
+        },
+        {
+          "id": "robots-preview",
+          "verdict": "pass",
+          "reason": "reason.robots-preview.missing"
+        },
+        {
+          "id": "utm",
+          "verdict": "fail",
+          "reason": "reason.utm.missing"
+        }
+      ]
+    }
+  ]
+}

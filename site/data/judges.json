@@ -174,7 +174,39 @@
      },
      {
       "t": "text",
-      "v": "."
+      "v": ". For example "
+     },
+     {
+      "t": "code",
+      "v": "https://linkproof.sasateguh.com/"
+     },
+     {
+      "t": "text",
+      "v": " (not a demo page): "
+     },
+     {
+      "t": "strong",
+      "v": "UTM tags"
+     },
+     {
+      "t": "text",
+      "v": " fails (the link has no tags) and "
+     },
+     {
+      "t": "strong",
+      "v": "Page status and redirects"
+     },
+     {
+      "t": "text",
+      "v": " passes; the other checks report what the page serves at that moment. The same engine on 19 real pages, with this one: "
+     },
+     {
+      "t": "code",
+      "v": "docs/TEST-RESULTS.md"
+     },
+     {
+      "t": "text",
+      "v": " «Real pages»."
      }
     ],
     [

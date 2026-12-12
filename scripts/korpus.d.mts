@@ -1,0 +1,21 @@
+export const URLS: string;
+export const RESULTS: string;
+export const DOC: string;
+export const START: string;
+export const END: string;
+export const LINK_ONLY: string[];
+export function corpusUrls(text?: string): string[];
+export function aggregate(data: unknown): {
+  links: number;
+  redirected: number;
+  pages: { pass: number; warn: number; fail: number };
+  perCheck: { id: string; pass: number; warn: number; fail: number; notRun: number }[];
+  medianMs: number;
+  maxMs: number;
+  limitMs: number;
+};
+export function impact(a: ReturnType<typeof aggregate>, en?: Record<string, string>): string;
+export function render(data?: unknown): string;
+export function apply(doc: string, block?: string): string;
+export function nodeFetcher(fetchImpl?: typeof fetch): import("../engine").Fetcher;
+export function nodeResolver(host: string): Promise<string[]>;
