@@ -1,0 +1,8 @@
+D68 larian hidup 2026-12-12T10:17:18Z: cd site && LP_BUKTI=docs/bukti/d68 ujian-pelayar.sh npx playwright test -c playwright.hidup.config.ts → 20 passed (46.7s)
+Tangkapan mendarat di <repo>/docs/bukti/d68/ (bukan site/docs/…); PNG tidak dikomit (884K), senarai:
+w2h-check-desktop.png
+w2h-check-iphone.png
+w2h-home-320.png
+w2h-home-desktop.png
+w2h-home-iphone.png
+site/docs wujud selepas larian: TIDAK

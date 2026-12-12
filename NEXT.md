@@ -4,8 +4,8 @@
 `docs/SUBMISSION.md` «Bonus prize», isi video/pautan pasang, `legasi semak` bila ciptaan `hk-2026-codegeist-2026-linkproof` didaftar).
 J5p di pintu awam (tag `v1.0.0`, nota dalaman, pautan video kepala README). J3b bila `k-81a4c941` ditutup (Jum 18 Dis). J4s dalam deploy laman SELEPAS suis Sel 22 Dis 04:00 MYT.
 
-M0 susulan ✅ (12 Dis, D67): `gilap sumbang --gaya` empat fail `docs/marketplace/` lulus (`docs/bukti/m0/gaya.txt`). Larian hidup
-laman: beri `LP_BUKTI=docs/bukti/<potongan>` bila tangkapan mahu dikomit (lalai kini folder bukti autopilot/tmp, bukan `docs/bukti/w2h/`).
+D68 ✅ (12 Dis): `LP_BUKTI` relatif diselesaikan dari akar repo (`site/lib/bukti-dir.ts`), jadi `LP_BUKTI=docs/bukti/<potongan>` dari `site/`
+mendarat di `docs/bukti/` akar; larian hidup 20/20. M0 susulan ✅ (D67): gaya `docs/marketplace/` lulus; lalai tangkapan = folder bukti autopilot/tmp.
 
 J6c ✅ (12 Dis, D66): laman `v0.2.2` hidup (huraian ≤ had, tiada regex lookbehind, `judges.json` J6a); korpus semula 19/10, paling
 lambat 2.1 s → README/SUBMISSION/dek dikemas (dek sha `90de383d…`). Bukti `docs/bukti/j6c/`.
