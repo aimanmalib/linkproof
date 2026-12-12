@@ -20,6 +20,8 @@ menyekat bot pratonton (RFC 9309), rantai ubah hala, kebersihan UTM. Projek kedu
 - Ubah `engine/`, `locales/`, `config/checks.json` atau `src/site/engine.ts` → `node scripts/enjin-laman.mjs` (bundel penyemak laman, D51).
 - `locales/{en,ms}.json` = teks app; `scripts/semak-i18n.mjs` memastikan kunci sama.
 - `site/` = laman kit (Next) dengan `/demo/` statik; konfigurasi `site/kit.config.json`, teks `site/messages/`.
+- Selepas deploy laman: `cd site && ~/ops/autopilot/bin/ujian-pelayar.sh npx playwright test -c playwright.hidup.config.ts`
+  (spec e2e yang sama atas asal hidup melalui token pratonton, D54).
 
 ## Gerbang
 - `bash scripts/gerbang-ujian.sh` = suite penuh (Depot CI). Di hos jalankan satu fail ujian sahaja.

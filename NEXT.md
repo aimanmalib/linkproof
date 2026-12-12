@@ -1,17 +1,14 @@
 # NEXT — Linkproof
 
-**Langkah seterusnya: W2h — deploy laman penuh (pratonton)** (PELAN baris W2h): `df -h /` → `cd site && bash deploy/deploy.sh v0.2.0`;
-`/` awam MASIH halaman menunggu (sebelum `site.publicAt`), `/demo/*` + `/privacy` + `/support` kekal 200; pratonton bertoken
-(`site/deploy/preview.token`) dirender WebKit iPhone 13 + 320 px tanpa limpahan melalui `~/ops/autopilot/bin/ujian-pelayar.sh`;
-penyemak `#check` menjawab lima halaman demo di asal hidup; `meta-awam` rc 0; tangkapan `docs/bukti/w2h/`. Kemudian M0.
+**Langkah seterusnya: M0 — bahan penyenaraian Marketplace** (PELAN baris M0): `docs/marketplace/` = `listing.json` (nama,
+tagline, ringkasan, tiga sorotan, kategori, pautan `/support` + `/privacy` laman), logo + sepanduk (aset sendiri, tiada cap dagang
+pihak ketiga), `PRIVACY.md`, `SUPPORT.md`; teks Inggeris lulus `gilap sumbang --gaya`; ujian ringkas skema `listing.json`.
 
-W2 ✅ (12 Dis, D51–D52):
-- Halaman utama Linkproof + penyemak interaktif (enjin yang sama, bundel `site/lib/engine/`; ubah `engine/`/`locales/`/
-  `config/checks.json` → `node scripts/enjin-laman.mjs`) + `/judges` (ubah `docs/JUDGES.md` → `node scripts/judges-laman.mjs`).
-- `site/kit.config.json`: `video` (YouTube → terbenam) dan `install` (pautan pasang) masih kosong → bahagian itu tidak dipapar.
-  Isi bila `k-bd6f96f7` (YouTube) dan `k-104f2813` (pautan Sharing) ditutup; `slides` selepas J4 (`deck.pdf`).
-- e2e Depot 30/30, bukti `docs/bukti/w2/`.
-- Pembaikan penyemak (D53): jadual `/judges` kini terbaca di iPhone 13 + 320 px; ujian `floor: /judges table keeps words whole`.
+W2h ✅ (12 Dis, D54): laman `v0.2.0` hidup; awam `/` + `/judges` = halaman menunggu, `/demo/*` + `/privacy` + `/support` 200;
+pratonton bertoken 20/20 di asal hidup (`cd site && ~/ops/autopilot/bin/ujian-pelayar.sh npx playwright test -c
+playwright.hidup.config.ts`); `meta-awam` rc 0; bukti `docs/bukti/w2h/`.
+- `site/kit.config.json`: `video` + `install` masih kosong → isi bila `k-bd6f96f7` (YouTube) dan `k-104f2813` (Sharing) ditutup,
+  kemudian deploy laman (`v0.2.x`) + larian hidup yang sama; `slides` selepas J4 (`deck.pdf`).
 
 Butir wakil terbuka (bukan sekatan):
 - J2: `k-104f2813` pautan Sharing (Isn 14 Dis) → `k-b5b88b2e` pasang `sasateguh-dev` + H1 + lima demo dua tapak (Rab 16 Dis) →
@@ -24,6 +21,6 @@ Keadaan lain:
   menunggu ciptaan `hk-2026-codegeist-2026-linkproof` didaftar.
 - `semak_hantar` J1 baki: README (J5), `youtube[]` (`k-bd6f96f7`), `.srt` + produk ≤ 15 s (J3).
 - Undur: Forge dev `scripts/forge-undur.sh development` (→ `b2cf2ad`); production = uninstall (D49); laman
-  `site/deploy/deploy.sh --rollback` (→ v0.1.2).
+  `site/deploy/deploy.sh --rollback` (→ v0.1.3).
 - Pemantau cron `LINKPROOF-PANTAU`; semakan selepas suis = kerja barisan **#7297**.
 - Sab 12 Dis 16:00 MYT: jika butir `k-4cae9954` entri kembar masih terbuka, rekod butir tetapan laluan pelayar sendiri (PRD §12).

@@ -1,0 +1,17 @@
+W2h — deploy laman v0.2.0 (pratonton), 12 Dis 2026 04:40 UTC
+
+deploy.sh v0.2.0: Depot build → "holding linkproof-web:v0.1.3 for rollback" → "v0.2.0 is live at https://linkproof.sasateguh.com"
+meta-awam https://linkproof.sasateguh.com/ → "LULUS https://linkproof.sasateguh.com/  (og:image 53 KB)" rc=0
+
+curl awam (tanpa kuki): / 200 (x-robots-tag: noindex, halaman menunggu) · /judges 200 (noindex, halaman menunggu)
+  /demo /demo/good /demo/no-image /demo/noindex /demo/robots-blocked /demo/bad-utm /privacy /support /robots.txt → 200
+
+Asal hidup, ~/ops/autopilot/bin/ujian-pelayar.sh npx playwright test -c playwright.hidup.config.ts (dari site/):
+  larian 1: 17 passed, 3 failed — 2 = tegasan awam.spec sendiri silap (teks menunggu ada dalam muatan RSC /privacy);
+            1 = floor / [webkit-iphone13]: "pageerror: …/demo/no-image?utm_source=… due to access control checks."
+            (fetch pertama penyemak diputus navigasi ujian; D54)
+  larian 2 (settle() + tegasan h1): 20 passed (1.9m) — WebKit iPhone 13 + Chromium 1440:
+    floor / , floor /judges (lebar peranti + 320 px, selepas tatal, BM), /judges words whole, setiap hasil penyemak 320 px BM,
+    judge-path (lima halaman demo gagal tepat satu kecacatan), awam tanpa kuki, pratonton penuh + tangkapan.
+
+Tangkapan: w2h-home-iphone.png · w2h-home-320.png · w2h-check-iphone.png · w2h-home-desktop.png · w2h-check-desktop.png
