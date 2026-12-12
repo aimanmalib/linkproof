@@ -1,20 +1,21 @@
 {
   "enjin": "pakej-juri",
   "versi": "c404d4477c8e",
-  "masa": "2026-12-12T00:53:20Z",
+  "masa": "2026-12-12T08:28:38Z",
   "pdf": "docs/deck.pdf",
-  "sha256_pdf": "9102956019a789f7a7e9da564124a355e660a736dfb6762e805f029e22f604c9",
-  "bait_pdf": 451761,
+  "sha256_pdf": "5a31010ab7e9b0bab76dbafe2d8f425a30db2b4c324fba6652e07692b5a31f65",
+  "bait_pdf": 446784,
   "html": "deck/index.html",
-  "slaid": 10,
+  "slaid": 12,
   "pptx": null,
   "kandungan": {
     "fail": "deck/kandungan.json",
-    "sha256": "8589867fa56c4abc845ea0478e54f8438d00292582d978daffea5194e3db1ad6"
+    "sha256": "22a35d91f7fbd3f4eae9069c978a6caf4cb538a33d3e099e373ed86fb6da7d30"
   },
   "sumber": [
     "docs/JUDGES.md",
     "docs/CHECKS.md",
+    "docs/TEST-RESULTS.md",
     "docs/PRD-codegeist-2026.md"
   ],
   "tema": {

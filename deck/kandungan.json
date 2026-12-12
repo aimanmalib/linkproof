@@ -1,20 +1,29 @@
 {
- "_nota": "Judge deck (pakej juri, D6). Every number on a slide is in a `sumber` file. Regenerate: python3 -P -E ~/hackathon/pakej dek ~/linkproof",
+ "_nota": "Judge deck (pakej juri, D6; final J4, D62). Every number on a slide is in a `sumber` file. The cover has no `lead` and no link on purpose: the engine paints `lead` in the accent colour (REKA: accent in at most two places per screen). Regenerate: python3 -P -E ~/hackathon/pakej dek ~/linkproof",
  "tajuk": "Linkproof",
  "bahasa": "en",
  "label": "Codegeist 2026 · Apps for Business Teams",
- "sumber": ["docs/JUDGES.md", "docs/CHECKS.md", "docs/PRD-codegeist-2026.md"],
- "tema": ["deck/tema.css"],
+ "sumber": [
+  "docs/JUDGES.md",
+  "docs/CHECKS.md",
+  "docs/TEST-RESULTS.md",
+  "docs/PRD-codegeist-2026.md"
+ ],
+ "tema": [
+  "deck/tema.css"
+ ],
  "slaid": [
   {
    "jenis": "kulit",
    "tajuk": "Linkproof",
-   "lead": "Linkproof checks your campaign link from the Jira work item: the preview card people will see, the noindex you forgot, and the UTM typo, before launch.",
    "kaki": [
-    "Demo pages: https://linkproof.sasateguh.com/demo/",
-    "Built on Atlassian Forge for Jira. Rovo agent included.",
-    "Aiman Malib (Malaysia). Solo."
-   ]
+    "Built on Atlassian Forge for Jira, with a Rovo agent. Aiman Malib (Malaysia), solo."
+   ],
+   "poin": [
+    "Checks your campaign link from the Jira work item: the preview card people will see, the noindex you forgot, and the UTM typo, before launch."
+   ],
+   "gambar": "../docs/bukti/l5/panel-chromium-640-light-en-good-pro.png",
+   "kapsyen": "The Linkproof work item panel, sample links loaded."
   },
   {
    "jenis": "biasa",
@@ -30,6 +39,29 @@
    "kapsyen": "A fictional campaign page whose robots.txt blocks every preview bot."
   },
   {
+   "jenis": "angka",
+   "tajuk": "Measured on real pages",
+   "kriteria": "Potential Impact",
+   "angka": [
+    {
+     "nilai": "19",
+     "label": "live public pages checked with the same engine the app runs"
+    },
+    {
+     "nilai": "10",
+     "label": "of them fail at least one page check, none built for the demo"
+    },
+    {
+     "nilai": "4.5 s",
+     "label": "slowest link, against a limit of 10 s per link"
+    }
+   ],
+   "kaki": [
+    "What failed: search indexing on 10 pages, robots.txt blocking preview bots on 3, a missing preview image on 2.",
+    "Source: Real pages in docs/TEST-RESULTS.md, raw results in the repo."
+   ]
+  },
+  {
    "jenis": "biasa",
    "tajuk": "What it does",
    "kriteria": "Innovation/Idea",
@@ -43,13 +75,33 @@
    "kapsyen": "The work item panel: one passing link opened, four failing links below."
   },
   {
+   "jenis": "biasa",
+   "tajuk": "The launch waits for the links",
+   "kriteria": "Innovation/Idea",
+   "poin": [
+    "A workflow validator, Linkproof: no failing campaign links, sits on the transition that launches a campaign.",
+    "Jira refuses the move while a link still fails, and the message names the failing links by host and path.",
+    "It reads the results the panel stored and runs no check of its own, so the move stays fast.",
+    "Warnings never hold the launch. If stored results cannot be read, the transition goes through."
+   ]
+  },
+  {
    "jenis": "angka",
    "tajuk": "Seven checks per link",
    "kriteria": "Technological Implementation",
    "angka": [
-    {"nilai": "7", "label": "checks on every link, each with a reason and a fix"},
-    {"nilai": "5", "label": "redirect hops followed at most, each one checked again"},
-    {"nilai": "10 s", "label": "time limit per link (default, configurable)"}
+    {
+     "nilai": "7",
+     "label": "checks on every link, each with a reason and a fix"
+    },
+    {
+     "nilai": "5",
+     "label": "redirect hops followed at most, each one checked again"
+    },
+    {
+     "nilai": "10 s",
+     "label": "time limit per link (default, configurable)"
+    }
    ],
    "kaki": [
     "Preview title and description · preview image · card type · robots.txt and preview bots · search indexing · page status and redirects · UTM tags.",
@@ -61,7 +113,7 @@
    "tajuk": "How it is built",
    "kriteria": "Technological Implementation",
    "poin": [
-    "Forge app for Jira: Custom UI panel, project page, Rovo agent, app storage. No external service, no API keys.",
+    "Forge app for Jira: Custom UI panel, project page, workflow validator, Rovo agent, MCP tool, app storage. No external service, no API keys.",
     "The check engine is plain TypeScript with the HTTP fetcher injected, so the same code runs in Forge and in tests.",
     "robots.txt follows RFC 9309 longest-match rules, written from the RFC.",
     "Every threshold and list lives in config/checks.json; the checks page in the repo is generated from it."
@@ -95,23 +147,32 @@
    "tajuk": "Try it in ten minutes",
    "kriteria": "Presentation",
    "angka": [
-    {"nilai": "5", "label": "fictional demo pages, one per kind of problem"},
-    {"nilai": "4", "label": "failing links after Load sample, as the judge guide says"},
-    {"nilai": "4", "label": "fix sub-tasks offered; asking again creates none"}
+    {
+     "nilai": "5",
+     "label": "fictional demo pages, one per kind of problem"
+    },
+    {
+     "nilai": "4",
+     "label": "failing links after Load sample, as the judge guide says"
+    },
+    {
+     "nilai": "4",
+     "label": "fix sub-tasks offered; asking again creates none"
+    }
    ],
    "kaki": [
     "Install, open a task, click Load sample. The judge guide lists the exact result for every demo page.",
-    "Source: the judge guide in the repo."
+    "Demo pages: https://linkproof.sasateguh.com/demo/ · Judge guide: https://linkproof.sasateguh.com/judges"
    ]
   },
   {
    "jenis": "biasa",
-   "tajuk": "Bonus: a Rovo agent that only reads",
+   "tajuk": "Bonus: Rovo agent and MCP tool, both read only",
    "kriteria": "Bonus",
    "poin": [
-    "Ask: Is this link ready to share? The agent checks the page now and answers with the same reasons as the panel.",
-    "Ask: Which campaign links on this work item still fail, and why?",
-    "Ask: Which work items in this project are not ready to launch?"
+    "Ask the agent: Is this link ready to share? It checks the page now and answers with the same reasons as the panel.",
+    "Ask: Which campaign links on this work item still fail, and why? Which work items are not ready to launch?",
+    "The same check is an MCP tool, check_link, for AI clients outside Jira. It never changes a work item."
    ]
   },
   {

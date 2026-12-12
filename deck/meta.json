@@ -1,18 +1,14 @@
 [
  {
-  "text": "Codegeist 2026 · Apps for Business Teams\nLinkproof\n\nLinkproof checks your campaign link from the Jira work item: the preview card people will see, the noindex you forgot, and the UTM typo, before launch.\n\nDemo pages: https://linkproof.sasateguh.com/demo/\n\nBuilt on Atlassian Forge for Jira. Rovo agent included.\n\nAiman Malib (Malaysia). Solo.",
-  "links": [
-   {
-    "href": "https://linkproof.sasateguh.com/demo/",
-    "x": 276,
-    "y": 851.21875,
-    "w": 431,
-    "h": 31
-   }
-  ]
+  "text": "Codegeist 2026 · Apps for Business Teams\nLinkproof\nChecks your campaign link from the Jira work item: the preview card people will see, the noindex you forgot, and the UTM typo, before launch.\nThe Linkproof work item panel, sample links loaded.\n\nBuilt on Atlassian Forge for Jira, with a Rovo agent. Aiman Malib (Malaysia), solo.",
+  "links": []
  },
  {
   "text": "Codegeist 2026 · Apps for Business Teams\nPotential Impact\nThe problem\nCampaigns launch from a Jira work item. Three classic mistakes only show up after the link is shared.\nThe share card is empty: no preview image, or a title the chat app never reads.\nThe page still says noindex, or robots.txt blocks the bots that draw previews.\nA UTM key is misspelt, so the campaign's traffic lands in the wrong report.\nA fictional campaign page whose robots.txt blocks every preview bot.",
+  "links": []
+ },
+ {
+  "text": "Codegeist 2026 · Apps for Business Teams\nPotential Impact\nMeasured on real pages\n19\nlive public pages checked with the same engine the app runs\n10\nof them fail at least one page check, none built for the demo\n4.5 s\nslowest link, against a limit of 10 s per link\n\nWhat failed: search indexing on 10 pages, robots.txt blocking preview bots on 3, a missing preview image on 2.\n\nSource: Real pages in docs/TEST-RESULTS.md, raw results in the repo.",
   "links": []
  },
  {
@@ -20,11 +16,15 @@
   "links": []
  },
  {
+  "text": "Codegeist 2026 · Apps for Business Teams\nInnovation/Idea\nThe launch waits for the links\nA workflow validator, Linkproof: no failing campaign links, sits on the transition that launches a campaign.\nJira refuses the move while a link still fails, and the message names the failing links by host and path.\nIt reads the results the panel stored and runs no check of its own, so the move stays fast.\nWarnings never hold the launch. If stored results cannot be read, the transition goes through.",
+  "links": []
+ },
+ {
   "text": "Codegeist 2026 · Apps for Business Teams\nTechnological Implementation\nSeven checks per link\n7\nchecks on every link, each with a reason and a fix\n5\nredirect hops followed at most, each one checked again\n10 s\ntime limit per link (default, configurable)\n\nPreview title and description · preview image · card type · robots.txt and preview bots · search indexing · page status and redirects · UTM tags.\n\nSources: the judge guide and the checks page in the repo.",
   "links": []
  },
  {
-  "text": "Codegeist 2026 · Apps for Business Teams\nTechnological Implementation\nHow it is built\nForge app for Jira: Custom UI panel, project page, Rovo agent, app storage. No external service, no API keys.\nThe check engine is plain TypeScript with the HTTP fetcher injected, so the same code runs in Forge and in tests.\nrobots.txt follows RFC 9309 longest-match rules, written from the RFC.\nEvery threshold and list lives in config/checks.json; the checks page in the repo is generated from it.",
+  "text": "Codegeist 2026 · Apps for Business Teams\nTechnological Implementation\nHow it is built\nForge app for Jira: Custom UI panel, project page, workflow validator, Rovo agent, MCP tool, app storage. No external service, no API keys.\nThe check engine is plain TypeScript with the HTTP fetcher injected, so the same code runs in Forge and in tests.\nrobots.txt follows RFC 9309 longest-match rules, written from the RFC.\nEvery threshold and list lives in config/checks.json; the checks page in the repo is generated from it.",
   "links": []
  },
  {
@@ -36,11 +36,26 @@
   "links": []
  },
  {
-  "text": "Codegeist 2026 · Apps for Business Teams\nPresentation\nTry it in ten minutes\n5\nfictional demo pages, one per kind of problem\n4\nfailing links after Load sample, as the judge guide says\n4\nfix sub-tasks offered; asking again creates none\n\nInstall, open a task, click Load sample. The judge guide lists the exact result for every demo page.\n\nSource: the judge guide in the repo.",
-  "links": []
+  "text": "Codegeist 2026 · Apps for Business Teams\nPresentation\nTry it in ten minutes\n5\nfictional demo pages, one per kind of problem\n4\nfailing links after Load sample, as the judge guide says\n4\nfix sub-tasks offered; asking again creates none\n\nInstall, open a task, click Load sample. The judge guide lists the exact result for every demo page.\n\nDemo pages: https://linkproof.sasateguh.com/demo/ · Judge guide: https://linkproof.sasateguh.com/judges",
+  "links": [
+   {
+    "href": "https://linkproof.sasateguh.com/demo/",
+    "x": 276,
+    "y": 930.40625,
+    "w": 431,
+    "h": 31
+   },
+   {
+    "href": "https://linkproof.sasateguh.com/judges",
+    "x": 871,
+    "y": 930.40625,
+    "w": 432,
+    "h": 31
+   }
+  ]
  },
  {
-  "text": "Codegeist 2026 · Apps for Business Teams\nBonus\nBonus: a Rovo agent that only reads\nAsk: Is this link ready to share? The agent checks the page now and answers with the same reasons as the panel.\nAsk: Which campaign links on this work item still fail, and why?\nAsk: Which work items in this project are not ready to launch?",
+  "text": "Codegeist 2026 · Apps for Business Teams\nBonus\nBonus: Rovo agent and MCP tool, both read only\nAsk the agent: Is this link ready to share? It checks the page now and answers with the same reasons as the panel.\nAsk: Which campaign links on this work item still fail, and why? Which work items are not ready to launch?\nThe same check is an MCP tool, check_link, for AI clients outside Jira. It never changes a work item.",
   "links": []
  },
  {
