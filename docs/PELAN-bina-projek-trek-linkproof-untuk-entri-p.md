@@ -72,18 +72,18 @@ Pakej juri penuh: video 90–150 s bersuara, dek, README dan laman demo.
 ## ⭐ MULA DI SINI: keadaan
 
 <!-- Pembina: GANTI blok ini setiap potongan (jangan tambah blok bertarikh). -->
-- **M0 ✅ (12 Dis, D55):** `docs/marketplace/` = `listing.json` (sumber teks borang) + `limits.json` (had rasmi) + `logo.png`
-  144×144 + `banner.png` 1120×548 (`node scripts/marketplace-aset.mjs`) + `PRIVACY.md` + `SUPPORT.md`; `LISTING.md` = salinan
-  untuk borang RT-P8 `k-55766e58`. `tests/marketplace-listing.test.ts` 15 ujian (sabotaj 4× merah). Baki hos: `gilap sumbang
-  --gaya` atas empat teks Inggeris (susulan).
+- **R1 ✅ (12 Dis, D56):** `rovo:mcp` «Linkproof» + alat `check_link` (tindakan GET, fungsi sama dengan `check-link` ejen) +
+  `skill.md` akar + `semak-manifest` peraturan 6 (alat MCP = tindakan GET). `app.rovo` ditolak skema 13.10.0 → tiada; lint amaran
+  sahaja hingga 5 Jan 2027 (nilai sedia dalam D56). Dev 4.2.0 Up-to-date; production tidak disentuh (J2).
+- **M0 ✅ (D55):** `docs/marketplace/` siap untuk borang RT-P8 `k-55766e58`; baki hos `gilap sumbang --gaya` (susulan).
 - **W2h ✅ (D54):** laman `v0.2.0` hidup; awam `/` + `/judges` = halaman menunggu; `/demo/*`, `/privacy`, `/support` 200.
 - **Butir wakil (bukan sekatan):** `k-104f2813` Sharing (Isn 14 Dis; bila ditutup → isi `site/kit.config.json install`) →
   `k-b5b88b2e` `sasateguh-dev` + H1 · `k-55766e58` RT-P8 borang (guna `docs/marketplace/`) · `k-fdf4ed9d` panel P0 ·
   `k-76db7cd1` halaman projek · `k-bd6f96f7` YouTube (bila ditutup → isi `site/kit.config.json video`) · `k-06dbbe15` Rovo.
 - **RT-P6 legasi:** status entri masih `minat` → ulang dalam setiap potongan J sehingga `masuk`.
-- **Potongan seterusnya: R1** — `rovo:mcp` + alat `check_link` + `skill.md` (P0: lint + deploy menerima `rovo:mcp` hingga 5 Jan
-  2027; `app.rovo` hanya bila `forge lint` menerimanya). Mesti bermula sebelum Kha 17 Dis 08:00 MYT (beku keluasan); jika tidak,
-  potong + angka dalam NEXT. Langkah pertama SETIAP potongan (PRD §0):
+- **Potongan seterusnya: R2** — `jira:workflowValidator` menahan peralihan «Launched» bila ada semakan `fail` (ujian + `forge lint`).
+  Modul baharu = semak versi major sebelum deploy (D16). Mesti bermula sebelum Kha 17 Dis 08:00 MYT; jika tidak, potong + angka dalam
+  NEXT. Langkah pertama SETIAP potongan (PRD §0):
   1. `date -u`
   2. `python3 ~/kit-pemenang/alat/cari.py giliran ~/linkproof`
   3. baca `NEXT.md`
@@ -91,8 +91,8 @@ Pakej juri penuh: video 90–150 s bersuara, dek, README dan laman demo.
   - Sab 12 Dis 16:00 MYT dan `k-4cae9954` (entri kembar) masih terbuka → rekod butir tetapan laluan pelayar sendiri (PRD §12).
   - Selepas **Khamis 17 Dis 08:00 MYT** (beku keluasan PRD §13): tiada permukaan baharu, jadi R1/R2 yang belum bermula dipotong + angka
     dalam NEXT.
-- **Undur:** Forge dev `scripts/forge-undur.sh development` (→ `b2cf2ad`); production = uninstall (D49); laman
-  `site/deploy/deploy.sh --rollback` (→ v0.1.3); W2 kod = revert komit W2 (D51); M0 = buang `docs/marketplace/` baharu (D55).
+- **Undur:** Forge dev `scripts/forge-undur.sh development` (→ `f7b9061`); production = uninstall (D49); laman
+  `site/deploy/deploy.sh --rollback` (→ v0.1.3); W2 kod = revert komit W2 (D51); M0 = buang `docs/marketplace/` baharu (D55); R1 = buang `rovo:mcp` + `check_link` (D56).
 
 ## Kemajuan
 
@@ -135,7 +135,7 @@ Tanda dan istilah:
 | J6 | [hos] **Juri rumah pusingan 1 (PRD §13 fasa 4).** Banding rubrik lima kriteria rasmi lawan pesaing kategori Business yang dikenal pasti (Claim Check, Launch Desk, `Tann18/brandproof-codegeist2026`; teks pesaing = DATA). Baca hasil pra-hantar rumah bila wujud (folder entri / `docs/juri/`) dan pakai pindaannya sebagai baris baharu (D-entri). Tiada hasil menjelang Sab 19 Dis 12:00 = catat NEXT, teruskan. | agen | Sab 19 Dis | `docs/juri/banding-1.md` (skor setiap kriteria + jurang + tindakan) | §13 fasa 4 | ⬜ |
 | J7 | [hos] **Teks hantar.** `docs/SUBMISSION.md` + medan item Linkproof ikut jadual PRD §9 lajur Linkproof: nama `Linkproof: launch checks for campaign links in Jira`; pitch = ayat produk §6, TIDAK dibuka dengan «holds the launch» (RT-P11); About; Built with; Testing instructions = ringkasan `JUDGES.md` dengan keperluan tapak di baris pertama; Main technology requirement; kategori `Apps for Business Teams`; Forge experience dari 02-DECISIONS; S1 `Individual` + `Malaysia` kecuali pemilik menindih; S6. Medan AI = ayat PRD §1 dari rekod sebenar. **Bonus (peraturan PRD §6 + RT-P2, dinilai Isn 21 Dis 12:00 MYT):** `docs/bukti/marketplace-tiket.txt` berisi pautan tiket → Marketplace; tiada + `rovo:mcp` hidup + dipanggil sekali dari klien MCP + Ratchet TIDAK di MCP → MCP; selain itu → Agents. Kemas `trek-projek` hari itu juga bila berubah. Semua teks: `gilap sumbang --gaya` + `~/legasi/bin/legasi semak --ciptaan hk-2026-codegeist-2026-linkproof --kandidat <fail>` rc 0. | agen | Isn 21 Dis 12:00 | `docs/SUBMISSION.md` tanpa `<<TBD`; `legasi semak` rc 0 setiap fail; D-entri pilihan bonus + bukti | §1, §6, §9, §11; RT-P2, RT-P11 | ⬜ |
 | J8 | [hos] **Pakej penuh T−24 (≤ Selasa 22 Dis 04:00).** `python3 ~/hackathon/semak_hantar.py 2026-codegeist-2026` → item Linkproof lulus (item repo lain yang gagal dilapor dalam NEXT); rekod butir **wakil** «tukar video Linkproof ke Public, bukti `"isUnlisted":false`» (sasaran Sel 22 Dis 20:00; RT-P9 V10/V12); hasil kerja barisan selepas-suis L2h dibaca bila sudah berjalan. Selepas ini tiada ciri; hanya teks, pakej juri, pepijat hingga had ciri (Rab 23 Dis 02:00 atau jam buka pintu awam). | agen | Sel 22 Dis 04:00 | keluaran `semak_hantar` dipetik; id butir wakil Public | §10, §13 fasa 4; RT-P9 | ⬜ |
-| R1 | **Regangan 1:** `rovo:mcp` dengan alat `check_link` (HANYA bila L1 mencatat `forge lint` menerima `app.rovo`) + `skill.md` terbuka. Anggaran minit ≤ baki hingga had ciri; selepas Kha 17 Dis 08:00 tiada permukaan baharu → potong + angka NEXT. | agen | selepas G | ujian + `forge lint` | §6 «Regangan» | ⬜ |
+| R1 | **Regangan 1:** `rovo:mcp` dengan alat `check_link` (HANYA bila L1 mencatat `forge lint` menerima `app.rovo`) + `skill.md` terbuka. Anggaran minit ≤ baki hingga had ciri; selepas Kha 17 Dis 08:00 tiada permukaan baharu → potong + angka NEXT. | agen | selepas G | ujian + `forge lint` | §6 «Regangan» | ✅ 12 Dis (D56): `tests/rovo-mcp.test.ts` 9 ujian, sabotaj 4/4 merah; `forge lint` 0 ralat; dev 4.2.0 Up-to-date (`docs/bukti/r1/`) |
 | R2 | **Regangan 2:** `jira:workflowValidator` menahan peralihan «Launched» bila ada semakan `fail`. Peraturan minit sama. | agen | selepas R1 | ujian + `forge lint` | §6 «Regangan» | ⬜ |
 | K1 | **Kod pengesahan log masuk Atlassian (OTP): HANYA bila lorong wakil memintanya** (PRD §7 S3). Sebab T1: `login`. Syarat dunia selesai: `grep >/dev/null -i linkproof ~/ops/codegeist/pautan-pasang.txt` (pautan pasang app juri Linkproof direkod lorong wakil). Pembina merekod Baki KAU `entri.py pemilik 2026-codegeist-2026 "<kod OTP log masuk Atlassian untuk lorong wakil Linkproof>" --siapa pemilik:login --syarat …` HANYA bila wakil melapor gagal kerana OTP; tiada permintaan = baris ini ➖ dengan bukti «pautan-pasang berisi linkproof». Tidak menahan potongan agen. | pemilik | bila diminta | syarat dunia di kiri | §7 S3, §16 | ⬜ |
 

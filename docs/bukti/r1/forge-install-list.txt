@@ -1,0 +1,11 @@
+
+Showing all the current installations and connections for your app.
+┌──────────────────────────────────────┬─────────────┬──────────────┬────────────────────────────────────┬─────────┬────────────┐
+│ Installation ID                      │ Environment │ Installed in │ Connected to                       │ Version │ Status     │
+├──────────────────────────────────────┼─────────────┼──────────────┼────────────────────────────────────┼─────────┼────────────┤
+│ 0262fb33-9efd-433a-917d-749c22ff8391 │ production  │ Site         │ one-atlas-asus.atlassian.net: Jira │ 2       │ Up-to-date │
+├──────────────────────────────────────┼─────────────┼──────────────┼────────────────────────────────────┼─────────┼────────────┤
+│ a47e58e8-fd09-46c3-98b0-a90247677270 │ development │ Site         │ one-atlas-asus.atlassian.net: Jira │ 4       │ Up-to-date │
+└──────────────────────────────────────┴─────────────┴──────────────┴────────────────────────────────────┴─────────┴────────────┘
+
+View the full list in the developer console: https://developer.atlassian.com/console/myapps/bb68df2b-974f-4c15-90fd-6b73471858ca/monitoring/installations

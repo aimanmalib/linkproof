@@ -1,0 +1,15 @@
+Deploying Linkproof to development...
+
+ℹ Packaging app files
+ℹ Uploading app
+ℹ Validating manifest
+ℹ Deploying to environment
+
+✔ Deployed
+
+Deployed Linkproof to the development environment.
+
+ℹ The version of your app [4.2.0] that was just deployed to [development] is not eligible for the Runs on Atlassian program. Run forge eligibility to know more.
+
+To know more about Runs on Atlassian, go to https://go.atlassian.com/runs-on-atlassian.
+forge-deploy: development = e1d9095; rollback target = f7b9061
