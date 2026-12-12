@@ -1,0 +1,191 @@
+1
+00:00:00,350 --> 00:00:01,280
+A campaign link,
+
+2
+00:00:01,290 --> 00:00:01,920
+shared in a chat.
+
+3
+00:00:01,930 --> 00:00:02,710
+No picture.
+
+4
+00:00:02,720 --> 00:00:03,610
+No title.
+
+5
+00:00:03,620 --> 00:00:05,530
+Nobody clicks it.
+
+6
+00:00:05,750 --> 00:00:08,530
+Campaigns launch from a Jira work item.
+
+7
+00:00:08,540 --> 00:00:09,450
+The empty card,
+
+8
+00:00:09,460 --> 00:00:10,980
+the noindex left in,
+
+9
+00:00:10,990 --> 00:00:14,130
+the UTM typo: all found after sharing.
+
+10
+00:00:14,150 --> 00:00:15,820
+Linkproof is a Forge app for Jira.
+
+11
+00:00:15,830 --> 00:00:16,860
+Open the work item,
+
+12
+00:00:16,870 --> 00:00:18,110
+load the campaign links,
+
+13
+00:00:18,120 --> 00:00:19,790
+and it checks every one in a
+
+14
+00:00:19,800 --> 00:00:20,400
+single pass.
+
+15
+00:00:20,100 --> 00:00:22,770
+Five fictional demo pages: one passes,
+
+16
+00:00:22,780 --> 00:00:23,740
+four fail.
+
+17
+00:00:23,750 --> 00:00:26,850
+The work item says: Fix before launch.
+
+18
+00:00:28,150 --> 00:00:29,390
+No preview image,
+
+19
+00:00:29,400 --> 00:00:31,340
+so the card will show no picture.
+
+20
+00:00:31,350 --> 00:00:33,300
+Every check gives the reason and the
+
+21
+00:00:33,310 --> 00:00:34,130
+fix.
+
+22
+00:00:35,150 --> 00:00:36,670
+This page looks fine.
+
+23
+00:00:36,680 --> 00:00:40,500
+But robots.txt blocks all seven preview bots,
+
+24
+00:00:40,510 --> 00:00:43,240
+so no app can draw its card.
+
+25
+00:00:43,250 --> 00:00:45,750
+Linkproof reads robots.txt the way RFC 9309
+
+26
+00:00:45,760 --> 00:00:46,970
+says.
+
+27
+00:00:47,950 --> 00:00:50,580
+And here, utm_source is spelled utm_sorce.
+
+28
+00:00:50,590 --> 00:00:53,350
+That traffic would land in the wrong
+
+29
+00:00:53,360 --> 00:00:54,490
+report.
+
+30
+00:00:55,550 --> 00:00:58,660
+Create fix tasks lists one sub-task for
+
+31
+00:00:58,670 --> 00:00:59,830
+each failing check.
+
+32
+00:00:59,840 --> 00:01:02,560
+Nothing is created until you confirm,
+
+33
+00:01:02,570 --> 00:01:04,970
+and asking again adds none.
+
+34
+00:01:06,150 --> 00:01:08,270
+Add the Linkproof validator to the launch
+
+35
+00:01:08,280 --> 00:01:10,330
+transition, and Jira will not move the
+
+36
+00:01:10,340 --> 00:01:12,770
+work item while a link still fails.
+
+37
+00:01:13,550 --> 00:01:15,900
+The project page shows every campaign link
+
+38
+00:01:15,910 --> 00:01:17,980
+in the project with its last result,
+
+39
+00:01:17,990 --> 00:01:19,360
+so the team can see what is
+
+40
+00:01:19,370 --> 00:01:20,810
+not ready to launch.
+
+41
+00:01:22,150 --> 00:01:24,270
+A Rovo agent answers the same questions
+
+42
+00:01:24,280 --> 00:01:26,370
+in chat, and it only reads.
+
+43
+00:01:27,550 --> 00:01:28,980
+Built on Forge: Custom UI,
+
+44
+00:01:28,990 --> 00:01:31,620
+app storage, a workflow validator and a
+
+45
+00:01:31,630 --> 00:01:32,900
+Rovo agent.
+
+46
+00:01:32,910 --> 00:01:33,900
+Only https links are fetched,
+
+47
+00:01:33,910 --> 00:01:36,140
+internal hosts are refused,
+
+48
+00:01:36,150 --> 00:01:38,010
+and nothing on the page is run.

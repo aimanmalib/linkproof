@@ -13,7 +13,7 @@ cut: replace each with an in-Jira capture from the build site (browser lane), sa
 | `assets/p-bad-utm.png` | utm | `/demo/bad-utm` expanded | same, `/demo/bad-utm` expanded |
 | `assets/p-fix.png` | fix | **Create fix tasks** confirm list | same confirm list (4 sub-tasks) |
 | `assets/ringkasan.png` | ringkasan | `/summary/`, 1280 px | project sidebar → **Linkproof** (Apps), all links |
-| — | tahan | none yet (J3; the preview has no Jira transition dialog) | the same task moved to the launch status with the validator added: Jira refuses with the Linkproof message (butir `k-d2ddc2ac`) |
+| — | tahan | drawn in `index.tmpl` (J3): «In progress» → «Launched» stopped, with the message the real validator gives for the sample (`tests/video-filem.test.ts`) | the same task moved to the launch status with the validator added: Jira refuses with the Linkproof message (butir `k-d2ddc2ac`) |
 | — | rovo | three questions as text | Rovo chat with agent «Linkproof», the three JUDGES questions (butir `k-06dbbe15`) |
 
 Scenes without a shot (opening empty card, three mistakes, Forge modules, end card) are drawn in `index.tmpl`.
