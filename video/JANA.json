@@ -1,14 +1,14 @@
 {
  "enjin": "pakej-juri",
  "versi": "3cb5045e2ae4",
- "masa": "2026-12-12T01:11:49Z",
+ "masa": "2026-12-12T06:34:07Z",
  "mp4": "video/demo.mp4",
- "sha256_mp4": "60d7045c0f5879bbd6f7b6f025e67232afc304949e8b408b4f1d3384df8e62d5",
- "bait_mp4": 14035033,
+ "sha256_mp4": "8d0aba45f7b555906a2d774abd5271edd81c9c8502e216f80e36c82ace964236",
+ "bait_mp4": 14457033,
  "ukur": {
   "fail": "video/demo.mp4",
-  "tempoh_video": 102.5,
-  "tempoh_audio": 102.485,
+  "tempoh_video": 106.2,
+  "tempoh_audio": 106.197,
   "lufs": -16.5,
   "puncak_dbtp": -3.3,
   "lebar": 1920,
@@ -22,7 +22,7 @@
  },
  "sebelum": {
   "lufs": -14.3,
-  "puncak_dbtp": -1.2
+  "puncak_dbtp": -1.0
  },
  "suara": {
   "penjana": "vp",
@@ -32,11 +32,11 @@
   "baris": [
    {
     "id": "buka",
-    "sha256": "bca0e9d7b7bc4ba8e5f4ed698116a37a9b711551e0784f3814fbb1abe408f739"
+    "sha256": "a1edc25d4f89e4708220cf94602b488c26af3bfd2a4a5043e86dd094ab2bf221"
    },
    {
     "id": "masalah",
-    "sha256": "378704724f05ab7f13085aa4b09b483e27c09ad43e018e3a8af1eb4477ffcde9"
+    "sha256": "c9fbc6d22027c5ca1160ebe782154e380dc6befb7bf4b79b3cec4de5a5ef30aa"
    },
    {
     "id": "panel",
@@ -59,6 +59,10 @@
     "sha256": "35178096e60571836edca4e064f30e4b6ca615b1f1c1f270ed39039588c10431"
    },
    {
+    "id": "tahan",
+    "sha256": "d7f458eddf0d65ac7dbc5ac27809a9bacd2f96870a7587071c8769d7bab3beac"
+   },
+   {
     "id": "ringkasan",
     "sha256": "16542ea2eefddb79ab575d77e599a7920e541ba5eb2193b9bc2cb8693cec0d38"
    },
@@ -68,7 +72,7 @@
    },
    {
     "id": "forge",
-    "sha256": "ac242aec6a50e0654e4bde7dea6da5b7e517497287f673cacbfbb5d48d91a48b"
+    "sha256": "1bccb5054390f61843c810738191709d36751c8c893896bba4232b0c900690b4"
    },
    {
     "id": "tutup",
@@ -79,7 +83,7 @@
  "hyperframes": "0.9.52",
  "filem": {
   "fail": "video/filem.json",
-  "sha256": "ef8fdd092a207d10948b21926dc1805652b37bfff0aa42ebb271f4e2c3213977"
+  "sha256": "30bba7b374b00bc97308064786f982fd4f398c6e13d89f49f2784a103b0f4335"
  },
  "tema": {
   "fail": [
