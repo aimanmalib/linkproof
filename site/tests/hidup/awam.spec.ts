@@ -1,11 +1,14 @@
 import { mkdirSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { demoPages, en, expectFloor } from "../e2e/helpers";
 
 // What only the live origin shows: before site.publicAt a visitor WITHOUT the preview sees the waiting page (noindex),
-// /demo/ is open to everyone, and the preview shows the full site. Screenshots = evidence for the deploy (docs/bukti/).
-const SHOTS = process.env.LP_BUKTI ?? join(__dirname, "..", "..", "..", "docs", "bukti", "w2h");
+// /demo/ is open to everyone, and the preview shows the full site. Screenshots = evidence for the deploy: LP_BUKTI names the
+// folder (e.g. docs/bukti/<slice>/), else the autopilot evidence folder, else a temp folder. Never a tracked folder by default:
+// a run must not overwrite committed evidence of an earlier deploy and leave the tree dirty.
+const SHOTS = process.env.LP_BUKTI ?? process.env.AUTOPILOT_BUKTI_DIR ?? join(tmpdir(), "linkproof-hidup");
 const NARROW = { width: 320, height: 640 };
 const waiting = en.launch.title;
 
