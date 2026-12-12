@@ -46,7 +46,7 @@ function updated(locale: string) {
 function Contact({ t }: { t: T }) {
   const email = config.policy.contact;
   return (
-    <p className="mt-3 max-w-prose">
+    <p className="max-w-prose text-lg">
       {email ? (
         <>
           {t("support.contact.with")}{" "}
