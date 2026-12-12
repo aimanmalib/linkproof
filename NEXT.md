@@ -5,7 +5,7 @@
 J5p di pintu awam (tag `v1.0.0`, nota dalaman, pautan video kepala README). J3b bila `k-81a4c941` ditutup (Jum 18 Dis). J6c bersama
 deploy laman `v0.2.x` seterusnya; J4s dalam deploy laman SELEPAS suis Sel 22 Dis 04:00 MYT.
 
-J7 ✅ (12 Dis, D64): `docs/SUBMISSION.md` (semua medan borang PRD §9; About dengan ayat korpus J6a); `tests/submission.test.ts`
+J7 🟡 (12 Dis, D64 + D65; ✅ hanya bila `legasi semak` rc 0, bersama J7b): `docs/SUBMISSION.md` (semua medan borang PRD §9; About dengan ayat korpus J6a); `tests/submission.test.ts`
 mengunci had + pitch + ayat korpus + baris tapak JUDGES + App ID; ubah JUDGES baris 1 / korpus = kemas SUBMISSION (ujian merah).
 
 J5 ✅ (12 Dis, D63): `README.md` + `README.ms.md` + fail komuniti; `cd ~/gilap && python3 -m gilap readme ~/linkproof` LULUS ⚠3; ubah angka korpus
