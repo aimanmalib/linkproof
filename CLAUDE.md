@@ -15,7 +15,9 @@ menyekat bot pratonton (RFC 9309), rantai ubah hala, kebersihan UTM. Projek kedu
   kod tidak menyimpan nilai.
 - Ubah `config/checks.json` atau `locales/en.json` → `node scripts/checks-doc.mjs --write` (`docs/CHECKS.md` basi = ujian merah);
   fail emas `tests/golden/` dikemas dengan `npx vitest run tests/engine-demo.test.ts -u` + baca diff.
-- `docs/JUDGES.md` blok angka = `node scripts/judges-doc.mjs --write` (dari fail emas + `sample.urls`; basi = ujian merah).
+- `docs/JUDGES.md` blok angka = `node scripts/judges-doc.mjs --write` (dari fail emas + `sample.urls`; basi = ujian merah);
+  ubah JUDGES.md → `node scripts/judges-laman.mjs` (salinan `/judges` laman).
+- Ubah `engine/`, `locales/`, `config/checks.json` atau `src/site/engine.ts` → `node scripts/enjin-laman.mjs` (bundel penyemak laman, D51).
 - `locales/{en,ms}.json` = teks app; `scripts/semak-i18n.mjs` memastikan kunci sama.
 - `site/` = laman kit (Next) dengan `/demo/` statik; konfigurasi `site/kit.config.json`, teks `site/messages/`.
 

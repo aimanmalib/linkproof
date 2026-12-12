@@ -1,14 +1,16 @@
 # NEXT — Linkproof
 
-**Langkah seterusnya: W2 — laman penuh di belakang pratonton** (PELAN baris W2, ≤ Kha 17 Dis; permukaan baharu mesti bermula
-sebelum beku keluasan Kha 17 Dis 08:00 MYT): penyemak interaktif memakai `engine/` yang sama atas lima halaman demo, video
-terbenam, pautan pasang, panduan juri; EN + BM; ganti produk contoh kit; skil `impeccable` + `frontend-design`; e2e Depot.
+**Langkah seterusnya: W2h — deploy laman penuh (pratonton)** (PELAN baris W2h): `df -h /` → `cd site && bash deploy/deploy.sh v0.2.0`;
+`/` awam MASIH halaman menunggu (sebelum `site.publicAt`), `/demo/*` + `/privacy` + `/support` kekal 200; pratonton bertoken
+(`site/deploy/preview.token`) dirender WebKit iPhone 13 + 320 px tanpa limpahan melalui `~/ops/autopilot/bin/ujian-pelayar.sh`;
+penyemak `#check` menjawab lima halaman demo di asal hidup; `meta-awam` rc 0; tangkapan `docs/bukti/w2h/`. Kemudian M0.
 
-J2b ✅ (12 Dis 02:15 UTC, D50):
-- `/privacy` + `/support` BM + EN, terbuka sebelum `site.publicAt` (`lib/launch.ts` `ALWAYS_OPEN`), pautan kaki laman kedua-dua
-  layout; laman v0.1.3; `meta-awam` rc 0 kedua-dua URL; bukti `docs/bukti/j2b/hidup.txt`.
-- `LISTING.md` «Links» berisi dua URL. Alamat hubungan awam = `site/kit.config.json` `policy.contact` (kosong: halaman merujuk
-  hubungan penyenaraian; wakil `k-55766e58` mengisi alamat akaun rakan dalam borang).
+W2 ✅ (12 Dis, D51–D52):
+- Halaman utama Linkproof + penyemak interaktif (enjin yang sama, bundel `site/lib/engine/`; ubah `engine/`/`locales/`/
+  `config/checks.json` → `node scripts/enjin-laman.mjs`) + `/judges` (ubah `docs/JUDGES.md` → `node scripts/judges-laman.mjs`).
+- `site/kit.config.json`: `video` (YouTube → terbenam) dan `install` (pautan pasang) masih kosong → bahagian itu tidak dipapar.
+  Isi bila `k-bd6f96f7` (YouTube) dan `k-104f2813` (pautan Sharing) ditutup; `slides` selepas J4 (`deck.pdf`).
+- e2e Depot 30/30, bukti `docs/bukti/w2/`.
 
 Butir wakil terbuka (bukan sekatan):
 - J2: `k-104f2813` pautan Sharing (Isn 14 Dis) → `k-b5b88b2e` pasang `sasateguh-dev` + H1 + lima demo dua tapak (Rab 16 Dis) →
