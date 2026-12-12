@@ -1,0 +1,16 @@
+name: Feature request
+description: A check or a change you would like
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would it solve before a launch?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Linkproof to do?
+    validations:
+      required: true

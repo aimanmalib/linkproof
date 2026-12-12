@@ -1,0 +1,31 @@
+name: Bug report
+description: A check gives the wrong result, or the panel, project page or validator does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: The link that was checked (public pages only; remove private query values)
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options: [Work item panel, Project page, Fix tasks, Workflow validator, Rovo agent, MCP tool, Demo site]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version (Apps → Manage apps on your Jira site)
