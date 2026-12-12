@@ -1,11 +1,15 @@
 # NEXT — Linkproof
 
-**Langkah seterusnya: R2 — `jira:workflowValidator` menahan peralihan «Launched» bila ada semakan `fail`** (PELAN baris R2):
-ujian + `forge lint`; modul baharu → semak sama ada deploy dev jadi versi major (D16). Mesti bermula sebelum Kha 17 Dis 08:00
-MYT; selepas itu potong + angka di sini.
+**Langkah seterusnya:** tiada regangan lagi sebelum beku keluasan (Kha 17 Dis 08:00 MYT). Potongan agen seterusnya ikut jadual
+PELAN: **R2b** (bahagian pengesah dalam `docs/JUDGES.md` + `judges-laman`) hanya selepas production juri J2 membawa modul; jika
+belum, **J3** video (draf ≤ Sab 19 Dis; susunan V9 kini boleh menunjukkan peralihan tertahan).
 
-R1 ✅ (12 Dis, D56): `rovo:mcp` + alat `check_link` + `skill.md`; dev 4.2.0 Up-to-date (`docs/bukti/r1/`). `app.rovo` belum
-diterima skema `@forge/manifest` 13.10.0 → tambah (nilai dalam D56) bila CLI menerimanya, SEBELUM sebarang deploy selepas 5 Jan 2027.
+R2 ✅ (12 Dis, D57): `jira:workflowValidator` «Linkproof: no failing campaign links» (fungsi `validator-fn`, KVS yang sama dengan
+panel; tahan bila pautan semasa `fail`; `validator.onError` = `allow`). Dev 4.3.0 (minor) Up-to-date (`docs/bukti/r2/`); tangkapan peralihan tertahan = butir wakil `k-d2ddc2ac` (Rab 16 Dis). Admin menambahnya pada
+peralihan «Launched» di workflow company-managed atau team-managed.
+
+R1 ✅ (12 Dis, D56): `rovo:mcp` + `check_link` + `skill.md`. `app.rovo` belum diterima skema `@forge/manifest` 13.10.0 → tambah
+(nilai dalam D56) bila CLI menerimanya, SEBELUM sebarang deploy selepas 5 Jan 2027.
 
 M0 ✅ (12 Dis, D55): `docs/marketplace/` lengkap untuk borang RT-P8 `k-55766e58` (`listing.json`, `logo.png`, `banner.png`,
 `PRIVACY.md`, `SUPPORT.md`, `LISTING.md`); `tests/marketplace-listing.test.ts`. Baki hos: `gilap sumbang --gaya` atas
@@ -27,7 +31,7 @@ Keadaan lain:
 - **RT-P6 legasi:** status entri masih `minat` (belum `masuk`) → ulang dalam setiap potongan J; `legasi semak` teks awam
   menunggu ciptaan `hk-2026-codegeist-2026-linkproof` didaftar.
 - `semak_hantar` J1 baki: README (J5), `youtube[]` (`k-bd6f96f7`), `.srt` + produk ≤ 15 s (J3).
-- Undur: Forge dev `scripts/forge-undur.sh development` (→ `f7b9061`); production = uninstall (D49); laman
+- Undur: Forge dev `scripts/forge-undur.sh development` (→ tag `forge-development-sebelum`; R2 = buang modul D57); production = uninstall (D49); laman
   `site/deploy/deploy.sh --rollback` (→ v0.1.3).
 - Pemantau cron `LINKPROOF-PANTAU`; semakan selepas suis = kerja barisan **#7297**.
 - Sab 12 Dis 16:00 MYT: jika butir `k-4cae9954` entri kembar masih terbuka, rekod butir tetapan laluan pelayar sendiri (PRD §12).
