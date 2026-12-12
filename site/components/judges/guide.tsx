@@ -11,7 +11,7 @@ type Block =
 
 const link = "font-semibold underline underline-offset-4";
 
-function Runs({ runs }: { runs: Run[] }): ReactNode {
+function Runs({ runs, inTable = false }: { runs: Run[]; inTable?: boolean }): ReactNode {
   return runs.map((r, i) => {
     if (r.t === "strong") return <strong key={i}>{r.v}</strong>;
     if (r.t === "em") return <em key={i}>{r.v}</em>;
@@ -19,7 +19,16 @@ function Runs({ runs }: { runs: Run[] }): ReactNode {
     if (r.t === "link") {
       // demo links point at this site: keep the visitor on the origin they are on (production or preview)
       const href = r.href!.replace(/^https:\/\/linkproof\.sasateguh\.com/, "");
-      return <a key={i} href={href || "/"} className={`${link} inline-flex min-h-touch items-center break-all`}>{r.v}</a>;
+      // in a table the host is noise (every demo lives here) and the longest word: show the path, keep the full URL in prose
+      const text = inTable && href !== r.href ? r.v.replace(new URL(r.href!).host, "") : r.v;
+      if (!inTable) return <a key={i} href={href || "/"} className={`${link} inline-flex min-h-touch items-center break-all`}>{text}</a>;
+      // a path may break after a slash, never inside a segment (/demo/ + robots-blocked at 320 px)
+      const parts = text.split(/(?<=\/)(?=.)/);
+      return (
+        <a key={i} href={href || "/"} className={`${link} inline-block min-h-touch py-3`}>
+          {parts.map((part, j) => <span key={j}>{j > 0 && <wbr />}<span className="whitespace-nowrap">{part}</span></span>)}
+        </a>
+      );
     }
     return r.v;
   });
@@ -48,13 +57,15 @@ export function JudgeGuide() {
           case "table":
             return (
               <div key={i} className="mt-6 max-w-full overflow-x-auto border-t border-foreground" role="region" aria-label={b.head.map((h) => h.map((r) => r.v).join("")).join(", ")} tabIndex={0}>
-                <table className="w-full text-left text-sm">
+                {/* Cells wrap between words, never inside one (the guide wraps anywhere, which turned "Result" into R/e/s/ul/t at
+                    390 px); what still does not fit scrolls sideways inside the region. */}
+                <table className="w-full text-left text-sm wrap-normal [&_a]:break-normal">
                   <thead>
-                    <tr>{b.head.map((h, j) => <th key={j} scope="col" className="border-b py-2 pr-4 font-semibold"><Runs runs={h} /></th>)}</tr>
+                    <tr>{b.head.map((h, j) => <th key={j} scope="col" className="border-b py-2 pr-3 align-bottom font-semibold last:pr-0"><Runs runs={h} inTable /></th>)}</tr>
                   </thead>
                   <tbody className="tabular-nums">
                     {b.rows.map((row, j) => (
-                      <tr key={j}>{row.map((c, k) => <td key={k} className="border-b py-2 pr-4 align-top"><Runs runs={c} /></td>)}</tr>
+                      <tr key={j}>{row.map((c, k) => <td key={k} className="border-b py-2 pr-3 align-baseline last:pr-0"><Runs runs={c} inTable /></td>)}</tr>
                     ))}
                   </tbody>
                 </table>

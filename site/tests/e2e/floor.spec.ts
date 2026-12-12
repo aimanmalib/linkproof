@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { demoPages, expectFloor, watch } from "./helpers";
+import { demoPages, expectFloor, expectWordsWhole, watch } from "./helpers";
 
 // Visual floor, measured not eyeballed: no horizontal overflow (also at 320 px, also in the long language),
 // every tappable thing at least 44 px, a clean console, on every page and in every state a judge can reach.
@@ -24,6 +24,20 @@ for (const path of PAGES) {
     log.expectClean();
   });
 }
+
+// The numbers judges compare: every cell keeps its words whole (the table scrolls sideways instead), on the phone and at
+// 320 px in the long language.
+test("floor: /judges table keeps words whole", async ({ page }) => {
+  const table = '[data-testid="judge-guide"] table';
+  await page.goto("/judges");
+  await expectWordsWhole(page, table);
+  await page.setViewportSize(NARROW);
+  await page.goto("/judges");
+  await page.getByRole("button", { name: "BM" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "ms");
+  await expectWordsWhole(page, table);
+  await expectFloor(page);
+});
 
 test("floor: every checker result at 320 px, in the long language", async ({ page }) => {
   const log = watch(page);

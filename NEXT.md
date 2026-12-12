@@ -11,6 +11,7 @@ W2 ✅ (12 Dis, D51–D52):
 - `site/kit.config.json`: `video` (YouTube → terbenam) dan `install` (pautan pasang) masih kosong → bahagian itu tidak dipapar.
   Isi bila `k-bd6f96f7` (YouTube) dan `k-104f2813` (pautan Sharing) ditutup; `slides` selepas J4 (`deck.pdf`).
 - e2e Depot 30/30, bukti `docs/bukti/w2/`.
+- Pembaikan penyemak (D53): jadual `/judges` kini terbaca di iPhone 13 + 320 px; ujian `floor: /judges table keeps words whole`.
 
 Butir wakil terbuka (bukan sekatan):
 - J2: `k-104f2813` pautan Sharing (Isn 14 Dis) → `k-b5b88b2e` pasang `sasateguh-dev` + H1 + lima demo dua tapak (Rab 16 Dis) →

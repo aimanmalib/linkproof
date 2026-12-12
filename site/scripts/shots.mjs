@@ -16,7 +16,8 @@ const targets = [
 const pages = [
   { name: "home", path: "/", wait: SETTLE_MS },
   { name: "check", path: "/#check", wait: SETTLE_MS },
-  { name: "judges", path: "/judges", wait: 500 },
+  // the numbers table is what a judge compares, so the shot frames it rather than the page title
+  { name: "judges", path: "/judges", wait: 500, scrollTo: '[data-testid="judge-guide"] [role="region"]' },
 ];
 
 for (const target of targets) {
@@ -25,6 +26,7 @@ for (const target of targets) {
   for (const p of pages) {
     const page = await context.newPage();
     await page.goto(base + p.path, { waitUntil: "networkidle" });
+    if (p.scrollTo) await page.locator(p.scrollTo).first().evaluate((el) => el.scrollIntoView({ block: "center" }));
     await page.waitForTimeout(p.wait);
     const file = join(out, `${prefix}-${p.name}-${target.name}.png`);
     await page.screenshot({ path: file });

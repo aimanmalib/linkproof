@@ -77,6 +77,10 @@ Pakej juri penuh: video 90–150 s bersuara, dek, README dan laman demo.
   `site/lib/engine/`, `scripts/enjin-laman.mjs`), `/judges` = `docs/JUDGES.md` (`scripts/judges-laman.mjs`), video + pautan pasang
   dari `kit.config.json` (`video`, `install`; kosong = tidak dipapar), EN + BM; produk contoh kit dibuang. e2e Depot 30/30
   (WebKit iPhone 13 + Chromium 1440), bukti `docs/bukti/w2/`. BELUM dideploy (W2h).
+- **W2 pembaikan penyemak (12 Dis, D53):** jadual «Numbers you should see» `/judges` pecah satu huruf sebaris di iPhone 13 →
+  sel jadual membalut antara perkataan sahaja, pautan demo dipapar sebagai laluan (`/demo/…`, patah hanya selepas `/`); muat
+  390 px dan 320 px BM tanpa tatal. Ujian `floor: /judges table keeps words whole` (WebKit + Chromium) MERAH atas `guide.tsx`
+  lama; tangkapan `docs/bukti/w2/w2-judges-iphone.png` + `w2-judges-320-ms.png`.
 - **J2b ✅ / J2 ✅ (D47–D50):** `/privacy` + `/support` hidup; app juri + app penyenaraian production versi 2.
 - **Butir wakil (bukan sekatan):** `k-104f2813` Sharing (Isn 14 Dis; bila ditutup → isi `site/kit.config.json install`) →
   `k-b5b88b2e` `sasateguh-dev` + H1 · `k-55766e58` RT-P8 borang · `k-fdf4ed9d` panel P0 · `k-76db7cd1` halaman projek ·

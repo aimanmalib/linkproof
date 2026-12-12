@@ -12,3 +12,6 @@ deploy/PREVIOUS_TAG
 deploy/HISTORY.log
 deploy/.deploy.lock
 shots/
+
+# written by `next dev` (Next.js agent rules), not part of the site
+/AGENTS.md

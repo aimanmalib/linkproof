@@ -65,3 +65,30 @@ export async function expectFloor(page: Page) {
   expect(result.overflow, "horizontal overflow in px").toBeLessThanOrEqual(0);
   expect(result.small, "touch targets under 44 px").toEqual([]);
 }
+
+/**
+ * No word inside `selector` is split across lines. A word laid out on two lines has client rects on two different tops;
+ * the floor's overflow check cannot see this (the cell is narrow, not wide), so "Result" read R/e/s/ul/t and still passed.
+ */
+export async function expectWordsWhole(page: Page, selector: string) {
+  const broken = await page.evaluate((sel) => {
+    const out: string[] = [];
+    const roots = [...document.querySelectorAll(sel)];
+    for (const root of roots) {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const text = node.textContent ?? "";
+        for (const m of text.matchAll(/\S+/g)) {
+          const range = document.createRange();
+          range.setStart(node, m.index!);
+          range.setEnd(node, m.index! + m[0].length);
+          const tops = new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top)));
+          if (tops.size > 1) out.push(`"${m[0]}" on ${tops.size} lines`);
+        }
+      }
+    }
+    return { roots: roots.length, out };
+  }, selector);
+  expect(broken.roots, `elements matching ${selector}`).toBeGreaterThan(0);
+  expect(broken.out, `words broken across lines in ${selector}`).toEqual([]);
+}
