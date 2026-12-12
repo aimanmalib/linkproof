@@ -215,5 +215,8 @@
   "error.no-project": "Open a project to see its Linkproof summary.",
   "error.rovo-not-found": "Linkproof could not find {key}, or you cannot open it.",
   "error.rovo-bad-key": "{key} is not a work item key (such as LP-12) or a project key (such as LP).",
-  "error.rovo-no-target": "Name a work item (such as LP-12) or a project (such as LP), or ask from a work item."
+  "error.rovo-no-target": "Name a work item (such as LP-12) or a project (such as LP), or ask from a work item.",
+  "validator.blocked": "{failing} of {total} campaign links fail Linkproof checks: {links}. Fix them and re-check in the Linkproof panel, then try again.",
+  "validator.more": "{n} more",
+  "validator.unavailable": "Linkproof could not read this work item's link results. Open the Linkproof panel, re-check the links, then try again."
 }

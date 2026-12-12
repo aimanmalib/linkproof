@@ -215,5 +215,8 @@
   "error.no-project": "Buka satu projek untuk melihat ringkasan Linkproof.",
   "error.rovo-not-found": "Linkproof tidak menemui {key}, atau anda tidak boleh membukanya.",
   "error.rovo-bad-key": "{key} bukan kunci work item (contohnya LP-12) atau kunci projek (contohnya LP).",
-  "error.rovo-no-target": "Namakan work item (contohnya LP-12) atau projek (contohnya LP), atau tanya dari work item."
+  "error.rovo-no-target": "Namakan work item (contohnya LP-12) atau projek (contohnya LP), atau tanya dari work item.",
+  "validator.blocked": "{failing} daripada {total} pautan kempen gagal semakan Linkproof: {links}. Baiki pautan itu dan semak semula dalam panel Linkproof, kemudian cuba lagi.",
+  "validator.more": "{n} lagi",
+  "validator.unavailable": "Linkproof tidak dapat membaca hasil pautan work item ini. Buka panel Linkproof, semak semula pautan, kemudian cuba lagi."
 }

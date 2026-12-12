@@ -54,6 +54,12 @@ for (const m of manifest.modules?.["rovo:mcp"] ?? []) {
   }
 }
 
+// Workflow validator (R2, D57): exactly one of `function` / `expression`; the function must be declared.
+for (const v of manifest.modules?.["jira:workflowValidator"] ?? []) {
+  if (Boolean(v.function) === Boolean(v.expression)) problems.push(`jira:workflowValidator ${v.key}: needs exactly one of function / expression`);
+  else if (v.function && !functionKeys.has(v.function)) problems.push(`jira:workflowValidator ${v.key}: function ${v.function} not declared`);
+}
+
 for (const w of manifest.modules?.webtrigger ?? []) problems.push(`webtrigger ${w.key}: not allowed (D47, production has no web trigger)`);
 
 if (problems.length) { for (const p of problems) console.error(`semak-manifest: ${p}`); process.exit(1); }

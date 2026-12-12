@@ -22,3 +22,5 @@ export const sample: { readonly campaign: string; readonly urls: readonly string
 export const summaryConfig: { readonly maxItems: Threshold; readonly pageSize: Threshold; readonly searchBatch: Threshold } = raw.summary;
 /** Rovo agent actions (L8): how many work items one project answer lists (the project page lists them all). */
 export const rovoConfig: { readonly maxItems: Threshold } = raw.rovo;
+/** Workflow validator (R2): how many failing links the message names, and the answer when stored results cannot be read. */
+export const validatorConfig: { readonly maxListedLinks: Threshold; readonly onError: "allow" | "block" } = raw.validator as never;

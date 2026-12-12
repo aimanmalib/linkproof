@@ -31,6 +31,7 @@ names are refused, every redirect hop is checked again, and nothing on the page 
 | `summary.pageSize` | 100 | default threshold, configurable |
 | `summary.searchBatch` | 100 | default threshold, configurable |
 | `rovo.maxItems` | 25 | default threshold, configurable |
+| `validator.maxListedLinks` | 3 | default threshold, configurable |
 
 ## Lists
 

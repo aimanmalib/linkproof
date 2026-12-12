@@ -83,5 +83,10 @@
   "rovo": {
     "_note": "Rovo agent actions (L8, read-only): campaign-status lists at most maxItems work items of a project, those needing attention first.",
     "maxItems": { "value": 25, "source": "default" }
+  },
+  "validator": {
+    "_note": "Workflow validator (R2): the transition a site admin attaches it to is refused while any link of the work item has a stored fail result. maxListedLinks = links named in the message; onError = allow (an app outage never locks a workflow) or block.",
+    "maxListedLinks": { "value": 3, "source": "default" },
+    "onError": "allow"
   }
 }
