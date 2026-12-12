@@ -1,0 +1,13 @@
+2026-12-12T10:04Z
+$ python3 -m gilap sumbang --gaya docs/marketplace/LISTING.md
+✓ docs/marketplace/LISTING.md: lulus gaya
+rc=0
+$ python3 -m gilap sumbang --gaya docs/marketplace/PRIVACY.md
+✓ docs/marketplace/PRIVACY.md: lulus gaya
+rc=0
+$ python3 -m gilap sumbang --gaya docs/marketplace/SUPPORT.md
+✓ docs/marketplace/SUPPORT.md: lulus gaya
+rc=0
+$ python3 -m gilap sumbang --gaya docs/marketplace/listing.json
+✓ docs/marketplace/listing.json: lulus gaya
+rc=0

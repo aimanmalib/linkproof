@@ -1,5 +1,5 @@
 {
-  "_note": "Source for the text fields and images of the Marketplace listing form (listing app = config/forge-apps.json listing.id, D48). LISTING.md carries the same text for the person filling the form; tests/marketplace-listing.test.ts keeps them equal and checks every field against limits.json. Images: node scripts/marketplace-aset.mjs (D55).",
+  "_note": "Source for the text fields and images of the Marketplace listing form (listing app = config/forge-apps.json listing.id, D48). The markdown copy beside this file carries the same text for the person filling the form; tests/marketplace-listing.test.ts keeps them equal and checks every field against limits.json. Images: node scripts/marketplace-aset.mjs (D55).",
   "name": "Linkproof",
   "product": "Jira",
   "hosting": "Cloud (Atlassian Forge)",
