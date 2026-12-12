@@ -60,6 +60,20 @@ work item, its links or the stored results.
 
 The first question is also offered as a conversation starter. If Rovo is not on the site, nothing else in this guide changes.
 
+## Optional: hold the launch transition
+
+Not needed for the steps above, and it needs a Jira admin. From app version 2.1.0 Linkproof adds a workflow validator,
+**Linkproof: no failing campaign links**. It reads the results the panel stored and runs no check of its own.
+
+1. In the sample work item's project, open Project settings → Workflows and edit the workflow. Select the transition that
+   launches a campaign (for example into **Done**), open **Validators**, add **Linkproof: no failing campaign links** and
+   publish the workflow. In a team-managed project, add it from the rules of that transition.
+2. After step 4, move the sample work item through that transition. Jira refuses it: the message counts the failing links of the
+   table above and names them by host and path, without the UTM query.
+3. Click **Remove sample** (or fix the pages and click **Re-check**), then try again: the transition goes through. Links with
+   warnings only never hold it. If Linkproof cannot read its stored results, it lets the transition through rather than lock the
+   workflow.
+
 ## Remove
 
 - **Remove sample** asks once and lists what goes: the five sample links and their stored results, the fix sub-tasks Linkproof made

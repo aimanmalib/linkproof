@@ -3,6 +3,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { parse } from "yaml";
 import { sample } from "../src/core/app-config";
 import { createFixTasks } from "../src/core/fix-tasks";
 import { checkLink } from "../src/core/handlers";
@@ -52,5 +53,20 @@ describe("JUDGES.md", () => {
     const rows = goldenRows();
     expect(rows.filter((r) => r.verdict === "pass")).toHaveLength(1);
     expect(new Set(rows.flatMap((r) => r.problems.map((p) => p.check))).size).toBe(rows.length - 1);
+  });
+});
+
+describe("JUDGES.md optional validator section (R2b)", () => {
+  const manifest = parse(readFileSync(path.resolve(__dirname, "..", "manifest.yml"), "utf8"));
+  const validators: { name: string; projectTypes?: string[] }[] = manifest.modules["jira:workflowValidator"] ?? [];
+  const section = doc.split("## Optional: hold the launch transition")[1]?.split("\n## ")[0] ?? "";
+
+  it("exists and names the validator exactly as the manifest does", () => {
+    expect(validators).toHaveLength(1);
+    expect(section).toContain(`**${validators[0]!.name}**`);
+  });
+
+  it("mentions team-managed projects only when the module declares them", () => {
+    expect(section.includes("team-managed")).toBe((validators[0]!.projectTypes ?? []).includes("team-managed"));
   });
 });

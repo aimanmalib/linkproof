@@ -1,0 +1,20 @@
+# R2b Forge bukti — 2026-12-12T06:07:05Z, komit c959132
+## app juri bb68df2b: forge install list
+│ Installation ID                      │ Environment │ Installed in │ Connected to                       │ Version │ Status     │
+│ 0262fb33-9efd-433a-917d-749c22ff8391 │ production  │ Site         │ one-atlas-asus.atlassian.net: Jira │ 2       │ Up-to-date │
+│ a47e58e8-fd09-46c3-98b0-a90247677270 │ development │ Site         │ one-atlas-asus.atlassian.net: Jira │ 4       │ Up-to-date │
+## app juri: forge deploy list -e production
+│ Date and Time            │ Contributor          │ Environment name │ Major version │ Status  │ Build Tag │ Expiry │
+│ 2026-12-12T06:04:14.195Z │ Muhammad Aiman Malib │ production       │ 2             │ Success │ N/A       │ N/A    │
+│ 2026-12-12T01:44:25.193Z │ Muhammad Aiman Malib │ production       │ 2             │ Success │ N/A       │ N/A    │
+## app juri: forge deploy (petikan)
+Deployed Linkproof to the production environment. — version [2.1.0]
+## app penyenaraian d528bd8f: forge-salinan.sh production
+forge-salinan: production = c959132 — version [2.1.0]
+## app juri: forge lint
+/home/claude/linkproof/manifest.yml
+0:0     warning  The "app.rovo" field is now required when using rovo:skill or rovo:mcp modules. Update your manifest before 5 Jan 2027 to avoid future deployment failures.  MANIFEST_INVALID_RULE
+
+⚠ 3 issues (0 errors, 3 warnings, 0 approvals)
+  Run forge lint --fix to automatically fix 0 errors and 2 warnings.
+

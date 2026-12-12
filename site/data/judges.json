@@ -528,6 +528,96 @@
   },
   {
    "t": "h2",
+   "id": "optional-hold-the-launch-transition",
+   "runs": [
+    {
+     "t": "text",
+     "v": "Optional: hold the launch transition"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "runs": [
+    {
+     "t": "text",
+     "v": "Not needed for the steps above, and it needs a Jira admin. From app version 2.1.0 Linkproof adds a workflow validator, "
+    },
+    {
+     "t": "strong",
+     "v": "Linkproof: no failing campaign links"
+    },
+    {
+     "t": "text",
+     "v": ". It reads the results the panel stored and runs no check of its own."
+    }
+   ]
+  },
+  {
+   "t": "ol",
+   "items": [
+    [
+     {
+      "t": "text",
+      "v": "In the sample work item's project, open Project settings → Workflows and edit the workflow. Select the transition that launches a campaign (for example into "
+     },
+     {
+      "t": "strong",
+      "v": "Done"
+     },
+     {
+      "t": "text",
+      "v": "), open "
+     },
+     {
+      "t": "strong",
+      "v": "Validators"
+     },
+     {
+      "t": "text",
+      "v": ", add "
+     },
+     {
+      "t": "strong",
+      "v": "Linkproof: no failing campaign links"
+     },
+     {
+      "t": "text",
+      "v": " and publish the workflow. In a team-managed project, add it from the rules of that transition."
+     }
+    ],
+    [
+     {
+      "t": "text",
+      "v": "After step 4, move the sample work item through that transition. Jira refuses it: the message counts the failing links of the table above and names them by host and path, without the UTM query."
+     }
+    ],
+    [
+     {
+      "t": "text",
+      "v": "Click "
+     },
+     {
+      "t": "strong",
+      "v": "Remove sample"
+     },
+     {
+      "t": "text",
+      "v": " (or fix the pages and click "
+     },
+     {
+      "t": "strong",
+      "v": "Re-check"
+     },
+     {
+      "t": "text",
+      "v": "), then try again: the transition goes through. Links with warnings only never hold it. If Linkproof cannot read its stored results, it lets the transition through rather than lock the workflow."
+     }
+    ]
+   ]
+  },
+  {
+   "t": "h2",
    "id": "remove",
    "runs": [
     {
