@@ -2,13 +2,18 @@
 //   public/og.png                          share card of the site (1200×630)
 //   public/demo/assets/winter-flight.png   share image of the fictional demo campaign (1200×630)
 //   app/apple-icon.png                     home-screen icon (180×180) from app/icon.svg
-// Run through the shared browser queue on the host: ~/ops/autopilot/bin/ujian-pelayar.sh node scripts/gambar.mjs
+//   public/favicon.ico                     48×48 PNG inside an ICO, from app/icon.svg (asked for by any page without
+//                                          its own icon link, e.g. the static /demo/ fixtures)
+// Run through the shared browser queue on the host: ~/ops/autopilot/bin/ujian-pelayar.sh node scripts/gambar.mjs [out…]
+// Naming outputs renders only those (e.g. `public/favicon.ico`): winter-flight.png is pinned by the engine golden files
+// (its byte size is in a check message), so do not re-render it by accident.
 // Share images over 300 KB are dropped by some chat apps: the script fails if one is larger.
 import { chromium } from "@playwright/test";
 import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { pngToIco } from "./ico.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const MAX_BYTES = 300 * 1024;
@@ -79,19 +84,29 @@ const ogDemo = shell(
   </svg>`,
   `.art { display: block; width: 1200px; height: 630px; }`,
 );
-const appleIcon = shell(`<div class="icon">${icon}</div>`, `.icon { width: 180px; height: 180px; } .icon svg { width: 180px; height: 180px; display: block; }`);
+const iconAt = (px) => shell(`<div class="icon">${icon}</div>`, `.icon svg { width: ${px}px; height: ${px}px; display: block; }`);
+const FAVICON_PX = 48;
+
 
 const jobs = [
   { html: ogSite, out: "public/og.png", size: [1200, 630], limit: true },
   { html: ogDemo, out: "public/demo/assets/winter-flight.png", size: [1200, 630], limit: true },
-  { html: appleIcon, out: "app/apple-icon.png", size: [180, 180], limit: false },
+  { html: iconAt(180), out: "app/apple-icon.png", size: [180, 180], limit: false },
+  { html: iconAt(FAVICON_PX), out: "public/favicon.ico", size: [FAVICON_PX, FAVICON_PX], limit: false, ico: true },
 ];
 
+const only = process.argv.slice(2);
+const unknown = only.filter((o) => !jobs.some((j) => j.out === o));
+if (unknown.length) {
+  console.error(`unknown output(s): ${unknown.join(", ")}; known: ${jobs.map((j) => j.out).join(", ")}`);
+  process.exit(2);
+}
 const dir = mkdtempSync(join(tmpdir(), "linkproof-gambar-"));
 const browser = await chromium.launch();
 let failed = false;
 try {
   for (const [i, job] of jobs.entries()) {
+    if (only.length && !only.includes(job.out)) continue;
     const [width, height] = job.size;
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
     const file = join(dir, `${i}.html`);
@@ -100,7 +115,8 @@ try {
     await page.evaluate(() => document.fonts.ready);
     const out = join(root, job.out);
     mkdirSync(dirname(out), { recursive: true });
-    await page.screenshot({ path: out, clip: { x: 0, y: 0, width, height } });
+    const png = await page.screenshot({ clip: { x: 0, y: 0, width, height } });
+    writeFileSync(out, job.ico ? pngToIco(png, width) : png);
     await page.close();
     const bytes = statSync(out).size;
     console.log(`${job.out} ${Math.round(bytes / 1024)} KB`);
