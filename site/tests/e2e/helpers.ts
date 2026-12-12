@@ -92,3 +92,13 @@ export async function expectWordsWhole(page: Page, selector: string) {
   expect(broken.roots, `elements matching ${selector}`).toBeGreaterThan(0);
   expect(broken.out, `words broken across lines in ${selector}`).toEqual([]);
 }
+
+/**
+ * Wait for the checker's first run (it fetches a demo page on arrival) before leaving or resizing the page. A fetch cut short
+ * by navigation is reported by WebKit as a page error ("due to access control checks"); on the live origin the round trip is
+ * long enough for the floor test to cut it every time (W2h, D54). Pages without the checker return at once.
+ */
+export async function settle(page: Page) {
+  const result = page.getByTestId("checker-result");
+  if (await result.count()) await expect(result).not.toHaveAttribute("data-state", "running");
+}
