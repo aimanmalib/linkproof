@@ -1,8 +1,13 @@
 # NEXT — Linkproof
 
-**Langkah seterusnya:** **J4** (PELAN baris J4): dek akhir `docs/deck.pdf` + `deck/JANA.json` (≤ 12 slaid, tajuk = empat kriteria
-rasmi), memakai angka korpus J6a. Kemudian J5 (README: ayat Impact dari `docs/TEST-RESULTS.md` «Real pages»), J7, J6b (pusingan 2,
-Isn 21 Dis). J3b bila `k-81a4c941` ditutup (Jum 18 Dis). J6c (pendekkan huraian laman) bersama deploy laman `v0.2.x` seterusnya.
+**Langkah seterusnya:** **J5** (PELAN baris J5): README akar EN (+ `README.ms.md`) — ayat Impact dari `docs/TEST-RESULTS.md`
+«Real pages», pautan dek `docs/deck.pdf`, video, panduan juri; lulus `semak_hantar` item README. Kemudian J7, J6b (pusingan 2, Isn 21 Dis).
+J3b bila `k-81a4c941` ditutup (Jum 18 Dis). J6c (pendekkan huraian laman) bersama deploy laman `v0.2.x` seterusnya; J4s (salinan
+dek di laman + `slides`) dalam deploy laman SELEPAS suis Sel 22 Dis 04:00 MYT.
+
+J4 ✅ (12 Dis, D62): dek akhir 12 slaid `docs/deck.pdf` (sha `5a31010…`, `deck/JANA.json`); `semak.py` LULUS, `gilap sumbang --gaya`
+lulus, `tests/deck.test.ts` mengunci sha + kriteria + angka korpus. Ubah dek = `python3 -P -E ~/hackathon/pakej dek ~/linkproof` +
+`semak.py` + vitest fail itu; angka korpus berubah (`korpus.mjs --write`) = jana dek semula (ujian merah).
 
 J6a ✅ (12 Dis, D61): enjin atas 19 halaman awam rumah `*.sasateguh.com` → `docs/bukti/korpus/` + blok TEST-RESULTS «Real pages»
 (`node scripts/korpus.mjs --run --write`; `tests/korpus-doc.test.ts` merah bila basi). 10/19 gagal ≥ 1 semakan halaman, maks 4.5 s.
@@ -33,7 +38,7 @@ W2h ✅ (12 Dis, D54): laman `v0.2.0` hidup; awam `/` + `/judges` = halaman menu
 pratonton bertoken 20/20 di asal hidup (`cd site && ~/ops/autopilot/bin/ujian-pelayar.sh npx playwright test -c
 playwright.hidup.config.ts`); `meta-awam` rc 0; bukti `docs/bukti/w2h/`.
 - `site/kit.config.json`: `video` + `install` masih kosong → isi bila `k-bd6f96f7` (YouTube) dan `k-104f2813` (Sharing) ditutup,
-  kemudian deploy laman (`v0.2.x`) + larian hidup yang sama; `slides` selepas J4 (`deck.pdf`).
+  kemudian deploy laman (`v0.2.x`) + larian hidup yang sama; `slides` = J4s (selepas suis).
 
 Butir wakil terbuka (bukan sekatan):
 - J2: `k-104f2813` pautan Sharing (Isn 14 Dis) → `k-b5b88b2e` pasang `sasateguh-dev` + H1 + lima demo dua tapak (Rab 16 Dis) →
@@ -45,7 +50,7 @@ Keadaan lain:
 - **RT-P6 legasi:** status entri masih `minat` (belum `masuk`) → ulang dalam setiap potongan J; `legasi semak` teks awam
   menunggu ciptaan `hk-2026-codegeist-2026-linkproof` didaftar.
 - `semak_hantar` baki: README (J5), `youtube[]` (`k-bd6f96f7`).
-- Undur: J3 = revert komit J3 (D59); Forge dev `scripts/forge-undur.sh development` (→ tag `forge-development-sebelum`; R2 = buang modul D57); production `scripts/forge-undur.sh production` (→ `f7b9061`, D58); laman
+- Undur: J4 = revert komit J4 (D62); J3 = revert komit J3 (D59); Forge dev `scripts/forge-undur.sh development` (→ tag `forge-development-sebelum`; R2 = buang modul D57); production `scripts/forge-undur.sh production` (→ `f7b9061`, D58); laman
   `site/deploy/deploy.sh --rollback` (→ v0.2.0).
 - Pemantau cron `LINKPROOF-PANTAU`; semakan selepas suis = kerja barisan **#7297**.
 - Sab 12 Dis 16:00 MYT: jika butir `k-4cae9954` entri kembar masih terbuka, rekod butir tetapan laluan pelayar sendiri (PRD §12).
