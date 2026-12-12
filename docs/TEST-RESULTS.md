@@ -45,7 +45,7 @@ Run 2026-12-12 with the same engine the app runs (Node fetcher, same guards and 
 | Check | Pass | Warning | Fail | Not run |
 |---|---|---|---|---|
 | Page status and redirects | 19 | 0 | 0 | 0 |
-| Preview title and description | 16 | 3 | 0 | 0 |
+| Preview title and description | 17 | 2 | 0 | 0 |
 | Preview image | 17 | 0 | 2 | 0 |
 | Card type | 17 | 2 | 0 | 0 |
 | Search indexing | 9 | 0 | 10 | 0 |
@@ -53,29 +53,29 @@ Run 2026-12-12 with the same engine the app runs (Node fetcher, same guards and 
 | UTM tags (link only, not counted) | 0 | 0 | 19 | 0 |
 
 Pages (UTM left out): **9 pass, 0 warning, 10 fail**; 2 of 19 links redirect.
-Time per link: median 0.3 s, slowest 4.5 s (limit 10.0 s).
+Time per link: median 0.5 s, slowest 2.1 s (limit 10.0 s).
 
 | Link | Page result | Not passing | Time |
 |---|---|---|---|
-| `https://sasateguh.com/` | Pass | — | 1.0 s |
+| `https://sasateguh.com/` | Pass | — | 1.4 s |
 | `https://www.sasateguh.com/` (1 redirect) | Pass | — | 0.5 s |
-| `https://linkproof.sasateguh.com/` | Fail | Preview title and description (Warning); Search indexing (Fail) | 0.6 s |
-| `https://izin.sasateguh.com/` | Pass | — | 4.5 s |
-| `https://pustaka.sasateguh.com/` | Fail | Search indexing (Fail); robots.txt and preview bots (Fail) | 0.3 s |
-| `https://tambat.sasateguh.com/` | Pass | — | 0.3 s |
-| `https://lafaz.sasateguh.com/` | Fail | Search indexing (Fail) | 0.3 s |
-| `https://bayarkit.sasateguh.com/` | Fail | Search indexing (Fail) | 0.3 s |
-| `https://semak-mypii.sasateguh.com/` | Fail | Preview title and description (Warning); Preview image (Fail); Card type (Warning); Search indexing (Fail); robots.txt and preview bots (Fail) | 0.2 s |
-| `https://mypii.sasateguh.com/` | Pass | — | 0.6 s |
-| `https://sampan.sasateguh.com/` | Pass | — | 0.3 s |
-| `https://roadrisk.sasateguh.com/` | Fail | Search indexing (Fail) | 0.2 s |
+| `https://linkproof.sasateguh.com/` | Fail | Search indexing (Fail) | 0.5 s |
+| `https://izin.sasateguh.com/` | Pass | — | 0.8 s |
+| `https://pustaka.sasateguh.com/` | Fail | Search indexing (Fail); robots.txt and preview bots (Fail) | 0.6 s |
+| `https://tambat.sasateguh.com/` | Pass | — | 0.6 s |
+| `https://lafaz.sasateguh.com/` | Fail | Search indexing (Fail) | 0.5 s |
+| `https://bayarkit.sasateguh.com/` | Fail | Search indexing (Fail) | 0.5 s |
+| `https://semak-mypii.sasateguh.com/` | Fail | Preview title and description (Warning); Preview image (Fail); Card type (Warning); Search indexing (Fail); robots.txt and preview bots (Fail) | 0.3 s |
+| `https://mypii.sasateguh.com/` | Pass | — | 0.7 s |
+| `https://sampan.sasateguh.com/` | Pass | — | 0.4 s |
+| `https://roadrisk.sasateguh.com/` | Fail | Search indexing (Fail) | 0.3 s |
 | `https://mengaji.sasateguh.com/` (1 redirect) | Fail | Search indexing (Fail) | 0.7 s |
-| `https://hadir.sasateguh.com/` | Fail | Search indexing (Fail); robots.txt and preview bots (Fail) | 0.3 s |
-| `https://sisir.sasateguh.com/` | Pass | — | 0.3 s |
-| `https://ruangvr.sasateguh.com/` | Fail | Preview title and description (Warning); Preview image (Fail); Card type (Warning); Search indexing (Fail) | 0.3 s |
-| `https://kalis.sasateguh.com/` | Pass | — | 0.3 s |
-| `https://amanah.sasateguh.com/` | Fail | Search indexing (Fail) | 0.2 s |
-| `https://redah.sasateguh.com/` | Pass | — | 0.9 s |
+| `https://hadir.sasateguh.com/` | Fail | Search indexing (Fail); robots.txt and preview bots (Fail) | 0.5 s |
+| `https://sisir.sasateguh.com/` | Pass | — | 0.4 s |
+| `https://ruangvr.sasateguh.com/` | Fail | Preview title and description (Warning); Preview image (Fail); Card type (Warning); Search indexing (Fail) | 0.4 s |
+| `https://kalis.sasateguh.com/` | Pass | — | 0.4 s |
+| `https://amanah.sasateguh.com/` | Fail | Search indexing (Fail) | 0.4 s |
+| `https://redah.sasateguh.com/` | Pass | — | 2.1 s |
 
-Summary sentence (README, About): On 19 live public pages we own, Linkproof flagged 10 with a failing check (10 × Search indexing, 3 × robots.txt and preview bots, 2 × Preview image); each page was answered in at most 4.5 s (median 0.3 s, limit 10.0 s).
+Summary sentence (README, About): On 19 live public pages we own, Linkproof flagged 10 with a failing check (10 × Search indexing, 3 × robots.txt and preview bots, 2 × Preview image); each page was answered in at most 2.1 s (median 0.5 s, limit 10.0 s).
 <!-- korpus:end -->

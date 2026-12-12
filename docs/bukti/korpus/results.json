@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-12T08:15:41.959Z",
+  "ranAt": "2026-12-12T09:48:50.565Z",
   "runtime": "node v22.23.5",
   "reports": [
     {
@@ -8,7 +8,7 @@
       "hops": 0,
       "verdict": "fail",
       "complete": true,
-      "elapsedMs": 982,
+      "elapsedMs": 1413,
       "results": [
         {
           "id": "http-status",
@@ -53,7 +53,7 @@
       "hops": 1,
       "verdict": "fail",
       "complete": true,
-      "elapsedMs": 548,
+      "elapsedMs": 506,
       "results": [
         {
           "id": "http-status",
@@ -98,7 +98,7 @@
       "hops": 0,
       "verdict": "fail",
       "complete": true,
-      "elapsedMs": 596,
+      "elapsedMs": 480,
       "results": [
         {
           "id": "http-status",
@@ -107,8 +107,8 @@
         },
         {
           "id": "og-text",
-          "verdict": "warn",
-          "reason": "reason.og-text.description-long"
+          "verdict": "pass",
+          "reason": "reason.og-text.ok"
         },
         {
           "id": "og-image",
@@ -143,7 +143,7 @@
       "hops": 0,
       "verdict": "fail",
       "complete": true,
-      "elapsedMs": 4499,
+      "elapsedMs": 793,
       "results": [
         {
           "id": "http-status",
@@ -188,7 +188,7 @@
       "hops": 0,
       "verdict": "fail",
       "complete": true,
-      "elapsedMs": 282,
+      "elapsedMs": 606,
       "results": [
         {
           "id": "http-status",
@@ -233,7 +233,7 @@
       "hops": 0,
       "verdict": "fail",
       "complete": true,
-      "elapsedMs": 303,
+      "elapsedMs": 616,
       "results": [
         {
           "id": "http-status",
@@ -278,7 +278,7 @@
       "hops": 0,
       "verdict": "fail",
       "complete": true,
-      "elapsedMs": 301,
+      "elapsedMs": 496,
       "results": [
         {
           "id": "http-status",
@@ -323,7 +323,7 @@
       "hops": 0,
       "verdict": "fail",
       "complete": true,
-      "elapsedMs": 284,
+      "elapsedMs": 493,
       "results": [
         {
           "id": "http-status",
@@ -368,7 +368,7 @@
       "hops": 0,
       "verdict": "fail",
       "complete": true,
-      "elapsedMs": 202,
+      "elapsedMs": 293,
       "results": [
         {
           "id": "http-status",
@@ -413,7 +413,7 @@
       "hops": 0,
       "verdict": "fail",
       "complete": true,
-      "elapsedMs": 606,
+      "elapsedMs": 697,
       "results": [
         {
           "id": "http-status",
@@ -458,7 +458,7 @@
       "hops": 0,
       "verdict": "fail",
       "complete": true,
-      "elapsedMs": 293,
+      "elapsedMs": 401,
       "results": [
         {
           "id": "http-status",
@@ -503,7 +503,7 @@
       "hops": 0,
       "verdict": "fail",
       "complete": true,
-      "elapsedMs": 210,
+      "elapsedMs": 326,
       "results": [
         {
           "id": "http-status",
@@ -548,7 +548,7 @@
       "hops": 1,
       "verdict": "fail",
       "complete": true,
-      "elapsedMs": 694,
+      "elapsedMs": 682,
       "results": [
         {
           "id": "http-status",
@@ -593,7 +593,7 @@
       "hops": 0,
       "verdict": "fail",
       "complete": true,
-      "elapsedMs": 321,
+      "elapsedMs": 492,
       "results": [
         {
           "id": "http-status",
@@ -638,7 +638,7 @@
       "hops": 0,
       "verdict": "fail",
       "complete": true,
-      "elapsedMs": 306,
+      "elapsedMs": 409,
       "results": [
         {
           "id": "http-status",
@@ -683,7 +683,7 @@
       "hops": 0,
       "verdict": "fail",
       "complete": true,
-      "elapsedMs": 268,
+      "elapsedMs": 392,
       "results": [
         {
           "id": "http-status",
@@ -728,7 +728,7 @@
       "hops": 0,
       "verdict": "fail",
       "complete": true,
-      "elapsedMs": 322,
+      "elapsedMs": 394,
       "results": [
         {
           "id": "http-status",
@@ -773,7 +773,7 @@
       "hops": 0,
       "verdict": "fail",
       "complete": true,
-      "elapsedMs": 207,
+      "elapsedMs": 410,
       "results": [
         {
           "id": "http-status",
@@ -818,7 +818,7 @@
       "hops": 0,
       "verdict": "fail",
       "complete": true,
-      "elapsedMs": 875,
+      "elapsedMs": 2103,
       "results": [
         {
           "id": "http-status",

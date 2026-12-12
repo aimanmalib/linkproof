@@ -1,0 +1,4 @@
+[1m> starting v0.2.2[0m
+[1m> holding linkproof-web:v0.2.1 for rollback[0m
+LULUS https://linkproof.sasateguh.com/  (og:image 53 KB)
+[1m> v0.2.2 is live at https://linkproof.sasateguh.com[0m

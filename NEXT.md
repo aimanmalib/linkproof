@@ -2,8 +2,10 @@
 
 **Langkah seterusnya:** ikut jadual: **J6b** (juri rumah pusingan 2, Isn 21 Dis) dan **J7b** (Isn 21 Dis 12:00 MYT: pilih bonus ikut
 `docs/SUBMISSION.md` «Bonus prize», isi video/pautan pasang, `legasi semak` bila ciptaan `hk-2026-codegeist-2026-linkproof` didaftar).
-J5p di pintu awam (tag `v1.0.0`, nota dalaman, pautan video kepala README). J3b bila `k-81a4c941` ditutup (Jum 18 Dis). J6c bersama
-deploy laman `v0.2.x` seterusnya; J4s dalam deploy laman SELEPAS suis Sel 22 Dis 04:00 MYT.
+J5p di pintu awam (tag `v1.0.0`, nota dalaman, pautan video kepala README). J3b bila `k-81a4c941` ditutup (Jum 18 Dis). J4s dalam deploy laman SELEPAS suis Sel 22 Dis 04:00 MYT.
+
+J6c ✅ (12 Dis, D66): laman `v0.2.2` hidup (huraian ≤ had, tiada regex lookbehind, `judges.json` J6a); korpus semula 19/10, paling
+lambat 2.1 s → README/SUBMISSION/dek dikemas (dek sha `90de383d…`). Bukti `docs/bukti/j6c/`.
 
 J7 🟡 (12 Dis, D64 + D65; ✅ hanya bila `legasi semak` rc 0, bersama J7b): `docs/SUBMISSION.md` (semua medan borang PRD §9; About dengan ayat korpus J6a); `tests/submission.test.ts`
 mengunci had + pitch + ayat korpus + baris tapak JUDGES + App ID; ubah JUDGES baris 1 / korpus = kemas SUBMISSION (ujian merah).
@@ -16,7 +18,7 @@ lulus, `tests/deck.test.ts` mengunci sha + kriteria + angka korpus. Ubah dek = `
 `semak.py` + vitest fail itu; angka korpus berubah (`korpus.mjs --write`) = jana dek semula (ujian merah).
 
 J6a ✅ (12 Dis, D61): enjin atas 19 halaman awam rumah `*.sasateguh.com` → `docs/bukti/korpus/` + blok TEST-RESULTS «Real pages»
-(`node scripts/korpus.mjs --run --write`; `tests/korpus-doc.test.ts` merah bila basi). 10/19 gagal ≥ 1 semakan halaman, maks 4.5 s.
+(`node scripts/korpus.mjs --run --write`; `tests/korpus-doc.test.ts` merah bila basi). 10/19 gagal ≥ 1 semakan halaman (larian D66: maks 2.1 s).
 JUDGES langkah 6 memberi `https://linkproof.sasateguh.com/` (`site/data/judges.json` dikemas; masuk laman hidup pada deploy seterusnya).
 
 J6 ✅ (12 Dis, D60): `docs/juri/banding-1.md` — Linkproof 35/50 GAGAL lawan Claim Check 42 (Launch Desk 32, BrandProof 25);
@@ -57,6 +59,5 @@ Keadaan lain:
   menunggu ciptaan `hk-2026-codegeist-2026-linkproof` didaftar.
 - `semak_hantar` baki: `youtube[]` (`k-bd6f96f7`); README ⚠ P10 (pautan video kepala, J5p).
 - Undur: J5 = revert komit J5 (D63); J4 = revert komit J4 (D62); J3 = revert komit J3 (D59); Forge dev `scripts/forge-undur.sh development` (→ tag `forge-development-sebelum`; R2 = buang modul D57); production `scripts/forge-undur.sh production` (→ `f7b9061`, D58); laman
-  `site/deploy/deploy.sh --rollback` (→ v0.2.0).
+  `site/deploy/deploy.sh --rollback` (→ v0.2.1).
 - Pemantau cron `LINKPROOF-PANTAU`; semakan selepas suis = kerja barisan **#7297**.
-- Sab 12 Dis 16:00 MYT: jika butir `k-4cae9954` entri kembar masih terbuka, rekod butir tetapan laluan pelayar sendiri (PRD §12).

@@ -9,7 +9,7 @@
 Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 
-Atas 19 halaman awam hidup milik kami, Linkproof menanda 10 yang gagal sekurang-kurangnya satu semakan; yang paling lambat dijawab dalam 4.5 s.
+Atas 19 halaman awam hidup milik kami, Linkproof menanda 10 yang gagal sekurang-kurangnya satu semakan; yang paling lambat dijawab dalam 2.1 s.
 
 <p align="center"><img src="docs/readme/project-page.png" width="860" alt="Halaman projek Linkproof: setiap work item yang ada pautan kempen dan keputusan terakhir setiap pautan"></p>
 
@@ -116,7 +116,7 @@ membandingkan hasilnya dengan fail emas dalam `tests/golden/`.
 - Fail emas: setiap satu daripada lima halaman demo ada keputusan dijangka dalam `tests/golden/`; `docs/JUDGES.md` «Numbers you
   should see» dijana daripadanya, dan salinan basi menggagalkan ujian.
 - Halaman sebenar: [`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md) «Real pages» dijana `node scripts/korpus.mjs --run --write` dari
-  19 halaman awam hidup milik kami; masa median setiap pautan 0.3 s, paling lambat 4.5 s berbanding had 10 s. Keputusan mentah
+  19 halaman awam hidup milik kami; masa median setiap pautan 0.5 s, paling lambat 2.1 s berbanding had 10 s. Keputusan mentah
   dalam `docs/bukti/korpus/`.
 
 ## Had

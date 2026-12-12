@@ -52,7 +52,7 @@
      "label": "of them fail at least one page check, none built for the demo"
     },
     {
-     "nilai": "4.5 s",
+     "nilai": "2.1 s",
      "label": "slowest link, against a limit of 10 s per link"
     }
    ],

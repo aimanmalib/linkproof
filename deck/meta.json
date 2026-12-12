@@ -8,7 +8,7 @@
   "links": []
  },
  {
-  "text": "Codegeist 2026 · Apps for Business Teams\nPotential Impact\nMeasured on real pages\n19\nlive public pages checked with the same engine the app runs\n10\nof them fail at least one page check, none built for the demo\n4.5 s\nslowest link, against a limit of 10 s per link\n\nWhat failed: search indexing on 10 pages, robots.txt blocking preview bots on 3, a missing preview image on 2.\n\nSource: Real pages in docs/TEST-RESULTS.md, raw results in the repo.",
+  "text": "Codegeist 2026 · Apps for Business Teams\nPotential Impact\nMeasured on real pages\n19\nlive public pages checked with the same engine the app runs\n10\nof them fail at least one page check, none built for the demo\n2.1 s\nslowest link, against a limit of 10 s per link\n\nWhat failed: search indexing on 10 pages, robots.txt blocking preview bots on 3, a missing preview image on 2.\n\nSource: Real pages in docs/TEST-RESULTS.md, raw results in the repo.",
   "links": []
  },
  {

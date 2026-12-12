@@ -44,7 +44,7 @@ every link in the project with its last result.
 Optional parts: a workflow validator that can hold the launch transition while a link fails, a Rovo agent that answers *Is this
 link ready to share?*, and the same check exposed to other agents as the `check_link` tool through `rovo:mcp`.
 
-On 19 live public pages we own, Linkproof flagged 10 with a failing check (10 × Search indexing, 3 × robots.txt and preview bots, 2 × Preview image); each page was answered in at most 4.5 s (median 0.3 s, limit 10.0 s).
+On 19 live public pages we own, Linkproof flagged 10 with a failing check (10 × Search indexing, 3 × robots.txt and preview bots, 2 × Preview image); each page was answered in at most 2.1 s (median 0.5 s, limit 10.0 s).
 
 ## How we built it
 
