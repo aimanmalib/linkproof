@@ -1,27 +1,27 @@
 # NEXT — Linkproof
 
-**Langkah seterusnya: J2 — production + dua app + tapak kedua** (PELAN baris J2, ≤ Jum 18 Dis): buang webtrigger `selftest` dev
-dari manifest sebelum production (versi major), `forge deploy -e production` + install di `one-atlas-asus`, app penyenaraian kedua
-(`forge register` dalam Developer Space sama, `scripts/forge-salinan.sh`), tiga butir wakil (pautan Sharing, pasang di
-`sasateguh-dev` + masa H1, RT-P8 draf borang penyenaraian).
+**Langkah seterusnya: J2b — halaman `/privacy` + `/support` di laman** (PELAN baris J2b, ≤ Rab 16 Dis): BM + EN dari
+`site/messages/`, isi dari «Privacy and security answers» `docs/marketplace/LISTING.md`; terbuka sebelum `site.publicAt`
+seperti `/demo/*` (`lib/launch.ts` + ujian merah atas kod lama); skil `impeccable` + `frontend-design`; deploy + `meta-awam`
+rc 0; isi dua URL dalam `LISTING.md` «Links». Ia prasyarat borang penyenaraian `k-55766e58`.
 
-J1 ✅ (12 Dis 01:40 UTC, D45–D46):
-- Dek `docs/deck.pdf` 10 slaid + `deck/JANA.json` (enjin pakej; semak.py LULUS, teks terkecil 34 px).
-- Video rangka `video/demo.mp4` 102.5 s, 1080p, −16.5 LUFS, −3.3 dBTP, suara `vp` (`video/JANA.json` sha256 `60d7045c…`;
-  fail tidak dikomit, jana semula: `bash video/render-jauh.sh`). Syot rangka dari pratonton → syot dalam Jira = J3 (`video/SHOTS.md`).
-- `~/hackathon/entri/2026-codegeist-2026/hantar.json` dicipta (`entri.py hantar`, tiada sebelum ini; belum dijejak git
-  `~/hackathon`) + item Linkproof `url[]` ×2, `video[]`, `dek[]`.
-- Butir wakil YouTube Unlisted = **`k-bd6f96f7`** (Sel 15 Dis 20:00 MYT) → URL ke `youtube[]` + `docs/bukti/youtube.txt`.
-- `semak_hantar` (`docs/bukti/j1/semak-hantar.txt`): item video + dek Linkproof LULUS (V2–V5, V11, D1–D4, D6), dua URL + meta LULUS.
-  GAGAL baki: README tiada (J5), `youtube[]` kosong (`k-bd6f96f7`), `demo.url` (Cutoff), README Sunclaim (repo Sunclaim).
-  AMARAN `video:sari_kata` (tiada `.srt`) dan produk pada 18.4 s (V7 ≤ 15 s) → J3.
-- Laman `v0.1.1`: `/favicon.ico` (D46); `meta-awam` `/` dan `/demo/good/` LULUS.
+J2 ✅ (12 Dis 01:50 UTC, D47–D49):
+- Webtrigger `selftest` dibuang; `scripts/semak-manifest.mjs` menolak webtrigger (ujian `tests/bina.test.ts`).
+- App juri `bb68df2b…`: production versi 2 dipasang di `one-atlas-asus` (`0262fb33…`); dev 4.1.0 (minor, bukan major).
+- App penyenaraian `d528bd8f…`: `forge register` + production versi 2 melalui `scripts/forge-salinan.sh`; tiada pemasangan.
+- Bukti `docs/bukti/j2/forge.txt`; `docs/TEST-RESULTS.md` (baris pelayar menunggu wakil).
+
+Butir wakil terbuka (bukan sekatan):
+- J2: `k-104f2813` pautan Sharing (Isn 14 Dis) → `k-b5b88b2e` pasang `sasateguh-dev` + H1 + lima demo dua tapak (Rab 16 Dis) →
+  isi `docs/TEST-RESULTS.md` · `k-55766e58` RT-P8 borang penyenaraian (Jum 18 Dis; perlukan J2b + `k-46c4e602` entri kembar).
+- Lain: `k-fdf4ed9d` panel P0 (Ahd 13 Dis) · `k-76db7cd1` halaman projek (Isn 14 Dis) · `k-bd6f96f7` YouTube (Sel 15 Dis) ·
+  `k-06dbbe15` Rovo (Jum 18 Dis).
 
 Keadaan lain:
-- **RT-P6 legasi:** status entri masih `minat` (belum `masuk`) → ulang dalam setiap potongan J sehingga berdaftar.
-- Butir wakil terbuka: `k-fdf4ed9d` panel P0 (Ahd 13 Dis 12:00 MYT) · `k-76db7cd1` halaman projek (Isn 14 Dis 12:00 MYT) ·
-  `k-bd6f96f7` YouTube (Sel 15 Dis 20:00 MYT) · `k-06dbbe15` Rovo (Jum 18 Dis 12:00 MYT).
-- Webtrigger dev kekal sehingga J2 (D29). Undur Forge = `scripts/forge-undur.sh development` (→ `139c41d`); laman =
+- **RT-P6 legasi:** status entri masih `minat` (belum `masuk`) → ulang dalam setiap potongan J; `legasi semak` teks awam
+  (`LISTING.md`, J7) menunggu ciptaan `hk-2026-codegeist-2026-linkproof` didaftar.
+- `semak_hantar` J1 baki: README (J5), `youtube[]` (`k-bd6f96f7`), `.srt` + produk ≤ 15 s (J3).
+- Undur: Forge dev `scripts/forge-undur.sh development` (→ `b2cf2ad`); production = uninstall (D49); laman
   `site/deploy/deploy.sh --rollback` (→ `v0.1.0`).
 - Pemantau cron `LINKPROOF-PANTAU`; semakan selepas suis = kerja barisan **#7297**.
 - Sab 12 Dis 16:00 MYT: jika butir `k-4cae9954` entri kembar masih terbuka, rekod butir tetapan laluan pelayar sendiri (PRD §12).

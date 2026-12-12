@@ -1,0 +1,22 @@
+# J2 Forge bukti — 2026-12-12T01:48:22Z, komit f7b9061
+## app juri bb68df2b: forge install list
+│ Installation ID                      │ Environment │ Installed in │ Connected to                       │ Version │ Status     │
+│ 0262fb33-9efd-433a-917d-749c22ff8391 │ production  │ Site         │ one-atlas-asus.atlassian.net: Jira │ 2       │ Up-to-date │
+│ a47e58e8-fd09-46c3-98b0-a90247677270 │ development │ Site         │ one-atlas-asus.atlassian.net: Jira │ 4       │ Up-to-date │
+## app juri: forge deploy list -e production
+│ Date and Time            │ Contributor          │ Environment name │ Major version │ Status  │ Build Tag │ Expiry │
+│ 2026-12-12T01:44:25.193Z │ Muhammad Aiman Malib │ production       │ 2             │ Success │ N/A       │ N/A    │
+## app juri: forge deploy list -e development (5 terakhir)
+│ Date and Time            │ Contributor          │ Environment name │ Major version │ Status  │ Build Tag │ Expiry                      │
+│ 2026-12-12T01:43:11.903Z │ Muhammad Aiman Malib │ default          │ 4             │ Success │ N/A       │ Active (expires 2027-03-12) │
+│ 2026-12-12T00:19:29.157Z │ Muhammad Aiman Malib │ default          │ 4             │ Success │ N/A       │ N/A                         │
+│ 2026-12-11T15:56:58.724Z │ Muhammad Aiman Malib │ default          │ 3             │ Success │ N/A       │ N/A                         │
+│ 2026-12-11T15:17:54.233Z │ Muhammad Aiman Malib │ default          │ 3             │ Success │ N/A       │ N/A                         │
+│ 2026-12-11T15:13:36.850Z │ Muhammad Aiman Malib │ default          │ 3             │ Success │ N/A       │ N/A                         │
+│ 2026-12-11T15:03:23.787Z │ Muhammad Aiman Malib │ default          │ 2             │ Success │ N/A       │ N/A                         │
+## app penyenaraian d528bd8f: forge deploy list -e production
+│ Date and Time            │ Contributor          │ Environment name │ Major version │ Status  │ Build Tag │ Expiry │
+│ 2026-12-12T01:46:11.894Z │ Muhammad Aiman Malib │ production       │ 2             │ Success │ N/A       │ N/A    │
+## app penyenaraian: forge install list
+The app is not installed anywhere.
+Run forge install to install your app on an Atlassian site.
