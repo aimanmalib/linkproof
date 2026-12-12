@@ -34,6 +34,10 @@ export interface Jira {
   deleteIssue(issueKey: string): Promise<void>;
   /** The work items of `ids` that are in the project AND the user may see (JQL search as the user), in key order. */
   issuesInProject(projectId: string, ids: string[]): Promise<IssueRef[]>;
+  /** One work item by key, as the user (404 = absent or not visible to them); the Rovo actions start here (L8). */
+  issueRef(issueKey: string): Promise<IssueRef>;
+  /** One project by key, as the user (404 = absent or not visible to them). */
+  projectRef(projectKey: string): Promise<{ id: string; key: string }>;
 }
 
 export interface IssueRef {

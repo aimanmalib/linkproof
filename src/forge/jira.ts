@@ -55,6 +55,18 @@ export function forgeJira(requester: Requester = api.asUser()): Jira {
       const res = await requester.requestJira(route`/rest/api/3/issue/${issueKey}`, { method: "DELETE", headers: json });
       await ok("deleteIssue", res);
     },
+    async issueRef(issueKey) {
+      const res = await requester.requestJira(route`/rest/api/3/issue/${issueKey}?fields=summary`, { headers: json });
+      await ok("issueRef", res);
+      const body = await res.json();
+      return { id: String(body.id), key: String(body.key), summary: String(body.fields?.summary ?? "") };
+    },
+    async projectRef(projectKey) {
+      const res = await requester.requestJira(route`/rest/api/3/project/${projectKey}`, { headers: json });
+      await ok("projectRef", res);
+      const body = await res.json();
+      return { id: String(body.id), key: String(body.key) };
+    },
     async issuesInProject(projectId, ids) {
       // Both values are checked digits before they enter JQL (ids come from storage keys, the project id from the context).
       if (!/^[0-9]{1,20}$/.test(projectId) || ids.some((id) => !/^[0-9]{1,20}$/.test(id))) throw new JiraError(400, "issuesInProject");

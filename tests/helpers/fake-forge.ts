@@ -44,6 +44,8 @@ export interface FakeJira extends Jira {
   /** Make issuesInProject fail with this status. */
   searchStatus?: number;
   searches: string[][];
+  /** Projects Jira knows (key → id); projectRef answers from these. */
+  projects: Record<string, string>;
 }
 
 export function fakeJira(): FakeJira {
@@ -53,6 +55,7 @@ export function fakeJira(): FakeJira {
     deleted: [],
     issues: { "10042": { key: "LP-1", summary: "Winter Flight launch", projectId: "10000" } },
     searches: [],
+    projects: { LP: "10000" },
     properties: new Map(),
     fields: {},
     async issueInfo() {
@@ -78,6 +81,16 @@ export function fakeJira(): FakeJira {
       const status = j.deleteStatus?.[issueKey];
       if (status) throw new JiraError(status, "deleteIssue");
       j.deleted.push(issueKey);
+    },
+    async issueRef(issueKey) {
+      const found = Object.entries(j.issues).find(([, i]) => i.key === issueKey);
+      if (!found) throw new JiraError(404, "issueRef");
+      return { id: found[0], key: found[1].key, summary: found[1].summary };
+    },
+    async projectRef(projectKey) {
+      const id = j.projects[projectKey];
+      if (!id) throw new JiraError(404, "projectRef");
+      return { id, key: projectKey };
     },
     async issuesInProject(projectId, ids) {
       if (j.searchStatus) throw new JiraError(j.searchStatus, "issuesInProject");

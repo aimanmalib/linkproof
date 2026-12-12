@@ -1,4 +1,5 @@
-# Linkproof (Forge app, Jira). Work item panel + project summary page (L7, no new scope: read:jira-work search) + resolvers. Egress '*' because users check any public https URL (PRD §6);
+# Linkproof (Forge app, Jira). Work item panel + project summary page (L7, no new scope: read:jira-work search) + resolvers.
+# Rovo agent (L8): two read-only actions (GET) over the same check and the same stored results; no new scope, no model called by the app. Egress '*' because users check any public https URL (PRD §6);
 # the engine guards (https only, no IP literals or internal hosts) live in engine/. Images '*': the panel shows each page's
 # own og:image in its preview card (only absolute https addresses, engine/preview.ts). Jira scopes: read the work item + its
 # optional URL field, create fix sub-tasks, write the status property (as the signed-in user, D27).
@@ -18,6 +19,51 @@ modules:
         function: summary-resolver
       title: Linkproof
       icon: resource:summary;icon.svg
+  rovo:agent:
+    - key: linkproof-agent
+      name: Linkproof
+      description: Checks campaign links before launch (share cards, indexing, robots.txt, redirects, UTM) and reports their status.
+      prompt: resource:rovo;prompt.txt
+      conversationStarters:
+        - Is https://linkproof.sasateguh.com/demo/robots-blocked ready to share?
+        - Which campaign links on this work item still fail, and why?
+        - Which work items in this project are not ready to launch?
+      actions:
+        - check-link
+        - campaign-status
+  action:
+    - key: check-link
+      name: Check a link
+      function: rovo-check-link
+      actionVerb: GET
+      description: Checks one public web address now (share card, noindex, robots.txt for preview bots, redirects, UTM tags). Read-only.
+      inputs:
+        url:
+          title: URL
+          type: string
+          required: true
+          description: The http or https address to check, exactly as the user wrote it.
+        campaign:
+          title: Campaign
+          type: string
+          required: false
+          description: Campaign name the link's utm_campaign must equal, when the user names one.
+    - key: campaign-status
+      name: Campaign link status
+      function: rovo-campaign-status
+      actionVerb: GET
+      description: Last Linkproof results of one work item or of every work item with links in one project. Read-only.
+      inputs:
+        workItem:
+          title: Work item key
+          type: string
+          required: false
+          description: Work item key such as LP-12. Leave empty to use the work item the conversation is on.
+        project:
+          title: Project key
+          type: string
+          required: false
+          description: Project key such as LP. Leave empty to use the project the conversation is on.
   webtrigger:
     - key: selftest
       function: selftest-fn
@@ -28,11 +74,17 @@ modules:
       handler: summary.handler
     - key: selftest-fn
       handler: selftest.run
+    - key: rovo-check-link
+      handler: rovo.checkLink
+    - key: rovo-campaign-status
+      handler: rovo.campaignStatus
 resources:
   - key: panel
     path: static/panel/build
   - key: summary
     path: static/summary/build
+  - key: rovo
+    path: static/rovo
 permissions:
   scopes:
     - storage:app

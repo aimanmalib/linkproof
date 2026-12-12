@@ -79,5 +79,9 @@
     "maxItems": { "value": 500, "source": "default" },
     "pageSize": { "value": 100, "source": "default" },
     "searchBatch": { "value": 100, "source": "default" }
+  },
+  "rovo": {
+    "_note": "Rovo agent actions (L8, read-only): campaign-status lists at most maxItems work items of a project, those needing attention first.",
+    "maxItems": { "value": 25, "source": "default" }
   }
 }

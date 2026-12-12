@@ -212,5 +212,8 @@
   "summary.emptyFilter": "Tiada pautan yang sepadan dengan penapis ini.",
   "summary.showing": "{links} pautan pada {items} work item",
   "summary.truncated": "Hanya {max} work item pertama yang ada pautan disenaraikan.",
-  "error.no-project": "Buka satu projek untuk melihat ringkasan Linkproof."
+  "error.no-project": "Buka satu projek untuk melihat ringkasan Linkproof.",
+  "error.rovo-not-found": "Linkproof tidak menemui {key}, atau anda tidak boleh membukanya.",
+  "error.rovo-bad-key": "{key} bukan kunci work item (contohnya LP-12) atau kunci projek (contohnya LP).",
+  "error.rovo-no-target": "Namakan work item (contohnya LP-12) atau projek (contohnya LP), atau tanya dari work item."
 }

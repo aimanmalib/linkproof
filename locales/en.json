@@ -212,5 +212,8 @@
   "summary.emptyFilter": "No links match this filter.",
   "summary.showing": "{links} links on {items} work items",
   "summary.truncated": "Only the first {max} work items with links are listed.",
-  "error.no-project": "Open a project to see its Linkproof summary."
+  "error.no-project": "Open a project to see its Linkproof summary.",
+  "error.rovo-not-found": "Linkproof could not find {key}, or you cannot open it.",
+  "error.rovo-bad-key": "{key} is not a work item key (such as LP-12) or a project key (such as LP).",
+  "error.rovo-no-target": "Name a work item (such as LP-12) or a project (such as LP), or ask from a work item."
 }

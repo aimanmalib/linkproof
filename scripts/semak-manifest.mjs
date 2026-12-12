@@ -3,7 +3,8 @@
 // Depot CI has no Forge credentials, so CI checks the manifest offline instead:
 //   1. schema + module rules from the pinned @forge/manifest package (same major as the CLI's own copy);
 //   2. every function handler "<file>.<export>" resolves to an exported function in dist/<file>.cjs (run `npm run bina` first);
-//   3. every Custom UI resource path exists and holds an index.html.
+//   3. every Custom UI resource path exists and holds an index.html; a Rovo prompt resource holds its prompt file;
+//   4. every Rovo agent action is declared, and every action names a declared function.
 import { createRequire } from "node:module";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -26,9 +27,21 @@ for (const fn of manifest.modules?.function ?? []) {
   const mod = require(bundle);
   if (typeof mod[exportName] !== "function" && typeof mod[exportName] !== "object") problems.push(`function ${fn.key}: export ${exportName} missing in ${file}.cjs`);
 }
-for (const r of manifest.resources ?? []) {
-  if (!existsSync(path.join(root, r.path, "index.html"))) problems.push(`resource ${r.key}: ${r.path}/index.html missing`);
+// A resource named by a Rovo agent prompt (`resource:<key>;<file>`) holds that file; every other resource is a Custom UI page.
+const promptFiles = new Map();
+for (const a of manifest.modules?.["rovo:agent"] ?? []) {
+  const m = /^resource:([^;]+);(.+)$/.exec(String(a.prompt));
+  if (m) promptFiles.set(m[1], m[2]);
+  const actionKeys = new Set((manifest.modules?.action ?? []).map((x) => x.key));
+  for (const k of a.actions ?? []) if (!actionKeys.has(k)) problems.push(`rovo:agent ${a.key}: action ${k} not declared`);
 }
+const functionKeys = new Set((manifest.modules?.function ?? []).map((f) => f.key));
+for (const x of manifest.modules?.action ?? []) if (!functionKeys.has(x.function)) problems.push(`action ${x.key}: function ${x.function} not declared`);
+for (const r of manifest.resources ?? []) {
+  const file = promptFiles.get(r.key) ?? "index.html";
+  if (!existsSync(path.join(root, r.path, file))) problems.push(`resource ${r.key}: ${r.path}/${file} missing`);
+}
+for (const key of promptFiles.keys()) if (!(manifest.resources ?? []).some((r) => r.key === key)) problems.push(`prompt resource ${key} not declared`);
 
 if (problems.length) { for (const p of problems) console.error(`semak-manifest: ${p}`); process.exit(1); }
 console.log(`semak-manifest: ok (${(manifest.modules?.function ?? []).length} functions, ${(manifest.resources ?? []).length} resources)`);
