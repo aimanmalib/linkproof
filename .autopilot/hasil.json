@@ -1,0 +1,18 @@
+{
+  "tugasan": "5084e1b02df1",
+  "status": "SIAP",
+  "potongan": "M0 bahan penyenaraian Marketplace",
+  "komit": ["5a804c4018456f125cfee132b19c0eec04b039b2"],
+  "deploy": [],
+  "ringkasan": "Bahan untuk borang penyenaraian kedai app sudah siap: nama, tagline, ringkasan, tiga sorotan, logo dan sepanduk buatan sendiri, serta teks privasi dan sokongan. Semuanya diuji supaya muat had panjang dan saiz rasmi kedai itu.",
+  "gambar": ["marketplace-banner.png", "marketplace-logo.png"],
+  "skil_reka": [],
+  "skil_reka_sebab": "Potongan ini tidak menyentuh fail UI app atau laman (hanya dokumen, JSON dan skrip render imej); skil impeccable dan frontend-design juga tiada dalam sesi cloud ini. Sepanduk memakai token, fon dan tanda jenama laman yang sedia ada.",
+  "susulan": [
+    {
+      "apa": "Repo ~/linkproof di hos: jalankan `gilap sumbang --gaya` atas docs/marketplace/LISTING.md, PRIVACY.md, SUPPORT.md dan teks listing.json; baiki ayat yang ditanda, pastikan LISTING.md dan listing.json kekal sama (npx vitest run tests/marketplace-listing.test.ts hijau), komit. Bukti siap: keluaran gilap rc 0 dipetik dalam mesej komit.",
+      "kenapa": "Alat gilap hanya ada di hos; sesi cloud tidak boleh menjalankannya.",
+      "had_belanja": "0 wang"
+    }
+  ]
+}

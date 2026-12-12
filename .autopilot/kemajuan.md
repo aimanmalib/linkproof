@@ -1,0 +1,2 @@
+- M0 siap: docs/marketplace/ (listing.json, limits.json, logo.png, banner.png, PRIVACY.md, SUPPORT.md), ujian 15 hijau, sabotaj 4× merah.
+- Seterusnya: R1 (rovo:mcp + check_link) sebelum Kha 17 Dis 08:00 MYT.
