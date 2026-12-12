@@ -9,3 +9,7 @@ site/deploy/HISTORY.log
 static/*/build/
 test-results/
 playwright-report/
+video/work/
+video/out/
+video/*.mp4
+video/.hyperframes/

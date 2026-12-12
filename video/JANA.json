@@ -1,0 +1,100 @@
+{
+ "enjin": "pakej-juri",
+ "versi": "3cb5045e2ae4",
+ "masa": "2026-12-12T01:11:49Z",
+ "mp4": "video/demo.mp4",
+ "sha256_mp4": "60d7045c0f5879bbd6f7b6f025e67232afc304949e8b408b4f1d3384df8e62d5",
+ "bait_mp4": 14035033,
+ "ukur": {
+  "fail": "video/demo.mp4",
+  "tempoh_video": 102.5,
+  "tempoh_audio": 102.485,
+  "lufs": -16.5,
+  "puncak_dbtp": -3.3,
+  "lebar": 1920,
+  "tinggi": 1080,
+  "semak": {
+   "V3": true,
+   "V4": true,
+   "V5": true
+  },
+  "lulus": true
+ },
+ "sebelum": {
+  "lufs": -14.3,
+  "puncak_dbtp": -1.2
+ },
+ "suara": {
+  "penjana": "vp",
+  "id": "Ote1SdIQw1HEueVQdGnX",
+  "model": "eleven_v3",
+  "bahasa": "en",
+  "baris": [
+   {
+    "id": "buka",
+    "sha256": "bca0e9d7b7bc4ba8e5f4ed698116a37a9b711551e0784f3814fbb1abe408f739"
+   },
+   {
+    "id": "masalah",
+    "sha256": "378704724f05ab7f13085aa4b09b483e27c09ad43e018e3a8af1eb4477ffcde9"
+   },
+   {
+    "id": "panel",
+    "sha256": "dbd5f1c412b604deb3b07ff30f83410dcbf3e741d9776cb1346810c5348fdec3"
+   },
+   {
+    "id": "gambar",
+    "sha256": "0a6224261373b86fbf62df4c54006a7f74b45dbb1c857a4cd41b3cc42c0ec767"
+   },
+   {
+    "id": "robots",
+    "sha256": "796b6e15101c9c363850abfb712a8243ec15a0761ee3166bdc68fdc82c80721d"
+   },
+   {
+    "id": "utm",
+    "sha256": "9c982d318979439b84ce7dee176e8b963b55f61e3ff285ee1c5d42678d49595c"
+   },
+   {
+    "id": "fix",
+    "sha256": "35178096e60571836edca4e064f30e4b6ca615b1f1c1f270ed39039588c10431"
+   },
+   {
+    "id": "ringkasan",
+    "sha256": "16542ea2eefddb79ab575d77e599a7920e541ba5eb2193b9bc2cb8693cec0d38"
+   },
+   {
+    "id": "rovo",
+    "sha256": "432a2663db0dbca1582a57d863bc2bc6324499a7dc4b7b023e9eae977df27367"
+   },
+   {
+    "id": "forge",
+    "sha256": "ac242aec6a50e0654e4bde7dea6da5b7e517497287f673cacbfbb5d48d91a48b"
+   },
+   {
+    "id": "tutup",
+    "sha256": "be77f0c5064a042811e0480c30b6138f156813161cf669e921f44fed9c82cb6e"
+   }
+  ]
+ },
+ "hyperframes": "0.9.52",
+ "filem": {
+  "fail": "video/filem.json",
+  "sha256": "ef8fdd092a207d10948b21926dc1805652b37bfff0aa42ebb271f4e2c3213977"
+ },
+ "tema": {
+  "fail": [
+   "deck/tema.css"
+  ],
+  "token": {
+   "latar": "--paper",
+   "dakwat": "--ink",
+   "aksen": "--accent",
+   "lembut": "--muted",
+   "garis": "--rule",
+   "fon_teks": "--font-body",
+   "fon_paparan": "--font-display",
+   "fon_mono": "--font-mono"
+  },
+  "fon_dibuang": []
+ }
+}
