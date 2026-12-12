@@ -1,0 +1,50 @@
+[
+ {
+  "text": "Codegeist 2026 · Apps for Business Teams\nLinkproof\n\nLinkproof checks your campaign link from the Jira work item: the preview card people will see, the noindex you forgot, and the UTM typo, before launch.\n\nDemo pages: https://linkproof.sasateguh.com/demo/\n\nBuilt on Atlassian Forge for Jira. Rovo agent included.\n\nAiman Malib (Malaysia). Solo.",
+  "links": [
+   {
+    "href": "https://linkproof.sasateguh.com/demo/",
+    "x": 276,
+    "y": 851.21875,
+    "w": 431,
+    "h": 31
+   }
+  ]
+ },
+ {
+  "text": "Codegeist 2026 · Apps for Business Teams\nPotential Impact\nThe problem\nCampaigns launch from a Jira work item. Three classic mistakes only show up after the link is shared.\nThe share card is empty: no preview image, or a title the chat app never reads.\nThe page still says noindex, or robots.txt blocks the bots that draw previews.\nA UTM key is misspelt, so the campaign's traffic lands in the wrong report.\nA fictional campaign page whose robots.txt blocks every preview bot.",
+  "links": []
+ },
+ {
+  "text": "Codegeist 2026 · Apps for Business Teams\nInnovation/Idea\nWhat it does\nA panel on the work item lists the campaign links and checks them in one pass.\nIt draws the share card from the page's own tags, in three generic styles: chat, professional network, social feed.\nEach check gives the reason and the fix. Create fix tasks turns failures into sub-tasks, after you confirm.\nA status lozenge on the work item: Fix before launch until every link passes.\nThe work item panel: one passing link opened, four failing links below.",
+  "links": []
+ },
+ {
+  "text": "Codegeist 2026 · Apps for Business Teams\nTechnological Implementation\nSeven checks per link\n7\nchecks on every link, each with a reason and a fix\n5\nredirect hops followed at most, each one checked again\n10 s\ntime limit per link (default, configurable)\n\nPreview title and description · preview image · card type · robots.txt and preview bots · search indexing · page status and redirects · UTM tags.\n\nSources: the judge guide and the checks page in the repo.",
+  "links": []
+ },
+ {
+  "text": "Codegeist 2026 · Apps for Business Teams\nTechnological Implementation\nHow it is built\nForge app for Jira: Custom UI panel, project page, Rovo agent, app storage. No external service, no API keys.\nThe check engine is plain TypeScript with the HTTP fetcher injected, so the same code runs in Forge and in tests.\nrobots.txt follows RFC 9309 longest-match rules, written from the RFC.\nEvery threshold and list lives in config/checks.json; the checks page in the repo is generated from it.",
+  "links": []
+ },
+ {
+  "text": "Codegeist 2026 · Apps for Business Teams\nTechnological Implementation\nSafe by default\nOnly http(s) links are fetched. IP addresses and internal host names are refused, at every redirect hop.\nNothing on the checked page is run: tags are read from the HTML, scripts are ignored.\nSub-tasks are created only after you confirm. Remove sample takes back what the sample added.\nThe Rovo agent only reads: it never changes a work item or a stored result.",
+  "links": []
+ },
+ {
+  "text": "Codegeist 2026 · Apps for Business Teams\nDesign\nThe whole project at a glance\nThe project page lists every work item with campaign links, one row per link with its last result.\nFilter by failing, warnings, not checked or passing. Click a key to go back to the work item.\nJira's own design tokens, light and dark, in English and Bahasa Melayu.\nProject page with sample work items.",
+  "links": []
+ },
+ {
+  "text": "Codegeist 2026 · Apps for Business Teams\nPresentation\nTry it in ten minutes\n5\nfictional demo pages, one per kind of problem\n4\nfailing links after Load sample, as the judge guide says\n4\nfix sub-tasks offered; asking again creates none\n\nInstall, open a task, click Load sample. The judge guide lists the exact result for every demo page.\n\nSource: the judge guide in the repo.",
+  "links": []
+ },
+ {
+  "text": "Codegeist 2026 · Apps for Business Teams\nBonus\nBonus: a Rovo agent that only reads\nAsk: Is this link ready to share? The agent checks the page now and answers with the same reasons as the panel.\nAsk: Which campaign links on this work item still fail, and why?\nAsk: Which work items in this project are not ready to launch?",
+  "links": []
+ },
+ {
+  "text": "Codegeist 2026 · Apps for Business Teams\nPotential Impact\nWho it is for\nCampaign managers and marketing teams who plan launches in Jira.\nThe check runs where the launch is planned, before the link reaches a customer.\nFix tasks land on the same work item, so the launch waits for the fix, not the other way round.",
+  "links": []
+ }
+]

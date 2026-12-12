@@ -1,0 +1,13 @@
+/* Deck + video theme for the judge package. Values mirror site/app/tokens.css (generated from site/design/tokens.json). */
+@font-face { font-family: Figtree; font-style: normal; font-weight: 300 900; src: url("../site/public/fonts/figtree-latin.woff2") format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 100 900; src: url("../site/public/fonts/geist-mono-latin.woff2") format("woff2"); }
+:root {
+  --font-display: Figtree, system-ui, sans-serif;
+  --font-body: Figtree, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --paper: #fffcf6;
+  --ink: #181818;
+  --accent: #ff2f00;
+  --muted: #62625f;
+  --rule: #e3e1db;
+}
