@@ -44,7 +44,21 @@ Your own link: answered within 10 s (default limit, configurable), or a clear er
 
 ## Optional: Rovo
 
-Not needed for the steps above. The Rovo agent questions are added here when the agent ships.
+Not needed for the steps above. On a site with Rovo, open Rovo chat, choose the agent **Linkproof** (it is listed with the
+site's agents once the app is installed) and ask these three questions after step 4. The agent only reads: it never changes the
+work item, its links or the stored results.
+
+1. On any page: *Is https://linkproof.sasateguh.com/demo/robots-blocked ready to share?*
+   The agent checks the page now (action `check-link`) and answers **Fail**: robots.txt blocks the preview bots from that page,
+   with the fix. The other checks of that row in the table above are reported as a count.
+2. On the sample work item: *Which campaign links on this work item still fail, and why?*
+   The agent reads the stored results (action `campaign-status`) and names the failing links of the table above with the same
+   reasons the panel shows, plus the number of fix sub-tasks already created.
+3. On the project's Linkproof page or any page of the project: *Which work items in this project are not ready to launch?*
+   The agent lists the work items that need attention first: the sample work item, **Fix before launch**. To name another project
+   or work item, put its key in the question (for example *What is the status of LP-12?*).
+
+The first question is also offered as a conversation starter. If Rovo is not on the site, nothing else in this guide changes.
 
 ## Remove
 

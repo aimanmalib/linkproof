@@ -1,11 +1,15 @@
 # NEXT — Linkproof
 
-**Langkah seterusnya: L8 — ejen Rovo «Linkproof»** (PELAN baris L8): `rovo:agent` + tindakan `check-link`, `campaign-status`,
-baca-sahaja, tiada Forge LLM dipanggil oleh app; soalan skrip (3) dalam `docs/JUDGES.md` bahagian pilihan; ujian pengendali
-tindakan (input → jawapan berstruktur). `campaign-status` boleh membaca indeks `idx:` L7 (D39). Potong jika G belum ✅ pada
-Selasa 15 Dis 20:00 MYT (PRD §6).
+**Langkah seterusnya: G — gerbang teras Linkproof** (PELAN baris G, ≤ Selasa 15 Dis 23:59 MYT): `npm run bina` →
+`scripts/forge-deploy.sh development` (versi major: skop L4 + webtrigger `selftest` + `external.images` + modul Rovo L8 →
+`--terima-major`) + `forge install --upgrade` di `one-atlas-asus`; `forge lint` 0; `curl` URL `forge webtrigger` → lima baris
+`linkproof.selftest` dalam `forge logs` = jadual JUDGES; laporan gerbang dalam NEXT. Deploy yang sama membawa ejen Rovo, jadi L8h
+selepas itu hanya merekod butir wakil «tanya tiga soalan JUDGES» (sasaran Jum 18 Dis) + petik `forge deploy list`/`install list`.
 
 Keadaan:
+- L8 siap (D41–D42): `rovo:agent` «Linkproof» + `action` `check-link` / `campaign-status` (GET, baca-sahaja; fungsi `rovo`,
+  `src/core/rovo.ts`; prompt `static/rovo/prompt.txt`; had `config/checks.json` `rovo.maxItems`). Tiada skop baharu.
+  `forge lint` 0 ralat (`docs/bukti/l8/`). JUDGES «Optional: Rovo» = tiga soalan skrip. Baris log tindakan: `linkproof.rovo`.
 - L7 siap (D39–D40): halaman projek `jira:projectPage` (`static/summary/`, fungsi `summary-resolver`), indeks KVS `idx:<issueId>`,
   pratonton `/summary/`, e2e `tests/e2e/summary.spec.ts`, tangkapan `docs/bukti/l7/`. Tiada skop baharu. Di G: selepas
   `forge deploy` + `install --upgrade`, rekod butir wakil «buka Linkproof dalam sidebar projek di `one-atlas-asus`, tangkap skrin»
@@ -14,7 +18,7 @@ Keadaan:
   `docs/JUDGES.md` dengan blok angka dijana (`node scripts/judges-doc.mjs --write` selepas fail emas / `sample` / locales berubah).
   Tangkapan `docs/bukti/l6/` via `scripts/tangkap-sampel.mjs`.
 - L5: panel React (D30–D34); pratonton `npm run pratonton` (benih `demo`/`checked` kini = «Load sample»); e2e `npm run e2e:panel`.
-- Versi major menunggu G: skop `read:jira-work` + `write:jira-work` + webtrigger `selftest` (L4) + `external.images: '*'` (L5) →
+- Versi major menunggu G: skop `read:jira-work` + `write:jira-work` + webtrigger `selftest` (L4) + `external.images: '*'` (L5) + Rovo (L8) →
   `forge deploy -e development` + `forge install --upgrade` di `one-atlas-asus`, kemudian `curl` URL `forge webtrigger` → lima
   baris `linkproof.selftest` (kini dari `config/checks.json` `sample.urls`). `forge lint` sebenar di G. L6 tidak menambah skop.
 - G juga: ikut `docs/JUDGES.md` langkah 1–6 sekali di `one-atlas-asus` (butir wakil, kerana pelayar) dan sahkan angka jadual.
