@@ -1,0 +1,19 @@
+# J2b bukti (12 Dis 2026, 02:12 UTC) — laman v0.1.3
+
+## /privacy
+HTTP/2 200 
+cache-control: private, no-cache, no-store, max-age=0, must-revalidate, no-transform
+LULUS https://linkproof.sasateguh.com/privacy  (og:image 53 KB)
+meta-awam rc 0 (diukur terus, bukan rc tail)
+
+## /support
+HTTP/2 200 
+cache-control: private, no-cache, no-store, max-age=0, must-revalidate, no-transform
+LULUS https://linkproof.sasateguh.com/support  (og:image 53 KB)
+meta-awam rc 0 (diukur terus, bukan rc tail)
+
+## WebKit (ujian-pelayar.sh, laman hidup) scrollWidth <= clientWidth
+iphone13/w320/desktop × en/ms × /privacy,/support: 12/12 OK
+tangkapan: ~/portal/uploads/.bukti/linkproof/j2b-*.png
+
+## Depot gerbang (a23c58a sebelum komit): vitest 218/218, site node --test lulus, e2e 40/40 (WebKit iPhone 13 + Chromium 1440)

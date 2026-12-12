@@ -57,4 +57,7 @@ and internal host names.
 ## Links
 
 - Documentation: `https://linkproof.sasateguh.com/` (guide for judges = `docs/JUDGES.md`).
-- Privacy policy and support pages: plan row J2b (not built yet; needed before the form is sent).
+- Privacy policy: `https://linkproof.sasateguh.com/privacy`
+- Support: `https://linkproof.sasateguh.com/support`
+- Support contact field of the form: the partner account's own address. The support page points to the listing contact;
+  a public address set in `site/kit.config.json` `policy.contact` shows on the page after a redeploy (D50).
