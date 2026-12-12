@@ -1,0 +1,73 @@
+# semak_hantar.py 2026-codegeist-2026 — 2026-12-12T01:18:29Z, baris Linkproof (grep linkproof) + ringkasan
+GAGAL    repo:readme                                /home/claude/linkproof — tiada README (README.md, readme.md, README.MD, README)
+GAGAL    repo:gilap readme                          /home/claude/linkproof — rc 1: README linkproof: GAGAL ✗1 (ada) ⚠1 · entri 2026-codegeist-2026 | ✗ ada — tiada README.md di /home/claude/linkproof | ⚠ deskripsi — tiada deskripsi repo GitHub (r
+AMARAN   video:sari_kata                            ~/linkproof/video/demo.mp4 — tiada trek sari kata atau fail .srt/.vtt bersebelahan
+AMARAN   repo:komit                                 /home/claude/linkproof — komit pada 2 hari berbeza (min 3)
+AMARAN   pelajaran:P-README                         /home/claude/linkproof — README.md wujud
+AMARAN   pelajaran:P6-had-jujur-di-bawah            /home/claude/linkproof — seksyen 'Honest limits' wujud dan bermula selepas baris 60
+AMARAN   pelajaran:P7-juri-2-minit                  /home/claude/linkproof — seksyen 'Judging quick start'/'Judges in 2 minutes' dalam 60 baris pertama
+AMARAN   pelajaran:P10-baris-pautan-rumah           /home/claude/linkproof — 25 baris pertama README: pautan «▶︎ video, N s» (YouTube/Vimeo/Loom atau fail video) + pautan PDF (dek/pek juri) — tiada: video ▶︎ bertempoh, PDF
+AMARAN   pelajaran:P15-anggaran-selepas-naik-taraf  /home/claude/linkproof — anggaran peluang entri lebih baharu daripada komit kod terakhir dan ≤ T−6 j (PL-42, PL-145): anggaran 2026-12-11 00:31 UTC — anggaran 2026-12-11 00:31 UTC lebih lama daripada 
+LANGKAU  repo:laman                                 /home/claude/linkproof — Website tidak wajib — entri tiada demo dihos (hantar.json demo.url kosong)
+LULUS    video:durasi                               ~/linkproof/video/demo.mp4 — 102.5 s ≤ 295 s (had 300 − margin 5)
+LULUS    video:suara                                ~/linkproof/video/demo.mp4 — V2: narasi diisytihar
+LULUS    video:tempoh_audio                         ~/linkproof/video/demo.mp4 — V3: audio 102.5 s, video 102.5 s (± 0.5 s)
+LULUS    video:kenyaringan                          ~/linkproof/video/demo.mp4 — V4: -16.5 LUFS (sasaran -16.5 ± 0.5)
+LULUS    video:puncak                               ~/linkproof/video/demo.mp4 — V5: puncak benar -3.3 dBTP (maks -1.5)
+LULUS    video:resolusi                             ~/linkproof/video/demo.mp4 — 1920×1080 (16:9)
+LULUS    video:awal                                 ~/linkproof/video/demo.mp4 — 15 s pertama: hitam 0.0 s, beku 4.4 s
+LULUS    video:enjin                                ~/linkproof/video/demo.mp4 — V11: dijana enjin pakej-juri (versi 3cb5045e2ae4, sha 60d7045c0f58 sepadan)
+LULUS    video:suara_vp                             ~/linkproof/video/demo.mp4 — V2: suara JANA penjana 'vp' (wajib 'vp' — klon pemilik melalui `pakej video suara`; suara_sebab HANYA bila POLISI-AI acara melarang)
+LULUS    dek:halaman                                ~/linkproof/docs/deck.pdf — D1: 10 halaman (maks 12)
+LULUS    dek:pautan                                 ~/linkproof/docs/deck.pdf — D4: 1 pautan boleh klik (pypdf)
+LULUS    dek:pakej semak                            ~/linkproof/docs/deck.pdf — D2: rc 0
+LULUS    dek:pakej ukur_saiz                        ~/linkproof/docs/deck.pdf — D3: rc 0
+LULUS    dek:enjin                                  ~/linkproof/docs/deck.pdf — D6: dijana enjin pakej-juri (versi c404d4477c8e, sha 9102956019a7 sepadan)
+LULUS    url                                        https://linkproof.sasateguh.com — HTTP 200 dalam 0.2 s (had 3 s)
+LULUS    url                                        https://linkproof.sasateguh.com/demo/good/ — HTTP 200 dalam 0.1 s (had 3 s)
+LULUS    url:meta awam                              https://linkproof.sasateguh.com — rc 0
+LULUS    url:meta awam                              https://linkproof.sasateguh.com/demo/good/ — rc 0
+LULUS    pelajaran:P1-pautan-fail                   /home/claude/linkproof — pautan/rujukan fail README wujud (dijejak git)
+LULUS    pelajaran:P1b-nama-fail-amaran             /home/claude/linkproof — nama fail huruf kecil dalam README (AMARAN: mungkin fail output)
+LULUS    pelajaran:P5-tiada-partly-di-atas          /home/claude/linkproof — 60 baris pertama README tiada baris jadual Partly/Open
+LULUS    pelajaran:P8-pihak-ketiga-diisytihar       /home/claude/linkproof — third_party/ ⇒ THIRD_PARTY.md + sebutan dalam README
+LULUS    pelajaran:P9-lesen                         /home/claude/linkproof — fail LICENSE wujud
+LULUS    pelajaran:P11-regex-lookbehind             /home/claude/linkproof — kod JS/TS dijejak (bukan ujian/skrip/alat/pelayan) tiada regex lookbehind `(?<=`/`(?<!`: Safari < 16.4 gagal mengurai seluruh skrip
+LULUS    pelajaran:P12-kit-kad-kebergantungan       /home/claude/linkproof — kad terkini entri (## Kit…) = semua pakej kit dalam fail kebergantungan repo (PL-139) (tidak berkenaan: tiada kad KAD-*/SEDIA-* entri bagi repo ini)
+LULUS    pelajaran:P13-luput-hingga-penjurian       /home/claude/linkproof — tarikh luput/autorun dalam config dijejak ≥ akhir penjurian (PL-143) (tidak berkenaan: tiada kunci tarikh luput/autorun dalam config dijejak)
+LULUS    pelajaran:P14-alamat-dikongsi-acara        /home/claude/linkproof — alamat dompet/akaun README+config tidak dikongsi dengan repo entri lain acara sama (PL-144) (tidak berkenaan: tiada alamat dalam README/config)
+LULUS    pelajaran:P16-istilah-teknikal-kod         /home/claude/linkproof — istilah teknikal yang README/docs dakwa ada jejak dalam kod dijejak (PL-35) (tidak berkenaan: README/docs tidak menyebut istilah dalam senarai)
+LULUS    pelajaran:P17-sha-tag-hantar               /home/claude/linkproof — SHA/tag yang README/CHANGELOG sebut = HEAD atau leluhurnya, tag wujud dan HEAD tidak ke depan (PL-37) (tidak berkenaan: README/CHANGELOG tidak menyebut SHA komit atau tag)
+LULUS    pelajaran:P18-satu-video-readme            /home/claude/linkproof — ≤ 1 video berlainan di kepala README (PL-40) (tidak berkenaan: tiada README.md)
+LULUS    pelajaran:P19-belum-diuji-diukur           /home/claude/linkproof — README/docs tiada ayat «not tested with / not measured / belum diuji» yang boleh ditutup (PL-60, PL-62): 14 fail dibaca
+LULUS    pelajaran:P20-tarikh-selepas-tutup         /home/claude/linkproof — tarikh dalam README/CHANGELOG tidak selepas tarikh tutup entri (zon UTC acara) (PL-67): tutup 2026-12-22 UTC
+LULUS    pelajaran:P21-beku-hook-deploy             /home/claude/linkproof — masa beku dalam hook git dijejak = beku deploy.sh / entri (PL-31) (tidak berkenaan: tiada masa beku dalam hook git dijejak)
+LULUS    pelajaran:P22-aset-media-basi              /home/claude/linkproof — aset media yang README paut tidak lebih lama daripada komit UI/pemarkahan (PL-36, proksi) (tidak berkenaan: README tidak memaut aset media dijejak)
+LULUS    pelajaran:P23-pautan-baris-kod             /home/claude/linkproof — rujukan `fail.ext:NN` dalam README/docs: fail dan baris wujud, laluan diikat ujian (PL-58) (tidak berkenaan: README/docs tiada rujukan `fail.ext:NN`)
+LULUS    pelajaran:P24-angka-video-perkataan        /home/claude/linkproof — angka dalam sari kata/skrip video (digit atau perkataan) = angka diukur README/MEASURED (PL-68) (tidak berkenaan: tiada angka diukur (MEASURED*/README «measured») berunit)
+LULUS    pelajaran:P25-fakta-luar-tanpa-sumber      /home/claude/linkproof — fakta luar (kementerian/undang-undang/statistik) dalam teks hantar ada URL sumber dalam perenggan (PL-69): 14 sumber teks
+LULUS    pelajaran:P26-ringkasan-inggeris           /home/claude/linkproof — `.md` bukti yang README paut dan kebanyakannya BM bermula dengan ringkasan Inggeris (PL-70) (tidak berkenaan: README tidak memaut .md dijejak)
+LULUS    pelajaran:P27-trek-negara-readme           /home/claude/linkproof — trek negara/wilayah: negara + bahasa diisytihar dalam 15 baris pertama README (PL-33) (tidak berkenaan: bukan jenis trek-negara dan tiada trek negara/wilayah)
+LULUS    pelajaran:P28-trek-sumber-syarat           /home/claude/linkproof — setiap trek dalam entri.json ada `sumber` URL syarat bertulis (PL-34): 8 trek
+LULUS    pelajaran:P29-perlu-manusia-tanpa-bukti    /home/claude/linkproof — ayat «needs a person / left out / perlu manusia» disertai bukti laluan mesin dicuba (PL-34): 14 sumber teks
+LULUS    pelajaran:P30-explorer-rangkaian           /home/claude/linkproof — entri devnet/testnet: pautan explorer README/teks hantar menyebut rangkaian (`?cluster=devnet`) (PL-47) (tidak berkenaan: README/teks hantar tidak menyebut devnet/testnet)
+LULUS    pelajaran:P31-perangkap-read-canary        /home/claude/linkproof — laporan perangkap (RESULTS) dijejak ada lajur «read/sampai» dan «canary» (PL-56) (tidak berkenaan: tiada laporan RESULTS perangkap dijejak)
+LULUS    pelajaran:P32-perancang-patuh              /home/claude/linkproof — entri ejen-ai: README/docs menyebut larian perancang-patuh (kod menolak bila model akur) atau sebab tiada (PL-57) (tidak berkenaan: bukan jenis ejen-ai)
+LULUS    pelajaran:P33-bash32-ci                    /home/claude/linkproof — skrip shell yang README suruh juri jalankan diuji di bawah bash 3.2 (macOS) dalam workflow CI (PL-59) (tidak berkenaan: README tidak menyuruh menjalankan skrip shell dijejak)
+LULUS    pelajaran:P34-dakwaan-alat-tanpa-bukti     /home/claude/linkproof — dakwaan «X does not support / no other tool / tiada alat» dipaut ke fail evidence/ dalam perenggan (PL-66): 14 sumber teks
+LULUS    pelajaran:P35-sha256-zip                   /home/claude/linkproof — sha256 zip yang README sebut = zip dijejak, dan zip itu bukan dalam folder yang binaan padam (PL-76) (tidak berkenaan: README tiada sha256 bersama nama zip)
+LULUS    pelajaran:P36-dependabot-sebelum-tutup     /home/claude/linkproof — `.github/dependabot.yml`: setiap ekosistem `open-pull-requests-limit: 0` bila ≥ tutup − 24 j (PL-90) (tidak berkenaan: tiada dependabot.yml dijejak)
+LULUS    pelajaran:P37-ayat-pelaku                  /home/claude/linkproof — entri syarat-tangan: ayat pelaku «myself / I posted / I submitted / sendiri» dalam teks hantar = sahkan pelaku (PL-93) (tidak berkenaan: bukan jenis syarat-tangan)
+LULUS    pelajaran:P38-kiraan-ujian-sama            /home/claude/linkproof — kiraan «N tests passing» sama dalam README, MEASURED* dan docs (PL-94) (tidak berkenaan: tiada kiraan ujian dalam README/MEASURED/docs)
+LULUS    juri_sebenar:video_bersuara                ~/linkproof/video/demo.mp4 — purata isipadu -19.9 dB ≥ -50 dB (nominee rujukan [-23, -17] dB)
+
+## baris bukan-Linkproof yang GAGAL (bukan kerja J1)
+GAGAL    video:youtube                              hantar.json — V12: youtube[] kosong — muat naik Unlisted (aliran sedia ada, akaun `fakta youtube`) dan rekod pautan, atau youtube_sebab bila pla
+GAGAL    demo                                       hantar.json — M1: demo.url dan demo.sebab kosong — hos demo atau tulis sebab
+GAGAL    repo:readme                                /home/claude/sunclaim — tiada README (README.md, readme.md, README.MD, README)
+GAGAL    repo:gilap readme                          /home/claude/sunclaim — rc 1: README sunclaim: GAGAL ✗1 (ada) ⚠1 · entri 2026-codegeist-2026 | ✗ ada — tiada README.md di /home/claude/su
+GAGAL 6 · AMARAN 18 · LANGKAU 2 · LULUS 87
+
+LULUS    juri_sebenar:demo_video                    hantar.json — 1 video demo dalam hantar.json
+LULUS    juri_sebenar:video_bersuara                ~/linkproof/video/demo.mp4 — purata isipadu -19.9 dB ≥ -50 dB (nominee rujukan [-23, -17] dB)
+GAGAL 6 · AMARAN 18 · LANGKAU 2 · LULUS 87

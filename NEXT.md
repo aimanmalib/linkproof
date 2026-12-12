@@ -1,26 +1,27 @@
 # NEXT — Linkproof
 
-**Langkah seterusnya: J1 — rangka pakej juri** (PELAN baris J1, ≤ Sel 15 Dis 23:59 MYT): item Linkproof dalam `hantar.json`
-(cipta melalui `entri.py hantar` jika tiada; tambah sahaja, `os.replace`), video rangka + dek rangka melalui `~/hackathon/pakej`,
-butir wakil YouTube Unlisted, `semak_hantar` dipetik, RT-P6 legasi bila status `masuk`. `df -h /` sebelum video.
+**Langkah seterusnya: J2 — production + dua app + tapak kedua** (PELAN baris J2, ≤ Jum 18 Dis): buang webtrigger `selftest` dev
+dari manifest sebelum production (versi major), `forge deploy -e production` + install di `one-atlas-asus`, app penyenaraian kedua
+(`forge register` dalam Developer Space sama, `scripts/forge-salinan.sh`), tiga butir wakil (pautan Sharing, pasang di
+`sasateguh-dev` + masa H1, RT-P8 draf borang penyenaraian).
 
-L8h ✅ (12 Dis 00:43 UTC): versi dev 4 Success + Up-to-date, lint 0 ralat (`docs/bukti/l8h/`, D44). Butir wakil Rovo = `k-06dbbe15`
-(Jum 18 Dis 12:00 MYT, transkrip → `docs/bukti/rovo/transkrip.md`).
-
-## Laporan gerbang G (12 Dis 00:30 UTC)
-- **Boleh diklik di `one-atlas-asus` (app dev versi 4):** panel work item (semak pautan, Load sample, Create fix tasks, Re-check),
-  halaman projek «Linkproof» dalam sidebar, ejen Rovo «Linkproof» (dua tindakan baca-sahaja). Skop `read:jira-work` +
-  `write:jira-work` diterima melalui `forge install --upgrade`.
-- **Terbukti oleh agen:** `forge install list` = 4 Up-to-date; `forge lint` 0 ralat; webtrigger `selftest` → HTTP 200 (5.3 s), lima
-  baris `linkproof.selftest` dalam `forge logs`, `node scripts/banding-selftest.mjs` = 5/5 sama dengan fail emas / jadual JUDGES;
-  e2e pratonton panel + ringkasan 26/26 (WebKit iPhone 13 + Chromium). Bukti `docs/bukti/g/`.
-- **Jurang (butir wakil, bukan sekatan):** baris resolver dari pelayar — panel P0 `k-fdf4ed9d` (Ahd 13 Dis 12:00 MYT), halaman
-  projek `k-76db7cd1` (Isn 14 Dis 12:00 MYT), Rovo `k-06dbbe15` (Jum 18 Dis 12:00 MYT). JUDGES langkah 1–6 dari pelayar = sebahagian butir itu.
-- **Tiada potongan:** L7 + L8 kekal dalam teras (D43).
-- **RT-P6 legasi:** status entri masih `minat` (belum `masuk`), `hantar.json` belum wujud → ulang dalam J1.
-- Webtrigger dev kekal sehingga J2 (dibuang sebelum production, D29). Undur = `scripts/forge-undur.sh development` (→ `139c41d`).
+J1 ✅ (12 Dis 01:40 UTC, D45–D46):
+- Dek `docs/deck.pdf` 10 slaid + `deck/JANA.json` (enjin pakej; semak.py LULUS, teks terkecil 34 px).
+- Video rangka `video/demo.mp4` 102.5 s, 1080p, −16.5 LUFS, −3.3 dBTP, suara `vp` (`video/JANA.json` sha256 `60d7045c…`;
+  fail tidak dikomit, jana semula: `bash video/render-jauh.sh`). Syot rangka dari pratonton → syot dalam Jira = J3 (`video/SHOTS.md`).
+- `~/hackathon/entri/2026-codegeist-2026/hantar.json` dicipta (`entri.py hantar`, tiada sebelum ini; belum dijejak git
+  `~/hackathon`) + item Linkproof `url[]` ×2, `video[]`, `dek[]`.
+- Butir wakil YouTube Unlisted = **`k-bd6f96f7`** (Sel 15 Dis 20:00 MYT) → URL ke `youtube[]` + `docs/bukti/youtube.txt`.
+- `semak_hantar` (`docs/bukti/j1/semak-hantar.txt`): item video + dek Linkproof LULUS (V2–V5, V11, D1–D4, D6), dua URL + meta LULUS.
+  GAGAL baki: README tiada (J5), `youtube[]` kosong (`k-bd6f96f7`), `demo.url` (Cutoff), README Sunclaim (repo Sunclaim).
+  AMARAN `video:sari_kata` (tiada `.srt`) dan produk pada 18.4 s (V7 ≤ 15 s) → J3.
+- Laman `v0.1.1`: `/favicon.ico` (D46); `meta-awam` `/` dan `/demo/good/` LULUS.
 
 Keadaan lain:
-- Laman hidup `v0.1.0` (D23); pemantau cron `LINKPROOF-PANTAU`; semakan selepas suis = kerja barisan **#7297**.
+- **RT-P6 legasi:** status entri masih `minat` (belum `masuk`) → ulang dalam setiap potongan J sehingga berdaftar.
+- Butir wakil terbuka: `k-fdf4ed9d` panel P0 (Ahd 13 Dis 12:00 MYT) · `k-76db7cd1` halaman projek (Isn 14 Dis 12:00 MYT) ·
+  `k-bd6f96f7` YouTube (Sel 15 Dis 20:00 MYT) · `k-06dbbe15` Rovo (Jum 18 Dis 12:00 MYT).
+- Webtrigger dev kekal sehingga J2 (D29). Undur Forge = `scripts/forge-undur.sh development` (→ `139c41d`); laman =
+  `site/deploy/deploy.sh --rollback` (→ `v0.1.0`).
+- Pemantau cron `LINKPROOF-PANTAU`; semakan selepas suis = kerja barisan **#7297**.
 - Sab 12 Dis 16:00 MYT: jika butir `k-4cae9954` entri kembar masih terbuka, rekod butir tetapan laluan pelayar sendiri (PRD §12).
-- Peraturan masa (blok ⭐ PELAN): ≥ Sel 15 Dis 12:00 MYT dan J1 belum ✅ → J1 dahulu.
