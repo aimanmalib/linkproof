@@ -1,0 +1,18 @@
+# J3 deploy laman v0.2.1 (2026-12-12T06:44:27Z)
+> building linkproof-web:v0.2.1
+
+> starting v0.2.1
+> holding linkproof-web:v0.2.0 for rollback
+LULUS https://linkproof.sasateguh.com/  (og:image 53 KB)
+> v0.2.1 is live at https://linkproof.sasateguh.com
+
+# larian hidup (playwright.hidup.config.ts, token pratonton)
+Running 20 tests using 1 worker
+····················
+  20 passed (3.6m)
+
+# ~/bin/meta-awam https://linkproof.sasateguh.com/ (rc 0)
+LULUS https://linkproof.sasateguh.com/  (og:image 53 KB)
+
+# /judges dengan kuki pratonton: kiraan rentetan
+2 x '2.1.0' · 2 x 'hold the launch transition' · 4 x 'no failing campaign links'

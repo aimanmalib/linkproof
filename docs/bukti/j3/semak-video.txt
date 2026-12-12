@@ -1,0 +1,10 @@
+LULUS    video:durasi                               ~/linkproof/video/demo.mp4 — 106.2 s ≤ 295 s (had 300 − margin 5)
+LULUS    video:suara                                ~/linkproof/video/demo.mp4 — V2: narasi diisytihar
+LULUS    video:tempoh_audio                         ~/linkproof/video/demo.mp4 — V3: audio 106.2 s, video 106.2 s (± 0.5 s)
+LULUS    video:kenyaringan                          ~/linkproof/video/demo.mp4 — V4: -16.5 LUFS (sasaran -16.5 ± 0.5)
+LULUS    video:puncak                               ~/linkproof/video/demo.mp4 — V5: puncak benar -3.3 dBTP (maks -1.5)
+LULUS    video:resolusi                             ~/linkproof/video/demo.mp4 — 1920×1080 (16:9)
+LULUS    video:awal                                 ~/linkproof/video/demo.mp4 — 15 s pertama: hitam 0.0 s, beku 8.3 s
+LULUS    video:sari_kata                            ~/linkproof/video/demo.mp4 — fail bersebelahan: demo.srt
+LULUS    video:enjin                                ~/linkproof/video/demo.mp4 — V11: dijana enjin pakej-juri (versi 3cb5045e2ae4, sha 8d0aba45f7b5 sepadan)
+LULUS    video:suara_vp                             ~/linkproof/video/demo.mp4 — V2: suara JANA penjana 'vp' (wajib 'vp' — klon pemilik melalui `pakej video suara`; suara_sebab HANYA bila POLISI-AI acara melarang)

@@ -1,7 +1,12 @@
 # NEXT — Linkproof
 
-**Langkah seterusnya:** **J3** video (draf ≤ Sab 19 Dis): susunan V9 dengan baris `tahan` (`video/SHOTS.md`), produk ≤ 15 s, `.srt`;
-bersama deploy laman `v0.2.x` supaya `/judges` membawa bahagian pengesah R2b. Tiada regangan lagi sebelum beku keluasan (Kha 17 Dis 08:00 MYT).
+**Langkah seterusnya:** **J6** juri rumah pusingan 1 (PELAN baris J6) atas draf video J3 + laman `v0.2.1`; kemudian J4, J5, J7.
+J3b (syot dalam-Jira) bila butir `k-81a4c941` ditutup (Jum 18 Dis); tanpa syot pada Isn 21 Dis = draf J3 ialah video akhir.
+
+J3 draf ✅ (12 Dis, D59): `video/demo.mp4` 106.2 s (sha `8d0aba45`, −16.5 LUFS, −3.3 dBTP), susunan V9 dengan babak peralihan
+tertahan (mesej sebenar pengesah, `tests/video-filem.test.ts`), panel sebenar pada 14.0 s, `video/demo.srt` 48 baris; `semak_hantar`
+video Linkproof 10/10 LULUS. Laman `v0.2.1` hidup (JUDGES R2b), larian hidup 20/20, `meta-awam` rc 0; bukti `docs/bukti/j3/`.
+Butir YouTube `k-bd6f96f7` dikemas ke sha `8d0aba45`.
 
 R2b ✅ (12 Dis, D58): production app juri + app penyenaraian = `c959132` versi 2.1.0 (minor; R1 `rovo:mcp` + R2 pengesah; tiada
 skop baharu; `one-atlas-asus` production Up-to-date, `docs/bukti/r2b/forge.txt`). `docs/JUDGES.md` «Optional: hold the launch
@@ -25,14 +30,14 @@ playwright.hidup.config.ts`); `meta-awam` rc 0; bukti `docs/bukti/w2h/`.
 Butir wakil terbuka (bukan sekatan):
 - J2: `k-104f2813` pautan Sharing (Isn 14 Dis) → `k-b5b88b2e` pasang `sasateguh-dev` + H1 + lima demo dua tapak (Rab 16 Dis) →
   isi `docs/TEST-RESULTS.md` · `k-55766e58` RT-P8 borang penyenaraian (Jum 18 Dis; perlukan `k-46c4e602` entri kembar).
-- Lain: `k-fdf4ed9d` panel P0 (Ahd 13 Dis) · `k-76db7cd1` halaman projek (Isn 14 Dis) · `k-bd6f96f7` YouTube (Sel 15 Dis) ·
+- Lain: `k-81a4c941` syot video J3b (Jum 18 Dis) · `k-fdf4ed9d` panel P0 (Ahd 13 Dis) · `k-76db7cd1` halaman projek (Isn 14 Dis) · `k-bd6f96f7` YouTube (Sel 15 Dis) ·
   `k-06dbbe15` Rovo (Jum 18 Dis).
 
 Keadaan lain:
 - **RT-P6 legasi:** status entri masih `minat` (belum `masuk`) → ulang dalam setiap potongan J; `legasi semak` teks awam
   menunggu ciptaan `hk-2026-codegeist-2026-linkproof` didaftar.
-- `semak_hantar` J1 baki: README (J5), `youtube[]` (`k-bd6f96f7`), `.srt` + produk ≤ 15 s (J3).
-- Undur: Forge dev `scripts/forge-undur.sh development` (→ tag `forge-development-sebelum`; R2 = buang modul D57); production `scripts/forge-undur.sh production` (→ `f7b9061`, D58); laman
-  `site/deploy/deploy.sh --rollback` (→ v0.1.3).
+- `semak_hantar` baki: README (J5), `youtube[]` (`k-bd6f96f7`).
+- Undur: J3 = revert komit J3 (D59); Forge dev `scripts/forge-undur.sh development` (→ tag `forge-development-sebelum`; R2 = buang modul D57); production `scripts/forge-undur.sh production` (→ `f7b9061`, D58); laman
+  `site/deploy/deploy.sh --rollback` (→ v0.2.0).
 - Pemantau cron `LINKPROOF-PANTAU`; semakan selepas suis = kerja barisan **#7297**.
 - Sab 12 Dis 16:00 MYT: jika butir `k-4cae9954` entri kembar masih terbuka, rekod butir tetapan laluan pelayar sendiri (PRD §12).
