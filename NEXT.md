@@ -4,6 +4,9 @@
 `docs/SUBMISSION.md` «Bonus prize», isi video/pautan pasang, `legasi semak` bila ciptaan `hk-2026-codegeist-2026-linkproof` didaftar).
 J5p di pintu awam (tag `v1.0.0`, nota dalaman, pautan video kepala README). J3b bila `k-81a4c941` ditutup (Jum 18 Dis). J4s dalam deploy laman SELEPAS suis Sel 22 Dis 04:00 MYT.
 
+D69 ✅ (13 Dis): Sharing `k-104f2813` ditutup → `site/kit.config.json install` = pautan pasang app juri; laman `v0.2.3` hidup
+(larian hidup 20/20, `meta-awam` rc 0; pautan tidak kelihatan awam sebelum suis); `tests/submission.test.ts` mengunci bentuk pautan. K1 ➖.
+
 D68 ✅ (12 Dis): `LP_BUKTI` relatif diselesaikan dari akar repo (`site/lib/bukti-dir.ts`), jadi `LP_BUKTI=docs/bukti/<potongan>` dari `site/`
 mendarat di `docs/bukti/` akar; larian hidup 20/20. M0 susulan ✅ (D67): gaya `docs/marketplace/` lulus; lalai tangkapan = folder bukti autopilot/tmp.
 
@@ -48,11 +51,11 @@ M0 ✅ (12 Dis, D55): `docs/marketplace/` lengkap untuk borang RT-P8 `k-55766e58
 W2h ✅ (12 Dis, D54): laman `v0.2.0` hidup; awam `/` + `/judges` = halaman menunggu, `/demo/*` + `/privacy` + `/support` 200;
 pratonton bertoken 20/20 di asal hidup (`cd site && ~/ops/autopilot/bin/ujian-pelayar.sh npx playwright test -c
 playwright.hidup.config.ts`); `meta-awam` rc 0; bukti `docs/bukti/w2h/`.
-- `site/kit.config.json`: `video` + `install` masih kosong → isi bila `k-bd6f96f7` (YouTube) dan `k-104f2813` (Sharing) ditutup,
+- `site/kit.config.json`: `install` ✅ (D69); `video` masih kosong → isi bila `k-bd6f96f7` (YouTube) ditutup,
   kemudian deploy laman (`v0.2.x`) + larian hidup yang sama; `slides` = J4s (selepas suis).
 
 Butir wakil terbuka (bukan sekatan):
-- J2: `k-104f2813` pautan Sharing (Isn 14 Dis) → `k-b5b88b2e` pasang `sasateguh-dev` + H1 + lima demo dua tapak (Rab 16 Dis) →
+- J2: `k-104f2813` Sharing ✅ → `k-b5b88b2e` pasang `sasateguh-dev` + H1 + lima demo dua tapak (Rab 16 Dis) →
   isi `docs/TEST-RESULTS.md` · `k-55766e58` RT-P8 borang penyenaraian (Jum 18 Dis; perlukan `k-46c4e602` entri kembar).
 - Lain: `k-81a4c941` syot video J3b (Jum 18 Dis) · `k-fdf4ed9d` panel P0 (Ahd 13 Dis) · `k-76db7cd1` halaman projek (Isn 14 Dis) · `k-bd6f96f7` YouTube (Sel 15 Dis) ·
   `k-06dbbe15` Rovo (Jum 18 Dis).
@@ -62,5 +65,5 @@ Keadaan lain:
   menunggu ciptaan `hk-2026-codegeist-2026-linkproof` didaftar.
 - `semak_hantar` baki: `youtube[]` (`k-bd6f96f7`); README ⚠ P10 (pautan video kepala, J5p).
 - Undur: J5 = revert komit J5 (D63); J4 = revert komit J4 (D62); J3 = revert komit J3 (D59); Forge dev `scripts/forge-undur.sh development` (→ tag `forge-development-sebelum`; R2 = buang modul D57); production `scripts/forge-undur.sh production` (→ `f7b9061`, D58); laman
-  `site/deploy/deploy.sh --rollback` (→ v0.2.1).
+  `site/deploy/deploy.sh --rollback` (→ v0.2.2).
 - Pemantau cron `LINKPROOF-PANTAU`; semakan selepas suis = kerja barisan **#7297**.
