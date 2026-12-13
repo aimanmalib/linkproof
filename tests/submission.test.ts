@@ -65,6 +65,18 @@ describe("submission text (J7)", () => {
     expect(field(md, "App ID")).toBe(id);
   });
 
+  it("site install link = Sharing link of the same app (kit.config.json install, D69)", () => {
+    const uuid = read("manifest.yml").match(/^\s*id:\s*ari:cloud:ecosystem::app\/([0-9a-f-]+)/m)?.[1];
+    const install = (JSON.parse(read("site/kit.config.json")) as { install: string }).install;
+    expect(install, "install link set once the Sharing step is done").toBeTruthy();
+    const u = new URL(install);
+    expect(u.protocol).toBe("https:");
+    expect(u.hostname).toBe("developer.atlassian.com");
+    expect(u.pathname).toBe(`/console/install/${uuid}`);
+    expect(u.searchParams.get("signature")).toBeTruthy();
+    expect(u.searchParams.get("product")).toBe("jira");
+  });
+
   it("category, AI tools sentence and submitter defaults (PRD §1, §7 S1/S6, RT-P12)", () => {
     expect(field(md, "Category")).toBe("Apps for Business Teams");
     expect(field(md, "Which AI tools have you leveraged while working on this project?")).toBe(

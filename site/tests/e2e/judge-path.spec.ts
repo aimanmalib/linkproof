@@ -36,6 +36,9 @@ test("first screen: the problem in one sentence, the primary action, the real br
   // video and install appear only when kit.config.json has them
   await expect(page.locator("main iframe")).toHaveCount(config.video ? 1 : 0);
   await expect(page.getByTestId("install-none")).toHaveCount(config.install ? 0 : 1);
+  const installLink = page.locator("#install").getByRole("link", { name: en.home.install.button });
+  await expect(installLink).toHaveCount(config.install ? 1 : 0);
+  if (config.install) await expect(installLink).toHaveAttribute("href", config.install);
   log.expectClean();
 });
 

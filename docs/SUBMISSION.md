@@ -210,6 +210,6 @@ Claude Code (code and tests). ElevenLabs (voice-over).
 | Field | Value comes from |
 |---|---|
 | Demo video URL | The public YouTube link once the video is uploaded (`video/demo.mp4`); also set in `site/kit.config.json` `video` |
-| Installation link | The Sharing link of the app judges install (App ID above); also set in `site/kit.config.json` `install` |
+| Installation link | The Sharing link of the app judges install (App ID above): the value of `site/kit.config.json` `install` (set 13 Dec 2026) |
 | Bonus prize | The rule above on Mon 21 Dec 2026 12:00 MYT; the Marketplace ticket link goes in `docs/bukti/marketplace-tiket.txt` |
 | Repository | Added to «Try it out» only if the repository is public on submit day |
