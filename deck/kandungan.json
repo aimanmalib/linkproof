@@ -1,5 +1,5 @@
 {
- "_nota": "Judge deck (pakej juri, D6; final J4, D62). Every number on a slide is in a `sumber` file. The cover has no `lead` and no link on purpose: the engine paints `lead` in the accent colour (REKA: accent in at most two places per screen). Regenerate: python3 -P -E ~/hackathon/pakej dek ~/linkproof",
+ "_nota": "Judge deck (pakej juri, D6; final J4, D62; D70: the last slide is What's next, in place of Who it is for). Every number on a slide is in a `sumber` file. The cover has no `lead` and no link on purpose: the engine paints `lead` in the accent colour (REKA: accent in at most two places per screen). Regenerate: python3 -P -E ~/hackathon/pakej dek ~/linkproof",
  "tajuk": "Linkproof",
  "bahasa": "en",
  "label": "Codegeist 2026 · Apps for Business Teams",
@@ -176,13 +176,27 @@
    ]
   },
   {
-   "jenis": "biasa",
-   "tajuk": "Who it is for",
+   "jenis": "seterusnya",
+   "tajuk": "What's next",
    "kriteria": "Potential Impact",
-   "poin": [
-    "Campaign managers and marketing teams who plan launches in Jira.",
-    "The check runs where the launch is planned, before the link reaches a customer.",
-    "Fix tasks land on the same work item, so the launch waits for the fix, not the other way round."
+   "langkah": [
+    {
+     "nama": "A Confluence macro",
+     "buka": "Launch pages that list several links get the same check, on the page where the launch is written up."
+    },
+    {
+     "nama": "Scheduled re-checks",
+     "buka": "At most once an hour, links on work items that are not yet launched are checked again."
+    },
+    {
+     "nama": "More preview bot names",
+     "buka": "And more card sizes, added in config/checks.json without code changes."
+    }
+   ],
+   "had_tajuk": "Known limits",
+   "had": [
+    "Linkproof reads the HTML the server sends; tags added later by scripts are reported as missing.",
+    "The share card is close to what chat and social apps show, not a copy of any one of them."
    ]
   }
  ]

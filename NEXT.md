@@ -4,6 +4,9 @@
 `docs/SUBMISSION.md` «Bonus prize», isi video/pautan pasang, `legasi semak` bila ciptaan `hk-2026-codegeist-2026-linkproof` didaftar).
 J5p di pintu awam (tag `v1.0.0`, nota dalaman, pautan video kepala README). J3b bila `k-81a4c941` ditutup (Jum 18 Dis). J4s dalam deploy laman SELEPAS suis Sel 22 Dis 04:00 MYT.
 
+D70 ✅ (16 Dis): slaid terakhir dek = «What's next» (ganti «Who it is for»), dek 12 slaid sha `8287e78e…`, `semak_hantar` GAGAL 0;
+langkah slaid = butir `docs/SUBMISSION.md` «## What's next» (ubah satu = ubah dua, ujian merah). J4s menyalin `docs/deck.pdf` terkini.
+
 D69 ✅ (13 Dis): Sharing `k-104f2813` ditutup → `site/kit.config.json install` = pautan pasang app juri; laman `v0.2.3` hidup
 (larian hidup 20/20, `meta-awam` rc 0; pautan tidak kelihatan awam sebelum suis); `tests/submission.test.ts` mengunci bentuk pautan. K1 ➖.
 
@@ -11,7 +14,7 @@ D68 ✅ (12 Dis): `LP_BUKTI` relatif diselesaikan dari akar repo (`site/lib/bukt
 mendarat di `docs/bukti/` akar; larian hidup 20/20. M0 susulan ✅ (D67): gaya `docs/marketplace/` lulus; lalai tangkapan = folder bukti autopilot/tmp.
 
 J6c ✅ (12 Dis, D66): laman `v0.2.2` hidup (huraian ≤ had, tiada regex lookbehind, `judges.json` J6a); korpus semula 19/10, paling
-lambat 2.1 s → README/SUBMISSION/dek dikemas (dek sha `90de383d…`). Bukti `docs/bukti/j6c/`.
+lambat 2.1 s → README/SUBMISSION/dek dikemas. Bukti `docs/bukti/j6c/`.
 
 J7 🟡 (12 Dis, D64 + D65; ✅ hanya bila `legasi semak` rc 0, bersama J7b): `docs/SUBMISSION.md` (semua medan borang PRD §9; About dengan ayat korpus J6a); `tests/submission.test.ts`
 mengunci had + pitch + ayat korpus + baris tapak JUDGES + App ID; ubah JUDGES baris 1 / korpus = kemas SUBMISSION (ujian merah).
@@ -19,7 +22,7 @@ mengunci had + pitch + ayat korpus + baris tapak JUDGES + App ID; ubah JUDGES ba
 J5 ✅ (12 Dis, D63): `README.md` + `README.ms.md` + fail komuniti; `cd ~/gilap && python3 -m gilap readme ~/linkproof` LULUS ⚠3; ubah angka korpus
 = kemas ayat README (ujian `tests/readme.test.ts` merah bila basi).
 
-J4 ✅ (12 Dis, D62): dek akhir 12 slaid `docs/deck.pdf` (sha `5a31010…`, `deck/JANA.json`); `semak.py` LULUS, `gilap sumbang --gaya`
+J4 ✅ (12 Dis, D62): dek akhir 12 slaid `docs/deck.pdf` (sha semasa: `deck/JANA.json`, D70); `semak.py` LULUS, `gilap sumbang --gaya`
 lulus, `tests/deck.test.ts` mengunci sha + kriteria + angka korpus. Ubah dek = `python3 -P -E ~/hackathon/pakej dek ~/linkproof` +
 `semak.py` + vitest fail itu; angka korpus berubah (`korpus.mjs --write`) = jana dek semula (ujian merah).
 

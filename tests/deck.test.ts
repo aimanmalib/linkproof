@@ -1,7 +1,8 @@
 // J4: the final judge deck. docs/deck.pdf is the file deck/JANA.json names (same sha256, same kandungan), it stays within the
 // slide budget with one heading per official criterion plus one bonus slide, the cover carries no `lead` (the deck engine paints
 // `lead` in the accent colour; REKA allows the accent in at most two places per screen), and the "Measured on real pages" numbers
-// are the ones the house corpus block in docs/TEST-RESULTS.md reports (regenerate: python3 -P -E ~/hackathon/pakej dek ~/linkproof).
+// are the ones the house corpus block in docs/TEST-RESULTS.md reports. The "What's next" slide (D70, required by the deck engine)
+// names the same steps as "## What's next" in docs/SUBMISSION.md (regenerate: python3 -P -E ~/hackathon/pakej dek ~/linkproof).
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -11,7 +12,7 @@ const file = (p: string) => readFileSync(path.resolve(__dirname, "..", p));
 const sha = (p: string) => createHash("sha256").update(file(p)).digest("hex");
 const jana = JSON.parse(file("deck/JANA.json").toString("utf8"));
 const deck = JSON.parse(file("deck/kandungan.json").toString("utf8"));
-type Slide = { jenis?: string; tajuk: string; kriteria?: string; lead?: string; angka?: { nilai: string; label: string }[]; kaki?: string[] };
+type Slide = { jenis?: string; tajuk: string; kriteria?: string; lead?: string; angka?: { nilai: string; label: string }[]; kaki?: string[]; langkah?: { nama: string; buka: string }[] };
 const slides: Slide[] = deck.slaid;
 
 const CRITERIA = ["Technological Implementation", "Design", "Potential Impact", "Innovation/Idea", "Presentation"];
@@ -51,5 +52,20 @@ describe("judge deck (J4)", () => {
       `What failed: search indexing on ${row("Search indexing")} pages, robots.txt blocking preview bots on ` +
         `${row("robots.txt and preview bots")}, a missing preview image on ${row("Preview image")}.`,
     );
+  });
+
+  it("one What's next slide whose steps are the bullets of docs/SUBMISSION.md", () => {
+    const next = slides.filter((s) => s.jenis === "seterusnya");
+    expect(next).toHaveLength(1);
+    expect(next[0]?.tajuk).toBe("What's next");
+    expect(CRITERIA).toContain(next[0]?.kriteria);
+    const steps = next[0]?.langkah ?? [];
+    expect(steps.length).toBeGreaterThanOrEqual(3);
+    const section = file("docs/SUBMISSION.md").toString("utf8").split(/^## /m).find((x) => x.startsWith("What's next\n")) ?? "";
+    expect(section.match(/^- /gm)).toHaveLength(steps.length);
+    for (const s of steps) {
+      expect(section.toLowerCase()).toContain(s.nama.toLowerCase());
+      expect(s.buka.trim(), s.nama).not.toBe("");
+    }
   });
 });
