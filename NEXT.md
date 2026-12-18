@@ -1,8 +1,10 @@
 # NEXT — Linkproof
 
-**Langkah seterusnya:** **N11** — perenggan «Isn't this a site checker?» dalam `docs/SUBMISSION.md` + README EN/BM (tiada nama
-projek lain; angka Impact pihak ketiga hanya dengan sumber primer), `legasi semak` rc 0, ujian + sabotaj. Kemudian **N8u** bila
-`k-bd6f96f7` membawa URL youtu.be baharu → J7b (Isn 21 Dis 12:00 MYT) → J5p → J8 → J4s.
+**Langkah seterusnya:** **N8u** bila `k-bd6f96f7` membawa URL youtu.be baharu (isi `site/kit.config.json video`, pautan README EN/BM,
+SUBMISSION, deploy laman) → J7b (Isn 21 Dis 12:00 MYT) → J5p → J8 → J4s.
+
+N11 ✅ (19 Dis, D77): perenggan «Isn't this a site checker?» dalam `docs/SUBMISSION.md` «What it does» + README EN (sama) + README BM;
+`tests/pembeza.test.ts` (sabotaj 5/5 MERAH); legasi + gaya rc 0; tiada sumber primer pihak ketiga → kekal angka korpus.
 
 J6b ✅ (19 Dis, D76): juri rumah pusingan 2 `docs/juri/banding-2.md` = 39/50 GAGAL (Rulebook 46, Struck 44, Claim Check 42, Ship Check 25);
 Devpost menolak pengambil automatik (403), halaman dibaca melalui pengambil Exa. Tindakan = N11 + N8u/J8.
