@@ -1,0 +1,71 @@
+{
+ "_nota": "N8a: crops of the real in-Jira captures (docs/bukti/) used by the film. Box = [left, top, right, bottom] in source pixels. Crops leave out the product switcher, the account corner and the left sidebar. Run: python3 video/potong.py",
+ "potong": [
+  {
+   "keluar": "assets/j-panel.png",
+   "sumber": "docs/bukti/h1/one-atlas-asus-prod-1-load-sample.png",
+   "kotak": [
+    340,
+    60,
+    1070,
+    1075
+   ],
+   "apa": "production panel on a campaign work item after Load sample"
+  },
+  {
+   "keluar": "assets/j-fix.png",
+   "sumber": "docs/bukti/h1/one-atlas-asus-fix-1-dicipta.png",
+   "kotak": [
+    340,
+    180,
+    1300,
+    690
+   ],
+   "apa": "Create fix tasks: four sub-tasks created"
+  },
+  {
+   "keluar": "assets/j-tahan.png",
+   "sumber": "docs/bukti/r2/wakil-validator.png",
+   "kotak": [
+    340,
+    90,
+    1480,
+    620
+   ],
+   "apa": "work item still in Concepting after the refused move"
+  },
+  {
+   "keluar": "assets/j-tahan-flag.png",
+   "sumber": "docs/bukti/r2/wakil-validator.png",
+   "kotak": [
+    48,
+    868,
+    448,
+    1032
+   ],
+   "apa": "Jira flag «Transition failed» with the validator message"
+  },
+  {
+   "keluar": "assets/j-rovo.png",
+   "sumber": "docs/bukti/rovo/soalan-1.png",
+   "kotak": [
+    1490,
+    220,
+    1910,
+    770
+   ],
+   "apa": "Rovo agent Linkproof answering «is this link ready to share?»"
+  },
+  {
+   "keluar": "assets/j-ringkasan.png",
+   "sumber": "docs/bukti/rovo/soalan-1.png",
+   "kotak": [
+    330,
+    60,
+    1470,
+    780
+   ],
+   "apa": "project page: campaign links in the project, failing 4"
+  }
+ ]
+}

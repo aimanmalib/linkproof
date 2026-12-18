@@ -1,20 +1,69 @@
 {
  "_nota": "Film values (kaedah v2): length, start of each voice line (s), caption limits, {{key}} texts. Scene starts in index.tmpl follow these starts. After a change: python3 -P -E ~/hackathon/pakej video bina ~/linkproof --semak-sahaja",
- "tempoh": 106.2,
- "sari": {"maks_perkataan": 7, "tanpa": ["tutup"]},
+ "tempoh": 135.3,
+ "sari": {
+  "maks_perkataan": 7,
+  "tanpa": [
+   "tutup"
+  ]
+ },
  "suara": [
-  {"id": "buka", "mula": 0.4},
-  {"id": "masalah", "mula": 5.8},
-  {"id": "panel", "mula": 14.2},
-  {"id": "gambar", "mula": 28.2},
-  {"id": "robots", "mula": 35.2},
-  {"id": "utm", "mula": 48.0},
-  {"id": "fix", "mula": 55.6},
-  {"id": "tahan", "mula": 66.2},
-  {"id": "ringkasan", "mula": 73.6},
-  {"id": "rovo", "mula": 82.2},
-  {"id": "forge", "mula": 87.6},
-  {"id": "tutup", "mula": 99.5}
+  {
+   "id": "buka",
+   "mula": 0.4
+  },
+  {
+   "id": "masalah",
+   "mula": 5.8
+  },
+  {
+   "id": "panel",
+   "mula": 14.2
+  },
+  {
+   "id": "gambar",
+   "mula": 28.2
+  },
+  {
+   "id": "robots",
+   "mula": 35.2
+  },
+  {
+   "id": "utm",
+   "mula": 48.0
+  },
+  {
+   "id": "fix",
+   "mula": 55.6
+  },
+  {
+   "id": "tahan",
+   "mula": 66.2
+  },
+  {
+   "id": "rovo",
+   "mula": 76.2
+  },
+  {
+   "id": "ringkasan",
+   "mula": 86.2
+  },
+  {
+   "id": "ukur",
+   "mula": 95.2
+  },
+  {
+   "id": "forge",
+   "mula": 103.2
+  },
+  {
+   "id": "had",
+   "mula": 115.2
+  },
+  {
+   "id": "tutup",
+   "mula": 128.6
+  }
  ],
  "teks": {
   "tajuk": "Linkproof",
@@ -35,16 +84,24 @@
   "s_utm": "Required keys, lower case, known typos",
   "t_fix": "One sub-task per failing check",
   "s_fix": "Created only after you confirm",
-  "t_tahan": "The launch waits for the links",
-  "s_tahan": "A workflow validator on the launch transition",
-  "tahan_dari": "In progress",
-  "tahan_ke": "Launched",
+  "t_tahan": "Jira holds the launch",
+  "s_tahan": "The validator on the launch transition refuses while a link fails. Captured on the build site.",
   "tahan_mesej": "4 of 5 campaign links fail Linkproof checks: linkproof.sasateguh.com/demo/no-image, linkproof.sasateguh.com/demo/noindex, linkproof.sasateguh.com/demo/robots-blocked, 1 more. Fix them and re-check in the Linkproof panel, then try again.",
   "t_ringkasan": "Every campaign link in the project",
-  "t_rovo": "Rovo agent · reads only",
-  "q1": "Is https://linkproof.sasateguh.com/demo/robots-blocked ready to share?",
-  "q2": "Which campaign links on this work item still fail, and why?",
-  "q3": "Which work items in this project are not ready to launch?",
-  "t_forge": "Built on Forge"
+  "t_rovo": "Ask Rovo",
+  "q1": "Is Winter Flight: kites built for the monsoon wind ready to share?",
+  "t_forge": "Built on Forge",
+  "s_rovo": "The Linkproof agent answers from the same checks, and only reads.",
+  "ukur_angka": "10 of 19",
+  "ukur_t": "live public pages of our own failed a check",
+  "ukur_1": "10 × Search indexing",
+  "ukur_2": "3 × robots.txt and preview bots",
+  "ukur_3": "2 × Preview image",
+  "ukur_4": "slowest answer 2.1 s",
+  "t_had": "What it does not do",
+  "had_1": "Never runs the page's scripts: it reads the HTML the server sends",
+  "had_2": "Cannot clear a chat app's cached card",
+  "had_3": "Refuses IP addresses and internal hosts",
+  "t_pasang": "Try it: install the app, open a work item, press Load sample"
  }
 }

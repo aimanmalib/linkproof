@@ -60,4 +60,26 @@ describe("video film (J3)", () => {
     expect(srt.split("\n\n").filter(Boolean).length).toBe((html.match(/class="clip cap"/g) ?? []).length);
     expect(readFileSync("video/demo.srt", "utf8")).toBe(srt);
   });
+
+  it("states the real-page numbers the korpus run measured (README sentence, kept fresh by tests/readme.test.ts)", () => {
+    const readme = readFileSync("README.md", "utf8");
+    const m = readme.match(/On (\d+) live public pages we own, Linkproof flagged (\d+) with a failing check \(([^)]*)\); each page was answered in at most ([0-9.]+) s/);
+    expect(m, "README korpus sentence").not.toBeNull();
+    const [, total, flagged, parts, slowest] = m!;
+    expect(film.teks.ukur_angka).toBe(`${flagged} of ${total}`);
+    const perCheck = parts!.split(", ");
+    expect([film.teks.ukur_1, film.teks.ukur_2, film.teks.ukur_3]).toEqual(perCheck);
+    expect(film.teks.ukur_4).toBe(`slowest answer ${slowest} s`);
+  });
+
+  it("uses every real in-Jira crop listed in video/potong.json, each from a tracked capture", () => {
+    const crops = JSON.parse(readFileSync("video/potong.json", "utf8")).potong as { keluar: string; sumber: string }[];
+    expect(crops.length).toBeGreaterThan(0);
+    for (const c of crops) {
+      expect(tmpl, c.keluar).toContain(`src="${c.keluar}"`);
+      expect(c.sumber.startsWith("docs/bukti/"), c.sumber).toBe(true);
+      expect(() => readFileSync(c.sumber), c.sumber).not.toThrow();
+    }
+  });
 });
+

@@ -1,17 +1,66 @@
 {
- "_nota": "Draft narration (J3, V9 order with the held transition), about 105 s. Every claim traces to docs/JUDGES.md, docs/CHECKS.md or the shots in video/assets (real panel on the preview harness, real engine against the live demo pages). sari = on-screen caption, baca = what the voice reads.",
+ "_nota": "Final-cut narration (N8a, PASTE §8.2 order), about 138 s. Every claim traces to docs/JUDGES.md, docs/CHECKS.md, README «Limits», the korpus run, or the shots in video/assets (real in-Jira captures j-*.png from docs/bukti via video/potong.py; p-*.png = real panel on the preview harness, real engine against the live demo pages). sari = on-screen caption, baca = what the voice reads.",
  "baris": [
-  {"id": "buka", "sari": "A campaign link, shared in a chat. No picture. No title. Nobody clicks it."},
-  {"id": "masalah", "sari": "Campaigns launch from a Jira work item. The empty card, the noindex left in, the UTM typo: all found after sharing.", "baca": "Campaigns launch from a Jira work item. The empty card, the noindex left in, the U T M typo: all found after sharing."},
-  {"id": "panel", "sari": "Linkproof is a Forge app for Jira. Open the work item, load the campaign links, and it checks every one in a single pass. Five fictional demo pages: one passes, four fail. The work item says: Fix before launch."},
-  {"id": "gambar", "sari": "No preview image, so the card will show no picture. Every check gives the reason and the fix."},
-  {"id": "robots", "sari": "This page looks fine. But robots.txt blocks all seven preview bots, so no app can draw its card. Linkproof reads robots.txt the way RFC 9309 says.", "baca": "This page looks fine. But robots dot t x t blocks all seven preview bots, so no app can draw its card. Linkproof reads robots dot t x t the way R F C ninety-three oh nine says."},
-  {"id": "utm", "sari": "And here, utm_source is spelled utm_sorce. That traffic would land in the wrong report.", "baca": "And here, U T M source is spelled U T M sorce. That traffic would land in the wrong report."},
-  {"id": "fix", "sari": "Create fix tasks lists one sub-task for each failing check. Nothing is created until you confirm, and asking again adds none."},
-  {"id": "tahan", "sari": "Add the Linkproof validator to the launch transition, and Jira will not move the work item while a link still fails."},
-  {"id": "ringkasan", "sari": "The project page shows every campaign link in the project with its last result, so the team can see what is not ready to launch."},
-  {"id": "rovo", "sari": "A Rovo agent answers the same questions in chat, and it only reads."},
-  {"id": "forge", "sari": "Built on Forge: Custom UI, app storage, a workflow validator and a Rovo agent. Only https links are fetched, internal hosts are refused, and nothing on the page is run.", "baca": "Built on Forge: Custom U I, app storage, a workflow validator and a Rovo agent. Only H T T P S links are fetched, internal hosts are refused, and nothing on the page is run."},
-  {"id": "tutup", "sari": "Linkproof. Check every campaign link before it ships."}
+  {
+   "id": "buka",
+   "sari": "A campaign link, shared in a chat. No picture. No title. Nobody clicks it."
+  },
+  {
+   "id": "masalah",
+   "sari": "Campaigns launch from a Jira work item. The empty card, the noindex left in, the UTM typo: all found after sharing.",
+   "baca": "Campaigns launch from a Jira work item. The empty card, the noindex left in, the U T M typo: all found after sharing."
+  },
+  {
+   "id": "panel",
+   "sari": "Linkproof is a Forge app for Jira. Open the work item, load the campaign links, and it checks every one in a single pass. Five fictional demo pages: one passes, four fail. The work item says: Fix before launch."
+  },
+  {
+   "id": "gambar",
+   "sari": "No preview image, so the card will show no picture. Every check gives the reason and the fix."
+  },
+  {
+   "id": "robots",
+   "sari": "This page looks fine. But robots.txt blocks all seven preview bots, so no app can draw its card. Linkproof reads robots.txt the way RFC 9309 says.",
+   "baca": "This page looks fine. But robots dot t x t blocks all seven preview bots, so no app can draw its card. Linkproof reads robots dot t x t the way R F C ninety-three oh nine says."
+  },
+  {
+   "id": "utm",
+   "sari": "And here, utm_source is spelled utm_sorce. That traffic would land in the wrong report.",
+   "baca": "And here, U T M source is spelled U T M sorce. That traffic would land in the wrong report."
+  },
+  {
+   "id": "fix",
+   "sari": "Create fix tasks lists one sub-task for each failing check. Nothing is created until you confirm, and asking again adds none."
+  },
+  {
+   "id": "tahan",
+   "sari": "Add the Linkproof validator to the launch transition. Jira then refuses to move the work item, and its message names the links that still fail."
+  },
+  {
+   "id": "rovo",
+   "sari": "Ask the Linkproof agent in Rovo if a link is ready to share. It answers from the same checks, gives the fix, and it only reads."
+  },
+  {
+   "id": "ringkasan",
+   "sari": "The project page shows every campaign link in the project with its last result, so the team can see what is not ready to launch."
+  },
+  {
+   "id": "ukur",
+   "sari": "We ran the same engine on nineteen live public pages of our own. Ten of them failed at least one check."
+  },
+  {
+   "id": "forge",
+   "sari": "Built on Forge: Custom UI, app storage, a workflow validator and a Rovo agent. Only https links are fetched, internal hosts are refused, and nothing on the page is run.",
+   "baca": "Built on Forge: Custom U I, app storage, a workflow validator and a Rovo agent. Only H T T P S links are fetched, internal hosts are refused, and nothing on the page is run."
+  },
+  {
+   "id": "had",
+   "sari": "Its limits: it reads the HTML the server sends and never runs page scripts, and a chat app can keep an old card in its cache. To try it, install the app and press Load sample.",
+   "baca": "Its limits: it reads the H T M L the server sends and never runs page scripts, and a chat app can keep an old card in its cache. To try it, install the app and press Load sample."
+  },
+  {
+   "id": "tutup",
+   "sari": "Linkproof. Check every campaign link before it ships."
+  }
  ]
 }
