@@ -1,12 +1,13 @@
 # NEXT — Linkproof
 
-**Langkah seterusnya:** **N8** (PELAN): bila butir syot `k-9f0f3d7b` ditutup (atau Isn 21 Dis 08:00 MYT, mana dahulu) salin
-`01`–`04` dari `~/hackathon/entri/2026-codegeist-2026/bukti/linkproof-syot-akhir/` ke `video/assets/j-*.png` ikut `video/SHOTS.md` «After the
-captures arrive», babak MCP bila `k-49166f27` ada, render semula (`bash video/render-jauh.sh`), butir wakil muat naik video baharu + kemas
-`k-bd6f96f7`. Kemudian J6b + J7b (Isn 21 Dis 12:00 MYT) → J5p → J8 → J4s.
+**Langkah seterusnya:** **N8** (PELAN): syot `01`–`04` SUDAH di `~/hackathon/entri/2026-codegeist-2026/bukti/linkproof-syot-akhir/`
+(`k-9f0f3d7b` ditutup) dan bukti MCP `k-49166f27` ada — salin ke `video/assets/j-*.png` ikut `video/SHOTS.md` «After the captures arrive»,
+babak MCP, render semula (`bash video/render-jauh.sh`), butir wakil muat naik video baharu + kemas `k-bd6f96f7`. Syot `05`/`06` (ganti
+babak DEV tahan + ringkasan) = butir **`k-66754a52`** (`…/linkproof-syot-akhir-2/`, Sab 19 Dis 20:00 MYT). Kemudian J6b + J7b (Isn 21 Dis
+12:00 MYT) → J5p → J8 → J4s.
 
-N8a ✅ (18 Dis, D72): filem 135.3 s (sha `48d5790e`, −16.5 LUFS), susunan §8.2; lima babak = tangkapan Jira sebenar dipotong `video/potong.py`;
-babak ukur 10/19 + had jujur; `video/SHOTS.md` + butir wakil syot **`k-9f0f3d7b`** (Sab 19 Dis 20:00 MYT).
+N8a ✅ (18 Dis, D72 + D73): filem 135.3 s (sha `74f538c5`, −16.5 LUFS), susunan §8.2; lima babak = tangkapan Jira sebenar dipotong
+`video/potong.py`; babak tahan tanpa blok mesej bertindih kapsyen, avatar dikabur (`wajah`/`kabur`, ujian); babak ukur 10/19 + had jujur.
 
 N9 ✅ (18 Dis, D71): bukti 13 Dis dijejak (avatar dikabur); About + 10 topik repo (`docs/bukti/n9/gh-meta.json`, repo PRIVATE); pautan video
 kepala README EN + BM; `scripts/uji-bash32.sh` (`bash:3.2`, workflow `.github/workflows/bash32.yml` + `gerbang-ujian.sh`) membaiki

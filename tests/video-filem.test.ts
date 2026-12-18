@@ -81,5 +81,31 @@ describe("video film (J3)", () => {
       expect(() => readFileSync(c.sumber), c.sumber).not.toThrow();
     }
   });
+
+  it("blurs every listed face a crop reaches (the film goes public; D71)", () => {
+    type Box = [number, number, number, number];
+    const cfg = JSON.parse(readFileSync("video/potong.json", "utf8")) as {
+      potong: { keluar: string; sumber: string; kotak: Box; kabur?: Box[] }[];
+      wajah: Record<string, Box[]>;
+    };
+    const meets = (a: Box, b: Box) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+    const covers = (k: Box, f: Box) => k[0] <= f[0] && k[1] <= f[1] && k[2] >= f[2] && k[3] >= f[3];
+    let reached = 0;
+    for (const c of cfg.potong) {
+      for (const f of cfg.wajah[c.sumber] ?? []) {
+        if (!meets(c.kotak, f)) continue;
+        reached++;
+        expect((c.kabur ?? []).some((k) => covers(k, f)), `${c.keluar} shows a face at ${f}`).toBe(true);
+      }
+    }
+    expect(reached).toBeGreaterThan(0);
+  });
+
+  it("keeps the held-transition text out of the caption band (the flag capture carries the message)", () => {
+    const scene = tmpl.slice(tmpl.indexOf('id="s-tahan"'), tmpl.indexOf('id="s-rovo"'));
+    expect(scene).not.toMatch(/<p[^>]*>\{\{tahan_mesej\}\}<\/p>/);
+    expect(scene).toContain('alt="{{tahan_mesej}}"');
+    expect(tmpl).not.toContain("#tahan-msg");
+  });
 });
 

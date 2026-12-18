@@ -1,5 +1,5 @@
 {
- "_nota": "N8a: crops of the real in-Jira captures (docs/bukti/) used by the film. Box = [left, top, right, bottom] in source pixels. Crops leave out the product switcher, the account corner and the left sidebar. Run: python3 video/potong.py",
+ "_nota": "N8a: crops of the real in-Jira captures (docs/bukti/) used by the film. Box = [left, top, right, bottom] in source pixels. Crops leave out the product switcher, the account corner and the left sidebar. Run: python3 video/potong.py. Faces: every profile photo in a source is listed in «wajah» (source pixels); a crop that reaches one must cover it with a «kabur» box (Gaussian blur before the crop, same way as D71). tests/video-filem.test.ts.",
  "potong": [
   {
    "keluar": "assets/j-panel.png",
@@ -32,7 +32,15 @@
     1480,
     620
    ],
-   "apa": "work item still in Concepting after the refused move"
+   "apa": "work item still in Concepting after the refused move",
+   "kabur": [
+    [
+     1184,
+     471,
+     1216,
+     503
+    ]
+   ]
   },
   {
    "keluar": "assets/j-tahan-flag.png",
@@ -67,5 +75,15 @@
    ],
    "apa": "project page: campaign links in the project, failing 4"
   }
- ]
+ ],
+ "wajah": {
+  "docs/bukti/r2/wakil-validator.png": [
+   [
+    1188,
+    475,
+    1212,
+    499
+   ]
+  ]
+ }
 }

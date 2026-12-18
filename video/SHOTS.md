@@ -17,9 +17,9 @@ the product.
 | robots | 35.0–47.8 | `/demo/robots-blocked` expanded: robots.txt blocks 7 preview bots | `p-robots-blocked.png` | harness; **wanted: shot 2** |
 | utm | 47.8–55.4 | `/demo/bad-utm` expanded: `utm_sorce` | `p-bad-utm.png` | harness; **wanted: shot 3** |
 | fix | 55.4–66.0 | **Create fix tasks** confirm list, then «Created DESIGN-8, DESIGN-9, DESIGN-10, DESIGN-11.» | `p-fix.png` → `j-fix.png` | harness → `h1/one-atlas-asus-fix-1-dicipta.png`; **wanted: shot 4** for the confirm list |
-| tahan | 66.0–76.0 | The move to Launch refused; Jira's «Transition failed» flag with the validator message | `j-tahan.png`, `j-tahan-flag.png` | `r2/wakil-validator.png` (butir `k-d2ddc2ac`) |
+| tahan | 66.0–76.0 | The move to Launch refused; Jira's «Transition failed» flag with the validator message | `j-tahan.png` (avatar blurred, `kabur` in `potong.json`), `j-tahan-flag.png` | `r2/wakil-validator.png` (butir `k-d2ddc2ac`, DEV app on DESIGN-2); **wanted: shot 5** |
 | rovo | 76.0–86.0 | The Linkproof agent in Rovo answering «is this link ready to share?» | `j-rovo.png` | `rovo/soalan-1.png` (butir `k-06dbbe15`) |
-| ringkasan | 86.0–95.0 | Project page: campaign links in the project, Failing 4 | `j-ringkasan.png` | `rovo/soalan-1.png` |
+| ringkasan | 86.0–95.0 | Project page: campaign links in the project, Failing 4 | `j-ringkasan.png` | `rovo/soalan-1.png` (Dev tab); **wanted: shot 6** |
 | ukur | 95.0–103.0 | 10 of 19 live public pages of our own failed a check | type | `docs/TEST-RESULTS.md` «Real pages» |
 | forge | 103.0–115.0 | Forge modules and guards | type | `manifest.yml` |
 | had | 115.0–128.4 | Limits, and how to try it | type | README «Limits», `docs/JUDGES.md` |
@@ -67,9 +67,29 @@ adds none, which is fine if it happens).
 
 Must be readable: «Create fix tasks» · the list of sub-tasks · the confirm button
 
+### `05-tahan.png`
+
+On MOBL-53, move the work item to the launch status (the transition that carries the Linkproof validator) while the sample links
+still fail. Capture with Jira's «Transition failed» flag open, bottom left, and the work item still in its old status.
+
+Must be readable: «Transition failed» · «campaign links fail Linkproof checks» · the old status · «Fix before launch» in the panel ·
+no «DEV» next to «Linkproof». If the production workflow has no Linkproof validator on that transition, do not add one: write that
+in `catatan.txt` and skip this shot.
+
+### `06-ringkasan.png`
+
+Open the project page of the MOBL project: the **Linkproof** tab next to Summary, Board, List (production, no «Dev» badge on the tab).
+
+Must be readable: «Campaign links in MOBL» · «Failing 4» · the MOBL-53 row with its five links
+
+Shots 01–04 arrived on 18 Dec 2026 (butir `k-9f0f3d7b`, closed); 05–06 are butir `k-66754a52`. Without 05–06 by Mon 21 Dec 08:00 MYT the
+DEV captures stay in the tahan and ringkasan scenes.
+
 ## After the captures arrive
 
-Copy `01`–`04` to `video/assets/` as `j-no-image.png`, `j-robots-blocked.png`, `j-bad-utm.png`, `j-fix-confirm.png`, point the
+Copy `01`–`04` to `video/assets/` as `j-no-image.png`, `j-robots-blocked.png`, `j-bad-utm.png`, `j-fix-confirm.png` (and `05`, `06` into
+`docs/bukti/` as the new `sumber` of the `j-tahan.png` / `j-tahan-flag.png` / `j-ringkasan.png` crops in `video/potong.json`, listing any
+profile photo in `wajah`), point the
 matching scene `src` in `video/index.tmpl` at them (crop with `video/potong.json` if the panel needs it), then
 `python3 -P -E ~/hackathon/pakej video bina ~/linkproof --semak-sahaja`, `node scripts/video-srt.mjs --write`, `bash video/render-jauh.sh`
 (PELAN N8). Without them by Mon 21 Dec 08:00 MYT the harness shots stay: they are the real panel and the real engine.

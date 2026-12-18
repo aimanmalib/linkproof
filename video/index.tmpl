@@ -44,7 +44,6 @@
       .frame.jira { top: 150px; height: 410px; }
       .flag { position: absolute; left: 980px; top: 610px; width: 720px; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 40px rgba(24,24,24,.18); }
       .flag img { display: block; width: 100%; }
-      .msg-full { position: absolute; left: 140px; top: 760px; width: 700px; font: 500 26px/1.4 var(--fon-mono); color: var(--lembut); }
       .frame.tall { left: 1080px; width: 600px; height: 786px; top: 100px; }
       .q { margin-top: 48px; padding-left: 24px; border-left: 4px solid var(--aksen); font: 600 32px/1.35 var(--fon-teks); }
       /* measured on real pages */
@@ -118,12 +117,11 @@
         <div class="frame short"><img id="img-fix" src="assets/p-fix.png" alt="" /><img id="img-fix-b" src="assets/j-fix.png" alt="" /></div>
       </div>
 
-      <!-- held transition: real capture on the build site (butir k-d2ddc2ac, docs/bukti/r2); tahan_mesej = real validator output, tests/video-filem.test.ts -->
+      <!-- held transition: real capture on the build site (butir k-d2ddc2ac, docs/bukti/r2); tahan_mesej = real validator output (the flag capture shows it; no second copy on screen, it sat under the captions), tests/video-filem.test.ts -->
       <div id="s-tahan" class="clip scene" data-start="66.0" data-duration="10.0" data-track-index="1" data-track-kind="graphics">
         <div class="side"><div class="t">{{t_tahan}}</div><div class="s">{{s_tahan}}</div></div>
         <div class="frame jira"><img id="img-tahan" src="assets/j-tahan.png" alt="" /></div>
-        <div class="flag" id="tahan-flag"><img src="assets/j-tahan-flag.png" alt="" /></div>
-        <p class="msg-full" id="tahan-msg">{{tahan_mesej}}</p>
+        <div class="flag" id="tahan-flag"><img src="assets/j-tahan-flag.png" alt="{{tahan_mesej}}" /></div>
       </div>
 
       <div id="s-rovo" class="clip scene" data-start="76.0" data-duration="10.0" data-track-index="1" data-track-kind="graphics">
@@ -192,7 +190,6 @@
       tl.fromTo("#img-fix-b", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 61.4);
       // held transition (real capture): the work item, then the flag Jira raised, then the full message
       tl.fromTo("#tahan-flag", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 69.2);
-      tl.fromTo("#tahan-msg", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 71.0);
       tl.fromTo("#q1", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 76.6);
       tl.fromTo("#img-rovo", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 78.0);
       tl.fromTo("#img-ringkasan", { y: 0 }, { y: -260, duration: 8.0, ease: "power1.inOut" }, 86.4);
