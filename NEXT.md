@@ -1,9 +1,12 @@
 # NEXT — Linkproof
 
-**Langkah seterusnya:** **N8a** (PELAN, pindaan pra-hantar #8657): `video/SHOTS.md` + SATU butir wakil senarai syot
-(`--syarat fail_wujud:~/hackathon/entri/2026-codegeist-2026/bukti/linkproof-syot-akhir/catatan.txt`, sasaran Sab 19 Dis 20:00 MYT); pakai
-tangkapan sebenar yang sudah ada (`docs/bukti/r2/wakil-validator.png` mesej pengesah, `docs/bukti/rovo/soalan-*.png` jawapan Rovo,
-`docs/bukti/h1/` panel dalam krom Jira); draf render papan cerita PASTE §8.2. Kemudian N8 → J6b + J7b (Isn 21 Dis 12:00 MYT) → J5p → J8 → J4s.
+**Langkah seterusnya:** **N8** (PELAN): bila butir syot `k-9f0f3d7b` ditutup (atau Isn 21 Dis 08:00 MYT, mana dahulu) salin
+`01`–`04` dari `~/hackathon/entri/2026-codegeist-2026/bukti/linkproof-syot-akhir/` ke `video/assets/j-*.png` ikut `video/SHOTS.md` «After the
+captures arrive», babak MCP bila `k-49166f27` ada, render semula (`bash video/render-jauh.sh`), butir wakil muat naik video baharu + kemas
+`k-bd6f96f7`. Kemudian J6b + J7b (Isn 21 Dis 12:00 MYT) → J5p → J8 → J4s.
+
+N8a ✅ (18 Dis, D72): filem 135.3 s (sha `48d5790e`, −16.5 LUFS), susunan §8.2; lima babak = tangkapan Jira sebenar dipotong `video/potong.py`;
+babak ukur 10/19 + had jujur; `video/SHOTS.md` + butir wakil syot **`k-9f0f3d7b`** (Sab 19 Dis 20:00 MYT).
 
 N9 ✅ (18 Dis, D71): bukti 13 Dis dijejak (avatar dikabur); About + 10 topik repo (`docs/bukti/n9/gh-meta.json`, repo PRIVATE); pautan video
 kepala README EN + BM; `scripts/uji-bash32.sh` (`bash:3.2`, workflow `.github/workflows/bash32.yml` + `gerbang-ujian.sh`) membaiki
@@ -66,7 +69,7 @@ playwright.hidup.config.ts`); `meta-awam` rc 0; bukti `docs/bukti/w2h/`.
 Butir wakil terbuka (bukan sekatan):
 - J2: `k-104f2813` Sharing ✅ → `k-b5b88b2e` pasang `sasateguh-dev` + H1 + lima demo dua tapak (Rab 16 Dis) →
   isi `docs/TEST-RESULTS.md` · `k-55766e58` RT-P8 borang penyenaraian (Jum 18 Dis; perlukan `k-46c4e602` entri kembar).
-- Lain: `k-81a4c941` syot video J3b (Jum 18 Dis) · `k-fdf4ed9d` panel P0 (Ahd 13 Dis) · `k-76db7cd1` halaman projek (Isn 14 Dis) · `k-bd6f96f7` YouTube (Sel 15 Dis) ·
+- Lain: `k-9f0f3d7b` syot video akhir N8a (Sab 19 Dis) · `k-fdf4ed9d` panel P0 (Ahd 13 Dis) · `k-76db7cd1` halaman projek (Isn 14 Dis) · `k-bd6f96f7` YouTube (Sel 15 Dis) ·
   `k-06dbbe15` Rovo (Jum 18 Dis) · `k-49166f27` MCP luar (Ahd 20 Dis, N9).
 
 Keadaan lain:
