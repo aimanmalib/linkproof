@@ -1,0 +1,30 @@
+Linkproof J2 (2) — ujian langkah juri (JUDGES.md) oleh sesi:tangan-2026-codegeist-2026-202612131458, Ahad 13 Dis 2026 (MYT)
+App: bb68df2b-974f-4c15-90fd-6b73471858ca, persekitaran PRODUCTION b6c62e6f (panel tanpa lencana DEV).
+
+TAPAK 1 — sasateguh-dev.atlassian.net (pemasangan baharu dari pautan Sharing ~/ops/codegeist/pautan-pasang.txt baris 'linkproof')
+- 23:14:2x  pautan dibuka (developer.atlassian.com/console/install/…) → «Get app» → tapak sasateguh-dev.atlassian.net → «Install»
+- «Installing...» → «Success, this app was installed!»  (sasateguh-dev-0-pasang.png)
+- Install → panel dibuka di DEMO-7 (Apps ⬡ di bawah tajuk → Linkproof) → «Load sample» → kad pratonton pertama (Chat card «Winter Flight») kelihatan
+  dalam ≤ 12 s selepas klik Load sample (sasateguh-dev-1-kad-pratonton.png).
+- Masa dinding Install → kad = ±150 s, TETAPI ini termasuk kelewatan alat sesi (antara setiap larian skrip pelayar: navigasi, tangkapan skrin,
+  giliran tab depan yang dipegang sesi lain). Laluan juri sebenar (klik tanpa alat) = Install (≈ 10–20 s) + buka work item + Apps → Linkproof
+  (≈ 10 s) + Load sample → kad (≤ 12 s) — dianggar < 1 min, bawah sasaran ≤ 2 min. Tidak diukur tanpa alat.
+- Harta work item linkproof.status: {"status":"fail","total":5,"checked":5,"failing":4,"warning":0}
+- Halaman projek (Ratchet demo → Linkproof): All 5 · Failing 4 · Warnings 0 · Not checked 0 · Passing 1 (sasateguh-dev-4-halaman-projek.png)
+- Remove sample → dialog «5 sample link(s) and 5 stored result(s) · No sample fix sub-tasks to delete · Campaign name winter-flight» → Remove sample
+  → linkproof.status = none (sasateguh-dev-5-remove-sample.png). Create fix tasks TIDAK dicuba di tapak ini.
+
+TAPAK 2 — one-atlas-asus.atlassian.net, app PRODUCTION (sudah dipasang), work item MOBL-53 «Marketing Campaign Launch»
+- 23:22 Load sample → 5 of 5 checked, «Fix before launch», linkproof.status fail 5/5/4/0 (one-atlas-asus-prod-1-load-sample.png)
+- Halaman projek Mobile Dev → Linkproof: sama 5/4/0/0/1 (one-atlas-asus-prod-2-halaman-projek.png)
+
+BANDING DENGAN JADUAL JUDGES.md (kedua-dua tapak SAMA):
+| demo | JUDGES.md | diukur |
+| good           | Pass 7/7                         | «Every check passed.» Pass (7 semakan Pass, panel) ✓ |
+| no-image       | Fail — Preview image             | «No og:image; the card will show no picture.» (Preview image Fail, 6 lain Pass) ✓ |
+| noindex        | Fail — Search indexing           | «The page has <meta name="robots"> with noindex.» ✓ |
+| robots-blocked | Fail — robots.txt & preview bots | «robots.txt blocks 7 preview bot(s) from this page.» ✓ |
+| bad-utm        | Fail — UTM tags                  | «"utm_sorce" looks like a typo of utm_source.» (UTM tags Fail; Fix: Rename "utm_sorce" to utm_source) ✓ |
+Work item: Fix before launch, 5 of 5 links checked, 4 failing ✓
+
+Dapatan kecil untuk pembina: halaman projek menulis «5 links on 1 work items» (jamak salah untuk 1).

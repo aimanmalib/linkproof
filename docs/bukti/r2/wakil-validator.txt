@@ -1,0 +1,15 @@
+k-d2ddc2ac — pengesah «Linkproof: no failing campaign links» (app dev 4.x, persekitaran f5c18f68), one-atlas-asus.atlassian.net, 13 Dis 2026 ~23:37 MYT
+Workflow: «DESIGN: Web design process task workflow» (projek DESIGN, company-managed), peralihan global «Launch» (Any status → Launch)
+  → Rules → Validate details → Linkproof: no failing campaign links → Add → Update workflow («Workflow updated»). REST /rest/api/3/workflows
+  mengesahkan kunci ari:cloud:ecosystem::extension/bb68df2b-…/f5c18f68-…/static/linkproof-launch-validator pada «Launch».
+Work item DESIGN-2 «Create prototype for new design for x game» (Concepting) → panel Linkproof DEV → Load sample → linkproof.status fail 5/5/4.
+Status → Launch: Jira menolak, item kekal Concepting. Mesej Jira (flag «Transition failed»):
+  «4 of 5 campaign links fail Linkproof checks: linkproof.sasateguh.com/demo/no-image, linkproof.sasateguh.com/demo/noindex,
+   linkproof.sasateguh.com/demo/robots-blocked, 1 more. Fix them and re-check in the Linkproof panel, then try again.»
+  = sepadan JUDGES «Optional: hold the launch transition» langkah 2 (kira pautan gagal, nama hos+laluan tanpa query UTM).
+Tangkapan: wakil-validator.png (1920x1080); editor workflow: wakil-validator-0-workflow.png.
+
+Nota: percubaan pertama di projek MC (peralihan «Publish» Accepted→Complete) — pengesah DEV ditambah + workflow dikemas kini, tetapi klik
+«Publish» ditolak pengawal butang akhir pandu (corak \bpublish, web-cdcd alat/ruang/akhir.json) dan TIDAK dipintas; «Delete rule» juga
+padan corak. Pengesah itu KEKAL pada MC «Publish» (tidak menghalang item tanpa pautan Linkproof gagal). Undur (pemilik/admin):
+Project settings MC → Workflows → Edit workflow → Publish → Validate details → ⋯ → Delete rule → Update workflow. Sama untuk DESIGN «Launch».

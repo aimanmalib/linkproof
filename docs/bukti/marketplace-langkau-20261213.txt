@@ -1,0 +1,18 @@
+k-55766e58 — penyenaraian Marketplace Linkproof (app d528bd8f-6b4e-4700-892d-5e1e1599e6ad) — LANGKAU 2026-12-13 ~16:10 UTC
+sesi:tangan-2026-codegeist-2026-202612131458
+
+Diukur:
+- developer.atlassian.com → Linkproof (d528bd8f) → Distribution: «Not sharing», «Not currently listed on Marketplace»,
+  production 12 Dis 06:06 UTC. Halaman: «To create a vendor account and list your app on Marketplace, see listing your app on Marketplace.»
+- marketplace.atlassian.com (SSO tanpa kata laluan) → menu profil: «Manage partner account» = /manage/vendor/create → akaun rakan BELUM wujud.
+  (Entri kembar k-46c4e602 juga langkau 12 Dis: Perjanjian Rakan tidak diterima, Developer Space tidak diterbitkan.)
+- Developer Space ratchet-codegeist (449e84b3-…) → Settings → «Make public on Marketplace» → butang «Review & publish».
+  Pengawal akhir pandu MENOLAK klik (corak '\bpublish', web-cdcd alat/ruang/akhir.json). Tidak dipintas; akhir.json tidak disunting.
+  Tangkapan: docs/bukti/marketplace-tetapan-ruang.png
+- Banner «Add payment details» (Forge billing) dalam Developer Space: tidak disentuh.
+
+Tiada tiket semakan — fail marketplace-tiket.txt SENGAJA tidak dicipta.
+Langkah seterusnya: pemilik (atau lorong akhir yang dilancar mesin) tekan «Review & publish» pada Developer Space (terbit = tindakan awam
+atas nama pemilik), kemudian sesi wakil: Distribution → List on Marketplace dari docs/marketplace/LISTING.md + listing.json + logo/banner,
+privasi https://linkproof.sasateguh.com/privacy, sokongan https://linkproof.sasateguh.com/support; hantaran penyenaraian = lorong akhir.
+App penyenaraian berasingan daripada app juri (bb68df2b), jadi pautan pasang juri tidak terjejas.
