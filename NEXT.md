@@ -1,7 +1,11 @@
 # NEXT — Linkproof
 
-**Langkah seterusnya:** **N8u** bila `k-bd6f96f7` membawa URL youtu.be baharu (README EN + BM, `site/kit.config.json video`, SUBMISSION,
-`hantar.json youtube[]`, deploy laman). Kemudian J6b + J7b (Isn 21 Dis 12:00 MYT) → J5p → J8 → J4s.
+**Langkah seterusnya:** **N11** — perenggan «Isn't this a site checker?» dalam `docs/SUBMISSION.md` + README EN/BM (tiada nama
+projek lain; angka Impact pihak ketiga hanya dengan sumber primer), `legasi semak` rc 0, ujian + sabotaj. Kemudian **N8u** bila
+`k-bd6f96f7` membawa URL youtu.be baharu → J7b (Isn 21 Dis 12:00 MYT) → J5p → J8 → J4s.
+
+J6b ✅ (19 Dis, D76): juri rumah pusingan 2 `docs/juri/banding-2.md` = 39/50 GAGAL (Rulebook 46, Struck 44, Claim Check 42, Ship Check 25);
+Devpost menolak pengambil automatik (403), halaman dibaca melalui pengambil Exa. Tindakan = N11 + N8u/J8.
 
 N10 ✅ (19 Dis, D75): «5 links on 1 work item» (blok jamak ICU dalam locales, `Intl.PluralRules`) + notis «Load sample» bertukar ke
 «added and checked» bila semakan terakhir menjawab; sabotaj 4/4 MERAH, e2e pratonton 26/26; production 2.2.0 / development 4.4.0
