@@ -39,6 +39,13 @@ failing check a reason and a fix, and turns the failures into sub-tasks you conf
 
 <p align="center"><img src="docs/readme/panel-robots.png" width="420" alt="Linkproof panel on a work item: share card and seven checks, robots.txt blocks the preview bots"> <img src="docs/readme/panel-dark.png" width="300" alt="Linkproof panel in the dark theme: social feed card, every check passed"></p>
 
+**Isn't this a site checker?** A site checker audits a whole site for search. Linkproof answers one question for one launch: will
+this link look right when people share it, and will its clicks land in the right report? It reads robots.txt separately for each
+preview bot with the RFC 9309 longest-match rules, checks that the card image loads with a type, size and dimensions a preview can
+show, and checks the UTM keys against the campaign on the work item. The answer stays on the work item: a failing link can hold
+the launch transition through the workflow validator, each failure becomes a fix task that sends you back to re-check, and agents
+get the same check through the `check_link` MCP tool.
+
 ## Features
 
 | Check | What it catches |

@@ -42,6 +42,14 @@ dengan keputusan terakhirnya.
 
 <p align="center"><img src="docs/readme/panel-robots.png" width="420" alt="Panel Linkproof pada work item: kad pratonton dan tujuh semakan, robots.txt menyekat bot pratonton"> <img src="docs/readme/panel-dark.png" width="300" alt="Panel Linkproof dalam tema gelap: kad suapan sosial, semua semakan lulus"></p>
 
+**Bukankah ini penyemak laman?** Penyemak laman mengaudit seluruh laman untuk carian. Linkproof menjawab satu soalan untuk satu
+pelancaran: adakah pautan ini kelihatan betul bila orang berkongsinya, dan adakah kliknya masuk ke laporan yang betul? Ia membaca
+robots.txt secara berasingan untuk setiap bot pratonton dengan peraturan padanan terpanjang RFC 9309, menyemak bahawa imej kad
+dimuat dengan jenis, saiz dan dimensi yang boleh dipaparkan pratonton, dan menyemak kunci UTM terhadap kempen pada work item.
+Jawapannya kekal pada work item: pautan yang gagal boleh menahan peralihan pelancaran melalui pengesah aliran kerja, setiap
+kegagalan menjadi tugasan pembaikan yang membawa anda kembali untuk menyemak semula, dan ejen mendapat semakan yang sama melalui
+alat MCP `check_link`.
+
 ## Ciri
 
 | Semakan | Apa yang ditangkap |

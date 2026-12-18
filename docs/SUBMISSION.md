@@ -46,6 +46,13 @@ link ready to share?*, and the same check exposed to other agents as the `check_
 
 On 19 live public pages we own, Linkproof flagged 10 with a failing check (10 × Search indexing, 3 × robots.txt and preview bots, 2 × Preview image); each page was answered in at most 2.1 s (median 0.5 s, limit 10.0 s).
 
+**Isn't this a site checker?** A site checker audits a whole site for search. Linkproof answers one question for one launch: will
+this link look right when people share it, and will its clicks land in the right report? It reads robots.txt separately for each
+preview bot with the RFC 9309 longest-match rules, checks that the card image loads with a type, size and dimensions a preview can
+show, and checks the UTM keys against the campaign on the work item. The answer stays on the work item: a failing link can hold
+the launch transition through the workflow validator, each failure becomes a fix task that sends you back to re-check, and agents
+get the same check through the `check_link` MCP tool.
+
 ## How we built it
 
 - `engine/` is plain TypeScript with no Forge import and an injected HTTP fetcher. The same engine runs in the Forge resolver, in
