@@ -47,6 +47,7 @@
   "panel.sample.intro": "Baru di sini? Muatkan lima pautan contoh, satu bagi setiap masalah yang Linkproof temui. Buang semuanya sekali gus bila selesai.",
   "panel.sample.load": "Muatkan contoh",
   "panel.sample.loaded": "{added} pautan contoh ditambah dan sedang disemak.",
+  "panel.sample.checked": "{added} pautan contoh ditambah dan sudah disemak. Buka satu baris untuk melihat sebab lulus atau gagal.",
   "panel.sample.remove": "Buang contoh",
   "panel.sample.confirmTitle": "Buang contoh dari work item ini?",
   "panel.sample.what.links": "{count} pautan contoh dan {results} hasil tersimpan",

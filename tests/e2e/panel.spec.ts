@@ -97,6 +97,9 @@ test("sample: Load gives five results, own URL beside them, Remove takes away ex
   await expect(page.locator(".lp-link")).toHaveCount(5);
   await expect(page.locator(".lp-head__count")).toHaveText("5 of 5 links checked", { timeout: 20_000 });
   await expect(page.locator(".lp-link[data-verdict]")).toHaveCount(5);
+  await expect(page.locator(".lp-sample .lp-notice")).toHaveText(
+    "5 sample links added and checked. Open a row to see why it passed or failed.",
+  );
   await expect(link(page, "good")).toHaveAttribute("data-verdict", "pass");
   const own = page.getByLabel("Try your own URL");
   await own.fill("https://linkproof.sasateguh.com/demo/good");

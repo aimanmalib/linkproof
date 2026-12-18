@@ -36,3 +36,20 @@ export async function runLimited<T>(items: T[], limit: number, work: (item: T) =
   };
   await Promise.all(Array.from({ length: Math.max(1, Math.min(limit, queue.length)) }, lane));
 }
+
+/**
+ * The notice under «Load sample»: «being checked now» while a sample link is still waiting for its first answer (queued or in
+ * flight), then «added and checked». A link counts as answered once it has a result, an error, or is no longer on the work item.
+ * Worked out from the panel state each render, so it cannot outlive the checks (N10).
+ */
+export function sampleNotice(
+  t: (key: string, params?: Record<string, string | number>) => string,
+  loaded: { added: number; urls: string[] },
+  links: { url: string; result?: unknown }[],
+  checking: ReadonlySet<string>,
+  errors: Record<string, string>,
+): string {
+  const byUrl = new Map(links.map((l) => [l.url, l]));
+  const waiting = loaded.urls.some((u) => checking.has(u) || (byUrl.has(u) && !byUrl.get(u)!.result && !errors[u]));
+  return t(waiting ? "panel.sample.loaded" : "panel.sample.checked", { added: loaded.added });
+}

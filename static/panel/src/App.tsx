@@ -12,7 +12,7 @@ import type { CardStyle } from "./components/PreviewCards";
 import { Sample } from "./components/Sample";
 import { Settings } from "./components/Settings";
 import { errorText, useT } from "./i18n";
-import { runLimited } from "./model";
+import { runLimited, sampleNotice } from "./model";
 
 export function App() {
   const t = useT();
@@ -29,6 +29,7 @@ export function App() {
   const [statusNote, setStatusNote] = useState<string>();
   const [samplePlan, setSamplePlan] = useState<SamplePlan>();
   const [sampleMsg, setSampleMsg] = useState<{ notice?: string; error?: string }>({});
+  const [sampleLoaded, setSampleLoaded] = useState<{ added: number; urls: string[] }>();
   const viewRef = useRef(view);
   viewRef.current = view;
 
@@ -129,19 +130,22 @@ export function App() {
   const loadSample = async () => {
     setBusy(true);
     setSampleMsg({});
+    setSampleLoaded(undefined);
     const a = await call("loadSample", {});
     setBusy(false);
     if (isFail(a)) return setSampleMsg({ error: errorText(t, a) });
     setView(a);
     setPlan(undefined);
     setOpen(a.links.find((l) => !l.result)?.url);
-    setSampleMsg({ notice: t("panel.sample.loaded", { added: a.added }) });
-    await checkMany(a.links.filter((l) => !l.result).map((l) => l.url));
+    const fresh = a.links.filter((l) => !l.result).map((l) => l.url);
+    setSampleLoaded({ added: a.added, urls: fresh });
+    await checkMany(fresh);
   };
 
   const previewRemoveSample = async () => {
     setBusy(true);
     setSampleMsg({});
+    setSampleLoaded(undefined);
     const a = await call("previewRemoveSample", {});
     setBusy(false);
     if (isFail(a)) return setSampleMsg({ error: errorText(t, a) });
@@ -164,6 +168,7 @@ export function App() {
   if (fatal) return <p className="lp-error" role="alert">{fatal}</p>;
   if (!view) return <p className="lp-muted" role="status">{t("panel.loading")}</p>;
   const anyChecking = checking.size > 0;
+  const sampleText = sampleMsg.notice ?? (sampleLoaded && sampleNotice(t, sampleLoaded, view.links, checking, linkErrors));
   const full = view.links.length >= appConfig.maxLinksPerItem.value;
   return (
     <div className="lp-panel">
@@ -180,7 +185,7 @@ export function App() {
           ))}
         </ul>
       )}
-      <Sample loaded={view.sample} plan={samplePlan} busy={busy || anyChecking} notice={sampleMsg.notice} error={sampleMsg.error}
+      <Sample loaded={view.sample} plan={samplePlan} busy={busy || anyChecking} notice={sampleText} error={sampleMsg.error}
         onLoad={() => void loadSample()} onPreviewRemove={() => void previewRemoveSample()} onConfirmRemove={() => void removeSample()}
         onCancel={() => setSamplePlan(undefined)} />
       {!full && <AddLink onAdd={add} disabled={busy} label={t(view.sample ? "panel.add.labelTry" : "panel.add.label")} />}
