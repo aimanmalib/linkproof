@@ -1,9 +1,11 @@
 # NEXT — Linkproof
 
-**Langkah seterusnya:** **N10** (PELAN): dua teks app yang syot N8 dedahkan — «5 links on 1 work items» (jamak) di halaman projek dan
-«5 sample links added. They are being checked now.» yang kekal selepas semakan siap; ujian regresi MERAH atas kod lama, deploy development +
-production minor. Kemudian **N8u** bila `k-bd6f96f7` membawa URL youtu.be baharu (README EN + BM, `site/kit.config.json video`, SUBMISSION,
+**Langkah seterusnya:** **N8u** bila `k-bd6f96f7` membawa URL youtu.be baharu (README EN + BM, `site/kit.config.json video`, SUBMISSION,
 `hantar.json youtube[]`, deploy laman). Kemudian J6b + J7b (Isn 21 Dis 12:00 MYT) → J5p → J8 → J4s.
+
+N10 ✅ (19 Dis, D75): «5 links on 1 work item» (blok jamak ICU dalam locales, `Intl.PluralRules`) + notis «Load sample» bertukar ke
+«added and checked» bila semakan terakhir menjawab; sabotaj 4/4 MERAH, e2e pratonton 26/26; production 2.2.0 / development 4.4.0
+Up-to-date (`docs/bukti/n10/forge.txt`). Undur = `scripts/forge-undur.sh production` (→ `c959132`).
 
 N8 ✅ (18 Dis, D74): filem akhir 144.7 s (sha `5b124f52`, −16.5 LUFS, V3–V5 lulus); babak gagal / sahkan / halaman projek = tangkapan
 production (`docs/bukti/n8/`), babak baharu MCP (`check_link` dari klien MCP, logo klien dipotong); butir muat naik `k-bd6f96f7` dikemas.

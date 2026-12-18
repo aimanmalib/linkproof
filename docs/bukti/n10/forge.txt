@@ -1,0 +1,6 @@
+N10 deploy 2026-12-18T23:11:22Z komit 3187087
+development 4.4.0 · production 2.2.0 (minor; tiada --terima-major); undur: development a960c81, production c959132
+│ Installation ID                      │ Environment │ Installed in │ Connected to                       │ Version │ Status     │
+│ 0262fb33-9efd-433a-917d-749c22ff8391 │ production  │ Site         │ one-atlas-asus.atlassian.net: Jira │ 2       │ Up-to-date │
+│ a47e58e8-fd09-46c3-98b0-a90247677270 │ development │ Site         │ one-atlas-asus.atlassian.net: Jira │ 4       │ Up-to-date │
+│ c49f5362-2106-4776-b609-13b4fd6c188b │ production  │ Site         │ sasateguh-dev.atlassian.net: Jira  │ 2       │ Up-to-date │
