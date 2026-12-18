@@ -1,8 +1,14 @@
 # NEXT — Linkproof
 
-**Langkah seterusnya:** ikut jadual: **J6b** (juri rumah pusingan 2, Isn 21 Dis) dan **J7b** (Isn 21 Dis 12:00 MYT: pilih bonus ikut
-`docs/SUBMISSION.md` «Bonus prize», isi video/pautan pasang, `legasi semak` bila ciptaan `hk-2026-codegeist-2026-linkproof` didaftar).
-J5p di pintu awam (tag `v1.0.0`, nota dalaman, pautan video kepala README). J3b bila `k-81a4c941` ditutup (Jum 18 Dis). J4s dalam deploy laman SELEPAS suis Sel 22 Dis 04:00 MYT.
+**Langkah seterusnya:** **N8a** (PELAN, pindaan pra-hantar #8657): `video/SHOTS.md` + SATU butir wakil senarai syot
+(`--syarat fail_wujud:~/hackathon/entri/2026-codegeist-2026/bukti/linkproof-syot-akhir/catatan.txt`, sasaran Sab 19 Dis 20:00 MYT); pakai
+tangkapan sebenar yang sudah ada (`docs/bukti/r2/wakil-validator.png` mesej pengesah, `docs/bukti/rovo/soalan-*.png` jawapan Rovo,
+`docs/bukti/h1/` panel dalam krom Jira); draf render papan cerita PASTE §8.2. Kemudian N8 → J6b + J7b (Isn 21 Dis 12:00 MYT) → J5p → J8 → J4s.
+
+N9 ✅ (18 Dis, D71): bukti 13 Dis dijejak (avatar dikabur); About + 10 topik repo (`docs/bukti/n9/gh-meta.json`, repo PRIVATE); pautan video
+kepala README EN + BM; `scripts/uji-bash32.sh` (`bash:3.2`, workflow `.github/workflows/bash32.yml` + `gerbang-ujian.sh`) membaiki
+`approve[@]: unbound variable` dalam skrip Forge; `legasi semak` rc 0 (ciptaan didaftar 13 Dis); butir wakil MCP luar **`k-49166f27`**
+(Ahd 20 Dis 12:00 MYT); SUBMISSION «Bonus prize» = tangga Marketplace → MCP + write-up MCP sandaran.
 
 D70 ✅ (16 Dis): slaid terakhir dek = «What's next» (ganti «Who it is for»), dek 12 slaid sha `8287e78e…`, `semak_hantar` GAGAL 0;
 langkah slaid = butir `docs/SUBMISSION.md` «## What's next» (ubah satu = ubah dua, ujian merah). J4s menyalin `docs/deck.pdf` terkini.
@@ -61,12 +67,11 @@ Butir wakil terbuka (bukan sekatan):
 - J2: `k-104f2813` Sharing ✅ → `k-b5b88b2e` pasang `sasateguh-dev` + H1 + lima demo dua tapak (Rab 16 Dis) →
   isi `docs/TEST-RESULTS.md` · `k-55766e58` RT-P8 borang penyenaraian (Jum 18 Dis; perlukan `k-46c4e602` entri kembar).
 - Lain: `k-81a4c941` syot video J3b (Jum 18 Dis) · `k-fdf4ed9d` panel P0 (Ahd 13 Dis) · `k-76db7cd1` halaman projek (Isn 14 Dis) · `k-bd6f96f7` YouTube (Sel 15 Dis) ·
-  `k-06dbbe15` Rovo (Jum 18 Dis).
+  `k-06dbbe15` Rovo (Jum 18 Dis) · `k-49166f27` MCP luar (Ahd 20 Dis, N9).
 
 Keadaan lain:
-- **RT-P6 legasi:** status entri masih `minat` (belum `masuk`) → ulang dalam setiap potongan J; `legasi semak` teks awam
-  menunggu ciptaan `hk-2026-codegeist-2026-linkproof` didaftar.
-- `semak_hantar` baki: `youtube[]` (`k-bd6f96f7`); README ⚠ P10 (pautan video kepala, J5p).
+- **RT-P6 legasi:** status entri `masuk`; ciptaan `hk-2026-codegeist-2026-linkproof` didaftar (status `dilepaskan`), `legasi semak` rc 0 (N9).
+- `semak_hantar` baki: `youtube[]` (`k-bd6f96f7`); pautan video kepala README ✅ N9 (URL ditukar N8).
 - Undur: J5 = revert komit J5 (D63); J4 = revert komit J4 (D62); J3 = revert komit J3 (D59); Forge dev `scripts/forge-undur.sh development` (→ tag `forge-development-sebelum`; R2 = buang modul D57); production `scripts/forge-undur.sh production` (→ `f7b9061`, D58); laman
   `site/deploy/deploy.sh --rollback` (→ v0.2.2).
 - Pemantau cron `LINKPROOF-PANTAU`; semakan selepas suis = kerja barisan **#7297**.
