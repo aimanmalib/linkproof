@@ -1,0 +1,19 @@
+# Shell scripts under bash 3.2 (the bash macOS ships): scripts/uji-bash32.sh in the official bash:3.2 image.
+# Also run by scripts/gerbang-ujian.sh on Depot CI when docker is available.
+name: bash-3.2
+on:
+  push:
+    paths: ["**.sh", ".github/workflows/bash32.yml", "config/forge-apps.json", "manifest.yml"]
+  pull_request:
+    paths: ["**.sh", ".github/workflows/bash32.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bash-3-2:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: scripts under bash 3.2
+        run: docker run --rm -v "$PWD:/w" -w /w bash:3.2 bash scripts/uji-bash32.sh

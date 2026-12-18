@@ -28,7 +28,7 @@ trap 'rm -rf "$tmp"' EXIT
 git archive HEAD | tar -x -C "$tmp"
 ln -s "$repo/node_modules" "$tmp/node_modules"
 cd "$tmp"
-sed -i "s|^  id: ${judges}\$|  id: ${listing}|" manifest.yml
+sed "s|^  id: ${judges}\$|  id: ${listing}|" manifest.yml > manifest.yml.baru && mv manifest.yml.baru manifest.yml  # no sed -i: BSD sed differs
 [ "$(grep -c "^  id: ${listing}\$" manifest.yml)" = 1 ] || { echo "forge-salinan: app.id swap failed" >&2; exit 1; }
 npm run --silent bina
 node scripts/semak-manifest.mjs
@@ -36,7 +36,7 @@ if [ "$mode" = "--kering" ]; then
   echo "forge-salinan: dry run ok; would deploy $(git -C "$repo" rev-parse --short HEAD) as ${listing} to $env"
   exit 0
 fi
-npx forge deploy -e "$env" --non-interactive "${approve[@]}"
+npx forge deploy -e "$env" --non-interactive ${approve[@]+"${approve[@]}"}
 
 head=$(git -C "$repo" rev-parse HEAD)
 if prev=$(git -C "$repo" rev-parse -q --verify "refs/tags/forge-salinan-$env-semasa^{commit}") && [ "$prev" != "$head" ]; then

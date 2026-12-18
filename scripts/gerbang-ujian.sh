@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Full test gate (Depot CI runs this; on the shared host run single tests instead).
-#   root:  npm ci · tsc --noEmit · vitest · i18n · bina + semak-manifest (offline) · forge lint (only with Forge credentials, D10)
+#   root:  npm ci · tsc --noEmit · vitest · i18n · bina + semak-manifest (offline) · scripts under bash 3.2 (docker) · forge lint (only with Forge credentials, D10)
 #   site/: npm ci · npm test · npm run build · Playwright WebKit + Chromium e2e
 #   root:  panel e2e on the local preview (Playwright WebKit iPhone 13 + Chromium; same Playwright version as site/)
 set -euo pipefail
@@ -14,6 +14,11 @@ step "root: vitest";       npx vitest run
 step "root: i18n";         node scripts/semak-i18n.mjs locales
 step "root: bina";         npm run --silent bina
 step "root: manifest";     node scripts/semak-manifest.mjs
+if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+  step "root: bash 3.2";   docker run --rm -v "$PWD:/w" -w /w bash:3.2 bash scripts/uji-bash32.sh
+else
+  step "root: bash 3.2 skipped (no docker here; .github/workflows/bash32.yml runs it)"
+fi
 if [ -n "${FORGE_API_TOKEN:-}" ]; then
   step "root: forge lint"; npx forge lint
 else

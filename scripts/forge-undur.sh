@@ -29,7 +29,7 @@ if [ "$dry" = "--kering" ]; then
   echo "forge-undur: dry run ok; would deploy $(git rev-parse --short HEAD) to $env"
   exit 0
 fi
-npx forge deploy -e "$env" --non-interactive "${approve[@]}"
+npx forge deploy -e "$env" --non-interactive ${approve[@]+"${approve[@]}"}
 git -C "$repo" tag -f "forge-$env-semasa" "$target" >/dev/null
 echo "forge-undur: $env rolled back to $(git rev-parse --short HEAD)"
 if [ ${#approve[@]} -gt 0 ]; then

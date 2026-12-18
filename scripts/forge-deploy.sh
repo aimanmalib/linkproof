@@ -16,7 +16,7 @@ export FORGE_DISABLE_ANALYTICS=1
 
 npm run --silent bina
 node scripts/semak-manifest.mjs
-npx forge deploy -e "$env" --non-interactive "${approve[@]}"
+npx forge deploy -e "$env" --non-interactive ${approve[@]+"${approve[@]}"}
 
 head=$(git rev-parse HEAD)
 if prev=$(git rev-parse -q --verify "refs/tags/forge-$env-semasa^{commit}") && [ "$prev" != "$head" ]; then
