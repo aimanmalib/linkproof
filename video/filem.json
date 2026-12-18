@@ -1,6 +1,6 @@
 {
  "_nota": "Film values (kaedah v2): length, start of each voice line (s), caption limits, {{key}} texts. Scene starts in index.tmpl follow these starts. After a change: python3 -P -E ~/hackathon/pakej video bina ~/linkproof --semak-sahaja",
- "tempoh": 135.3,
+ "tempoh": 144.7,
  "sari": {
   "maks_perkataan": 7,
   "tanpa": [
@@ -45,24 +45,28 @@
    "mula": 76.2
   },
   {
-   "id": "ringkasan",
+   "id": "mcp",
    "mula": 86.2
   },
   {
+   "id": "ringkasan",
+   "mula": 95.6
+  },
+  {
    "id": "ukur",
-   "mula": 95.2
+   "mula": 104.6
   },
   {
    "id": "forge",
-   "mula": 103.2
+   "mula": 112.6
   },
   {
    "id": "had",
-   "mula": 115.2
+   "mula": 124.6
   },
   {
    "id": "tutup",
-   "mula": 128.6
+   "mula": 138.0
   }
  ],
  "teks": {
@@ -102,6 +106,8 @@
   "had_1": "Never runs the page's scripts: it reads the HTML the server sends",
   "had_2": "Cannot clear a chat app's cached card",
   "had_3": "Refuses IP addresses and internal hosts",
-  "t_pasang": "Try it: install the app, open a work item, press Load sample"
+  "t_pasang": "Try it: install the app, open a work item, press Load sample",
+  "t_mcp": "check_link over MCP",
+  "s_mcp": "Any MCP client gets the same verdict, reason and fix. Read-only."
  }
 }

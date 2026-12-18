@@ -1,10 +1,12 @@
 # NEXT — Linkproof
 
-**Langkah seterusnya:** **N8** (PELAN): syot `01`–`04` SUDAH di `~/hackathon/entri/2026-codegeist-2026/bukti/linkproof-syot-akhir/`
-(`k-9f0f3d7b` ditutup) dan bukti MCP `k-49166f27` ada — salin ke `video/assets/j-*.png` ikut `video/SHOTS.md` «After the captures arrive»,
-babak MCP, render semula (`bash video/render-jauh.sh`), butir wakil muat naik video baharu + kemas `k-bd6f96f7`. Syot `05`/`06` (ganti
-babak DEV tahan + ringkasan) = butir **`k-66754a52`** (`…/linkproof-syot-akhir-2/`, Sab 19 Dis 20:00 MYT). Kemudian J6b + J7b (Isn 21 Dis
-12:00 MYT) → J5p → J8 → J4s.
+**Langkah seterusnya:** **N10** (PELAN): dua teks app yang syot N8 dedahkan — «5 links on 1 work items» (jamak) di halaman projek dan
+«5 sample links added. They are being checked now.» yang kekal selepas semakan siap; ujian regresi MERAH atas kod lama, deploy development +
+production minor. Kemudian **N8u** bila `k-bd6f96f7` membawa URL youtu.be baharu (README EN + BM, `site/kit.config.json video`, SUBMISSION,
+`hantar.json youtube[]`, deploy laman). Kemudian J6b + J7b (Isn 21 Dis 12:00 MYT) → J5p → J8 → J4s.
+
+N8 ✅ (18 Dis, D74): filem akhir 144.7 s (sha `5b124f52`, −16.5 LUFS, V3–V5 lulus); babak gagal / sahkan / halaman projek = tangkapan
+production (`docs/bukti/n8/`), babak baharu MCP (`check_link` dari klien MCP, logo klien dipotong); butir muat naik `k-bd6f96f7` dikemas.
 
 N8a ✅ (18 Dis, D72 + D73): filem 135.3 s (sha `74f538c5`, −16.5 LUFS), susunan §8.2; lima babak = tangkapan Jira sebenar dipotong
 `video/potong.py`; babak tahan tanpa blok mesej bertindih kapsyen, avatar dikabur (`wajah`/`kabur`, ujian); babak ukur 10/19 + had jujur.
@@ -70,8 +72,8 @@ playwright.hidup.config.ts`); `meta-awam` rc 0; bukti `docs/bukti/w2h/`.
 Butir wakil terbuka (bukan sekatan):
 - J2: `k-104f2813` Sharing ✅ → `k-b5b88b2e` pasang `sasateguh-dev` + H1 + lima demo dua tapak (Rab 16 Dis) →
   isi `docs/TEST-RESULTS.md` · `k-55766e58` RT-P8 borang penyenaraian (Jum 18 Dis; perlukan `k-46c4e602` entri kembar).
-- Lain: `k-9f0f3d7b` syot video akhir N8a (Sab 19 Dis) · `k-fdf4ed9d` panel P0 (Ahd 13 Dis) · `k-76db7cd1` halaman projek (Isn 14 Dis) · `k-bd6f96f7` YouTube (Sel 15 Dis) ·
-  `k-06dbbe15` Rovo (Jum 18 Dis) · `k-49166f27` MCP luar (Ahd 20 Dis, N9).
+- Lain: `k-fdf4ed9d` panel P0 (Ahd 13 Dis) · `k-76db7cd1` halaman projek (Isn 14 Dis) · `k-bd6f96f7` YouTube (Sel 15 Dis) ·
+  `k-06dbbe15` Rovo (Jum 18 Dis) · `k-49166f27` MCP luar ✅ 18 Dis (bukti `docs/bukti/n8/catatan-mcp.txt`).
 
 Keadaan lain:
 - **RT-P6 legasi:** status entri `masuk`; ciptaan `hk-2026-codegeist-2026-linkproof` didaftar (status `dilepaskan`), `legasi semak` rc 0 (N9).

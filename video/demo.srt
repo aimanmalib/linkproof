@@ -171,81 +171,97 @@ gives the fix,
 and it only reads.
 
 44
-00:01:26,150 --> 00:01:28,500
-The project page shows every campaign link
+00:01:26,150 --> 00:01:28,020
+The same check is an MCP tool.
 
 45
-00:01:28,510 --> 00:01:30,580
-in the project with its last result,
+00:01:28,030 --> 00:01:31,310
+Any MCP client can call check_link and
 
 46
-00:01:30,590 --> 00:01:31,960
-so the team can see what is
+00:01:31,320 --> 00:01:32,280
+get the verdict,
 
 47
-00:01:31,970 --> 00:01:33,410
-not ready to launch.
+00:01:32,290 --> 00:01:34,690
+the reason and the fix.
 
 48
-00:01:35,150 --> 00:01:36,880
-We ran the same engine on nineteen
+00:01:35,550 --> 00:01:37,900
+The project page shows every campaign link
 
 49
-00:01:36,890 --> 00:01:38,540
-live public pages of our own.
+00:01:37,910 --> 00:01:39,980
+in the project with its last result,
 
 50
-00:01:38,550 --> 00:01:39,680
-Ten of them failed at least one
+00:01:39,990 --> 00:01:41,360
+so the team can see what is
 
 51
-00:01:39,690 --> 00:01:40,650
-check.
+00:01:41,370 --> 00:01:42,810
+not ready to launch.
 
 52
-00:01:43,150 --> 00:01:44,580
-Built on Forge: Custom UI,
+00:01:44,550 --> 00:01:46,280
+We ran the same engine on nineteen
 
 53
-00:01:44,590 --> 00:01:47,220
-app storage, a workflow validator and a
+00:01:46,290 --> 00:01:47,940
+live public pages of our own.
 
 54
-00:01:47,230 --> 00:01:48,500
-Rovo agent.
+00:01:47,950 --> 00:01:49,080
+Ten of them failed at least one
 
 55
-00:01:48,510 --> 00:01:49,500
-Only https links are fetched,
+00:01:49,090 --> 00:01:50,050
+check.
 
 56
-00:01:49,510 --> 00:01:51,740
-internal hosts are refused,
+00:01:52,550 --> 00:01:53,980
+Built on Forge: Custom UI,
 
 57
-00:01:51,750 --> 00:01:53,610
-and nothing on the page is run.
+00:01:53,990 --> 00:01:56,620
+app storage, a workflow validator and a
 
 58
-00:01:55,150 --> 00:01:57,220
-Its limits: it reads the HTML the
+00:01:56,630 --> 00:01:57,900
+Rovo agent.
 
 59
-00:01:57,230 --> 00:02:00,000
-server sends and never runs page scripts,
+00:01:57,910 --> 00:01:58,900
+Only https links are fetched,
 
 60
-00:02:00,010 --> 00:02:01,670
-and a chat app can keep an
+00:01:58,910 --> 00:02:01,140
+internal hosts are refused,
 
 61
-00:02:01,680 --> 00:02:02,880
-old card in its cache.
+00:02:01,150 --> 00:02:03,010
+and nothing on the page is run.
 
 62
-00:02:02,890 --> 00:02:03,780
-To try it,
+00:02:04,550 --> 00:02:06,620
+Its limits: it reads the HTML the
 
 63
-00:02:03,790 --> 00:02:07,050
+00:02:06,630 --> 00:02:09,400
+server sends and never runs page scripts,
+
+64
+00:02:09,410 --> 00:02:11,070
+and a chat app can keep an
+
+65
+00:02:11,080 --> 00:02:12,280
+old card in its cache.
+
+66
+00:02:12,290 --> 00:02:13,180
+To try it,
+
+67
+00:02:13,190 --> 00:02:16,450
 install the app and press Load sample.

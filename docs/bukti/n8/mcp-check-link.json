@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "url": "https://linkproof.sasateguh.com/demo/robots-blocked",
+  "checkedUrl": "https://linkproof.sasateguh.com/demo/robots-blocked",
+  "finalUrl": "https://linkproof.sasateguh.com/demo/robots-blocked",
+  "verdict": "fail",
+  "verdictLabel": "Fail",
+  "complete": true,
+  "redirects": 0,
+  "preview": {
+    "host": "linkproof.sasateguh.com",
+    "title": "Winter Flight: kites built for the monsoon wind",
+    "description": "Twelve kites, one long weekend on the beach at Teluk Marrow. Order by 20 December and they arrive before the wind turns.",
+    "image": "https://linkproof.sasateguh.com/demo/assets/winter-flight.png",
+    "siteName": "Marrowby Kites",
+    "card": "summary_large_image"
+  },
+  "checks": [
+    {
+      "id": "og-text",
+      "name": "Preview title and description",
+      "verdict": "pass",
+      "reason": "Title and description are set."
+    },
+    {
+      "id": "og-image",
+      "name": "Preview image",
+      "verdict": "pass",
+      "reason": "Image 1200 × 630, 61475 bytes."
+    },
+    {
+      "id": "twitter-card",
+      "name": "Card type",
+      "verdict": "pass",
+      "reason": "Card type summary_large_image."
+    },
+    {
+      "id": "robots-preview",
+      "name": "robots.txt and preview bots",
+      "verdict": "fail",
+      "reason": "robots.txt blocks 7 preview bot(s) from this page.",
+      "fix": "Remove or narrow \"Disallow: /demo/robots-blocked\" for those bots."
+    },
+    {
+      "id": "noindex",
+      "name": "Search indexing",
+      "verdict": "pass",
+      "reason": "Search engines may index the page."
+    },
+    {
+      "id": "http-status",
+      "name": "Page status and redirects",
+      "verdict": "pass",
+      "reason": "The page answered 200."
+    },
+    {
+      "id": "utm",
+      "name": "UTM tags",
+      "verdict": "fail",
+      "reason": "utm_source is missing.",
+      "fix": "Add utm_source to the link."
+    }
+  ],
+  "counts": {
+    "pass": 5,
+    "warn": 0,
+    "fail": 2
+  }
+}

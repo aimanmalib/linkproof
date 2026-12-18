@@ -1,6 +1,6 @@
-# Video shots (final cut, N8a)
+# Video shots (final cut, N8)
 
-The film follows the storyboard in the pre-submission review (120 to 170 s; this cut is 135.3 s, `video/filem.json`). Every
+The film follows the storyboard in the pre-submission review (120 to 170 s; this cut is 144.7 s, `video/filem.json`). Every
 product picture is either a real capture inside Jira on the build site `one-atlas-asus.atlassian.net` (`j-*.png`, cropped from
 `docs/bukti/` by `python3 video/potong.py`, boxes in `video/potong.json`) or the real panel on the preview harness running the real
 engine against the live demo pages (`p-*.png`, `video/tangkap.py`). Scenes without a product picture are type only: no diagrams of
@@ -13,20 +13,21 @@ the product.
 | buka | 0–5.6 | A shared campaign link whose card is empty | drawn | — |
 | masalah | 5.6–14.0 | The three mistakes found after sharing | drawn | — |
 | panel | 14.0–28.0 | Empty panel, then the campaign work item in Jira after **Load sample**: «Fix before launch», 5 of 5 links checked, share card | `p-kosong.png` → `j-panel.png` | harness → `h1/one-atlas-asus-prod-1-load-sample.png` (production) |
-| gambar | 28.0–35.0 | `/demo/no-image` expanded: no preview image | `p-no-image.png` | harness; **wanted: shot 1** |
-| robots | 35.0–47.8 | `/demo/robots-blocked` expanded: robots.txt blocks 7 preview bots | `p-robots-blocked.png` | harness; **wanted: shot 2** |
-| utm | 47.8–55.4 | `/demo/bad-utm` expanded: `utm_sorce` | `p-bad-utm.png` | harness; **wanted: shot 3** |
-| fix | 55.4–66.0 | **Create fix tasks** confirm list, then «Created DESIGN-8, DESIGN-9, DESIGN-10, DESIGN-11.» | `p-fix.png` → `j-fix.png` | harness → `h1/one-atlas-asus-fix-1-dicipta.png`; **wanted: shot 4** for the confirm list |
-| tahan | 66.0–76.0 | The move to Launch refused; Jira's «Transition failed» flag with the validator message | `j-tahan.png` (avatar blurred, `kabur` in `potong.json`), `j-tahan-flag.png` | `r2/wakil-validator.png` (butir `k-d2ddc2ac`, DEV app on DESIGN-2); **wanted: shot 5** |
+| gambar | 28.0–35.0 | `/demo/no-image` expanded: no preview image | `j-no-image.png` | `n8/01-no-image.png` (production, butir `k-9f0f3d7b`) |
+| robots | 35.0–47.8 | `/demo/robots-blocked` expanded: robots.txt blocks 7 preview bots | `j-robots-blocked.png` | `n8/02-robots-blocked.png` (production) |
+| utm | 47.8–55.4 | `/demo/bad-utm` expanded: `utm_sorce` | `j-bad-utm.png` | `n8/03-bad-utm.png` (production) |
+| fix | 55.4–66.0 | **Create fix tasks** confirm list, then «Created DESIGN-8, DESIGN-9, DESIGN-10, DESIGN-11.» | `j-fix-confirm.png` → `j-fix.png` | `n8/04-fix-confirm.png` (production) → `h1/one-atlas-asus-fix-1-dicipta.png` |
+| tahan | 66.0–76.0 | The move to Launch refused; Jira's «Transition failed» flag with the validator message | `j-tahan.png` (avatar blurred, `kabur` in `potong.json`), `j-tahan-flag.png` | `r2/wakil-validator.png` (butir `k-d2ddc2ac`, DEV app on DESIGN-2); shot 5 skipped: the production MOBL workflow has no Linkproof validator (`n8/catatan-05-06.txt`) |
 | rovo | 76.0–86.0 | The Linkproof agent in Rovo answering «is this link ready to share?» | `j-rovo.png` | `rovo/soalan-1.png` (butir `k-06dbbe15`) |
-| ringkasan | 86.0–95.0 | Project page: campaign links in the project, Failing 4 | `j-ringkasan.png` | `rovo/soalan-1.png` (Dev tab); **wanted: shot 6** |
-| ukur | 95.0–103.0 | 10 of 19 live public pages of our own failed a check | type | `docs/TEST-RESULTS.md` «Real pages» |
-| forge | 103.0–115.0 | Forge modules and guards | type | `manifest.yml` |
-| had | 115.0–128.4 | Limits, and how to try it | type | README «Limits», `docs/JUDGES.md` |
-| tutup | 128.4–135.3 | Name, line, address | type | — |
+| mcp | 86.0–95.4 | An MCP client calls `check_link` on the production app: verdict, reason, fix | `j-mcp.png` (client header and logo cropped out) | `n8/mcp-check-link.png` (butir `k-49166f27`) |
+| ringkasan | 95.4–104.4 | Project page: campaign links in MOBL, Failing 4 | `j-ringkasan.png` | `n8/06-ringkasan.png` (production, butir `k-66754a52`) |
+| ukur | 104.4–112.4 | 10 of 19 live public pages of our own failed a check | type | `docs/TEST-RESULTS.md` «Real pages» |
+| forge | 112.4–124.4 | Forge modules and guards | type | `manifest.yml` |
+| had | 124.4–137.8 | Limits, and how to try it | type | README «Limits», `docs/JUDGES.md` |
+| tutup | 137.8–144.7 | Name, line, address | type | — |
 
-The MCP client calling `check_link` (storyboard step 6) has no capture yet: butir `k-49166f27` (MCP Inspector against the production
-app) brings one; until then the film names `rovo:mcp` in the Forge scene only.
+The harness (`p-kosong.png`) is left only for the empty panel before **Load sample**; every other product picture is a
+production capture. N8: `docs/bukti/n8/` holds the captures and the capturer's notes.
 
 ## Wanted captures (butir wakil, see NEXT.md)
 

@@ -101,6 +101,15 @@ describe("video film (J3)", () => {
     expect(reached).toBeGreaterThan(0);
   });
 
+  it("shows production captures for the failing checks, the confirm list and the MCP call (N8; harness only for the empty panel)", () => {
+    for (const id of ["img-gambar", "img-robots", "img-utm", "img-fix", "img-mcp", "img-ringkasan"]) {
+      expect(tmpl, id).toMatch(new RegExp(`id="${id}" src="assets/j-[a-z-]+\\.png"`));
+    }
+    expect([...tmpl.matchAll(/src="assets\/(p-[a-z-]+)\.png"/g)].map((m) => m[1])).toEqual(["p-kosong"]);
+    const ids = scenes.map((s) => s.id);
+    expect(ids.indexOf("rovo")).toBeLessThan(ids.indexOf("mcp"));
+  });
+
   it("keeps the held-transition text out of the caption band (the flag capture carries the message)", () => {
     const scene = tmpl.slice(tmpl.indexOf('id="s-tahan"'), tmpl.indexOf('id="s-rovo"'));
     expect(scene).not.toMatch(/<p[^>]*>\{\{tahan_mesej\}\}<\/p>/);

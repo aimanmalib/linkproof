@@ -1,0 +1,40 @@
+Linkproof N9 (6) — klien MCP luar ke pelayan MCP app Linkproof PRODUCTION di one-atlas-asus
+Butir k-49166f27 · sesi:tangan-2026-codegeist-2026-202612182118 · Sabtu 19 Dis 2026 MYT (masa di bawah = UTC, Jumaat 18 Dis; MYT = +8 j)
+
+Klien: MCP Inspector 2.19.0 (npx @modelcontextprotocol/inspector@2.19.0, kontena node:22-bookworm-slim berkongsi rangkaian pelayar wakil,
+       dihentikan selepas ujian; rahsia dalam memori kontena sahaja). Transport: Streamable HTTP.
+URL pelayan: https://mcp.atlassian.com/forge/bb68df2b-974f-4c15-90fd-6b73471858ca  (ID pelayan dalam klien: «linkproof-prod»)
+
+(0) PRASYARAT ADMIN — akses MCP app
+  21:31:50Z suis Connect → persetujuan auth.atlassian.com «MCP Inspector is requesting access to Linkproof», tetapi medan Site DIMATIKAN
+            (tiada tapak boleh dipilih, Accept mati).
+  Punca: admin.atlassian.com → one-atlas-asus → Connected apps → «Linkproof» (PRODUCTION, bukan «Linkproof DEV»; appKey 1O74PG7q…,
+         Version «Up to date 2.1.0») → TOOLS «Expose tools to MCP-compatible apps» = «Disabled».
+  21:35:2xZ «Enable tools» → dialog «Enable» → «Enabled». Undur: halaman yang sama → «Disable tools».
+  Muat semula persetujuan → Site «One-atlas-asus | one-atlas-asus.atlassian.net» (satu pilihan, sudah dipilih).
+
+(1) PERSETUJUAN SEPERTI DITULIS (1-persetujuan.png; avatar + e-mel akaun disorok sebelum tangkapan)
+  «MCP Inspector is requesting access to Linkproof» · «Name: MCP Inspector» · «Domains: http://127.0.0.1:6274/oauth/callback»
+  «Site (For Jira, Confluence and other tools)» One-atlas-asus · «Linkproof will have these permissions on your behalf in Atlassian
+  products: Read, Write and Search» · «By accepting, you agree to Atlassian's privacy policy and terms of use for the MCP Server, and the
+  applicable developer's privacy policy and terms of use for Linkproof.» [Cancel] [Accept]
+  21:36:18Z «Accept» → «Authorization complete / Authentication succeeded.»
+  21:36:24Z INITIALIZE OK (726 ms) · notifications/initialized · 21:36:25Z TOOLS/LIST OK (402 ms)
+  Status «Connected», protokol «MCP 2025-03-26», nama pelayan dilapor «integrations-service». (2-tersambung.png)
+
+(2) tools/list — Tools (1): check_link «Check a link (MCP)» — readOnlyHint true, destructiveHint false, idempotentHint true,
+    openWorldHint false; input url (wajib) + campaign. Nama TANPA akhiran «_development» = persekitaran PRODUCTION.
+    Respons JSON penuh: tools-list.json · 3-tools-list.png
+
+(3) tools/call check_link {"url": "https://linkproof.sasateguh.com/demo/robots-blocked"} (campaign kosong)
+    21:38:25Z → OK, 3979 ms (panel Results «4.00 s»). Jawapan penuh: check-link-jawapan.json · 4-check-link.png
+    verdict «fail» (Fail), complete true, redirects 0, finalUrl sama; kad: «Winter Flight: kites built for the monsoon wind» · Marrowby Kites ·
+    summary_large_image, gambar 1200 × 630.
+    counts pass 5 · warn 0 · fail 2:
+      robots.txt and preview bots — fail — «robots.txt blocks 7 preview bot(s) from this page.» fix «Remove or narrow "Disallow: /demo/robots-blocked" for those bots.»
+      UTM tags — fail — «utm_source is missing.» (URL butir tanpa tag UTM; dijangka)
+      lima lain pass (title/description, image, card type, search indexing, status 200).
+
+Kesan kekal: (a) suis TOOLS app Linkproof PRODUCTION di one-atlas-asus kini «Enabled» (undur «Disable tools»); (b) kebenaran OAuth
+«MCP Inspector» untuk Linkproof pada akaun (undur: Atlassian account → Connected apps). Tiada akaun / token baharu dicipta; tiada token
+disimpan (kontena dihentikan, fail token sementara dipadam). Tiada alamat e-mel dan tiada token dalam fail ini.

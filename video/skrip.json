@@ -1,5 +1,5 @@
 {
- "_nota": "Final-cut narration (N8a, PASTE §8.2 order), about 138 s. Every claim traces to docs/JUDGES.md, docs/CHECKS.md, README «Limits», the korpus run, or the shots in video/assets (real in-Jira captures j-*.png from docs/bukti via video/potong.py; p-*.png = real panel on the preview harness, real engine against the live demo pages). sari = on-screen caption, baca = what the voice reads.",
+ "_nota": "Final-cut narration (N8a + N8 MCP scene, PASTE §8.2 order), about 138 s. Every claim traces to docs/JUDGES.md, docs/CHECKS.md, README «Limits», the korpus run, or the shots in video/assets (real in-Jira captures j-*.png from docs/bukti via video/potong.py; p-*.png = real panel on the preview harness, real engine against the live demo pages). sari = on-screen caption, baca = what the voice reads.",
  "baris": [
   {
    "id": "buka",
@@ -39,6 +39,11 @@
   {
    "id": "rovo",
    "sari": "Ask the Linkproof agent in Rovo if a link is ready to share. It answers from the same checks, gives the fix, and it only reads."
+  },
+  {
+   "id": "mcp",
+   "sari": "The same check is an MCP tool. Any MCP client can call check_link and get the verdict, the reason and the fix.",
+   "baca": "The same check is an M C P tool. Any M C P client can call check link, and get the verdict, the reason and the fix."
   },
   {
    "id": "ringkasan",

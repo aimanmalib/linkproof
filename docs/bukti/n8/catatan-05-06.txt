@@ -1,0 +1,26 @@
+Linkproof N8a syot 05–06 — butir k-66754a52, sesi:tangan-2026-codegeist-2026-202612182148
+Tapak: one-atlas-asus.atlassian.net, projek MOBL «Mobile Dev» (software, company-managed), app Linkproof PRODUCTION
+(appId bb68df2b-974f-4c15-90fd-6b73471858ca, env b6c62e6f-5f3c-4b43-9787-8c4ae962b5ea = environmentType PRODUCTION menurut GraphQL
+extensionsByType jira:projectPage; env DEV f5c18f68-… TIDAK dipakai). Tema cerah (html data-color-mode=light).
+Tangkapan: CDP setDeviceMetricsOverride 1536x864 dpr 1.25 (= zum 125 %) → PNG 1920x1080. Bar sisi kiri dikuncupkan («Expand sidebar»).
+Gambar tidak disunting. Foto profil kanan atas disorok dalam DOM (style visibility:hidden pada img avatar) sebelum tangkapan; muat semula = kembali.
+
+05-tahan.png         DILANGKAU — tiada validator Linkproof dalam workflow production MOBL (tidak ditambah, ikut SHOTS.md).
+                     Bukti (2026-12-18T21:52Z, REST dari halaman, kuki sesi): /rest/api/3/workflowscheme/project?projectId=10010 =
+                     «MOBL: Software Simplified Workflow Scheme» (id 10012), defaultWorkflow «Software Simplified Workflow for Project MOBL»,
+                     issueTypeMappings {} (semua jenis isu guna workflow itu). /rest/api/3/workflows/search?expand=values.transitions →
+                     peralihan To Do / In Progress / Done / Architecture Review / Testing / Accepted = validators []; hanya «Create» ada
+                     system:check-permission-validator. MOBL-53 status «To Do», 0 sub-tugas. Tiada peralihan dicuba.
+06-ringkasan.png     2026-12-18T21:55:25Z  Halaman projek MOBL, tab «Linkproof» (aktif, garis bawah biru, TIADA lencana «Dev»; tab
+                     «Linkproof Dev» berasingan tersorok dalam «More 6») di sebelah Summary · Timeline · Backlog · Active sprints · Calendar ·
+                     Reports · List · Forms · Goals · Components · Development (projek scrum: tiada tab «Board»). Panel: «Campaign links in MOBL»,
+                     «Refresh», penapis «All 5 · Failing 4 · Warnings 0 · Not checked 0 · Passing 1», «5 links on 1 work items», baris MOBL-53
+                     «Marketing Campaign Launch» + lencana merah «Fix before launch» dengan lima pautan: /demo/good «Every check passed.»,
+                     /demo/no-image «No og:image; the card will show no picture.», /demo/noindex «The page has <meta name="robots"> with
+                     noindex.», /demo/robots-blocked «robots.txt blocks 7 preview bot(s) from this page.», /demo/bad-utm «"utm_sorce" looks
+                     like a typo of utm_source.» — semua «Checked Dec 19, 2026, 5:25 AM». Tiada e-mel / nama / foto profil kelihatan.
+                     sha256 c9c515feb50bd6c650582bcfc2471111aa952a606b265a1d1139411a9d654352
+
+Dapatan untuk pembina: (a) babak «tahan» tiada syot production — DEV/harness kekal, atau tambah validator Linkproof production ke workflow MOBL
+(tindakan admin; editor workflow «Publish» ditahan pengawal akhir — lihat panduan one-atlas-asus «Workflow validator»); (b) «5 links on 1 work items»
+= tatabahasa jamak salah dalam app (item tunggal); (c) SHOTS.md menyebut «Summary, Board, List» — projek MOBL ialah scrum tanpa tab Board.

@@ -1,0 +1,14 @@
+Linkproof N8a syot video akhir — butir k-9f0f3d7b, sesi:tangan-2026-codegeist-2026-202612182118
+Tapak: one-atlas-asus.atlassian.net, work item MOBL-53 «Marketing Campaign Launch», app Linkproof PRODUCTION
+(iframe panel = bb68df2b-974f-4c15-90fd-6b73471858ca/b6c62e6f…, tiada lencana DEV). Tema cerah (html data-color-mode=light).
+Tangkapan: CDP setDeviceMetricsOverride 1536x864 dpr 1.25 (= zum 125 %) → PNG 1920x1080. Bar sisi kiri dikuncupkan (butang «Expand sidebar» kelihatan).
+Sebelum tangkapan: panel kosong («No links») → «Load sample» ditekan 21:24Z (5 pautan, 4 Fail); panel Quickstart dikecilkan ke pil bawah kanan
+(«Quickstart ×» kekal kelihatan); bahagian «Details» kanan dikuncupkan supaya nama Assignee/Reporter tidak kelihatan. Gambar tidak disunting.
+
+01-no-image.png      2026-12-18T21:27:06Z  Baris /demo/no-image dikembang: kad «Chat» tanpa gambar + senarai semakan; «Preview image  Fail» · «No og:image; the card will show no picture.» · Fix og:image. Kepala baris sebelumnya (/demo/good, «Pass, checked…») terpotong di atas.
+02-robots-blocked.png 2026-12-18T21:27:35Z  Baris /demo/robots-blocked dikembang, ditatal ke senarai semakan (kepala baris di luar skrin; kad bergambar kelihatan): «robots.txt and preview bots  Fail» · «robots.txt blocks 7 preview bot(s) from this page.» · Fix «Disallow: /demo/robots-blocked».
+03-bad-utm.png       2026-12-18T21:28:08Z  Baris /demo/bad-utm dikembang, ditatal ke senarai semakan: «UTM tags  Fail» · «"utm_sorce" looks like a typo of utm_source.» · Fix Rename. Di bawah: mesej lama «5 sample links added. They are being checked now.» (masih dipapar walaupun semakan siap), «Try your own URL», butang «Create fix tasks».
+04-fix-confirm.png   2026-12-18T21:28:38Z  Selepas «Create fix tasks»: kotak «Linkproof will create 4 sub-task(s) under this work item:» + 4 baris «Fix campaign link: …» + butang «Create 4 sub-task(s)» / «Cancel». Butang «Create fix tasks» sendiri DIGANTI kotak ini (tidak kelihatan dalam syot). TIDAK disahkan: «Cancel» ditekan 21:28Z; REST MOBL-53 subtasks = [] (tiada sub-tugas dicipta).
+
+Dapatan untuk pembina: (a) mesej «They are being checked now.» kekal selepas semua 5 semakan siap; (b) SHOTS.md menyebut sub-tugas 13 Dis sudah wujud — MOBL-53 tiada sub-tugas, jadi sahkan akan mencipta 4.
+Sampel dibiarkan dimuat pada MOBL-53 (jalan undur = «Remove sample» dalam panel).

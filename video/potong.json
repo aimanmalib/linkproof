@@ -1,5 +1,5 @@
 {
- "_nota": "N8a: crops of the real in-Jira captures (docs/bukti/) used by the film. Box = [left, top, right, bottom] in source pixels. Crops leave out the product switcher, the account corner and the left sidebar. Run: python3 video/potong.py. Faces: every profile photo in a source is listed in «wajah» (source pixels); a crop that reaches one must cover it with a «kabur» box (Gaussian blur before the crop, same way as D71). tests/video-filem.test.ts.",
+ "_nota": "N8a/N8: crops of the real in-Jira captures (docs/bukti/) used by the film. Box = [left, top, right, bottom] in source pixels. Crops leave out the product switcher, the account corner and the left sidebar. Run: python3 video/potong.py. Faces: every profile photo in a source is listed in «wajah» (source pixels); a crop that reaches one must cover it with a «kabur» box (Gaussian blur before the crop, same way as D71). tests/video-filem.test.ts.",
  "potong": [
   {
    "keluar": "assets/j-panel.png",
@@ -11,6 +11,50 @@
     1075
    ],
    "apa": "production panel on a campaign work item after Load sample"
+  },
+  {
+   "keluar": "assets/j-no-image.png",
+   "sumber": "docs/bukti/n8/01-no-image.png",
+   "kotak": [
+    40,
+    150,
+    920,
+    990
+   ],
+   "apa": "production panel: /demo/no-image row, Preview image Fail (butir k-9f0f3d7b)"
+  },
+  {
+   "keluar": "assets/j-robots-blocked.png",
+   "sumber": "docs/bukti/n8/02-robots-blocked.png",
+   "kotak": [
+    40,
+    128,
+    920,
+    968
+   ],
+   "apa": "production panel: /demo/robots-blocked, robots.txt and preview bots Fail"
+  },
+  {
+   "keluar": "assets/j-bad-utm.png",
+   "sumber": "docs/bukti/n8/03-bad-utm.png",
+   "kotak": [
+    40,
+    180,
+    920,
+    820
+   ],
+   "apa": "production panel: /demo/bad-utm, UTM tags Fail"
+  },
+  {
+   "keluar": "assets/j-fix-confirm.png",
+   "sumber": "docs/bukti/n8/04-fix-confirm.png",
+   "kotak": [
+    44,
+    592,
+    924,
+    962
+   ],
+   "apa": "production panel: Create fix tasks asks to confirm four sub-tasks"
   },
   {
    "keluar": "assets/j-fix.png",
@@ -66,14 +110,25 @@
   },
   {
    "keluar": "assets/j-ringkasan.png",
-   "sumber": "docs/bukti/rovo/soalan-1.png",
+   "sumber": "docs/bukti/n8/06-ringkasan.png",
    "kotak": [
-    330,
-    60,
-    1470,
-    780
+    40,
+    320,
+    1480,
+    970
    ],
-   "apa": "project page: campaign links in the project, failing 4"
+   "apa": "production project page: campaign links in MOBL, failing 4 (butir k-66754a52)"
+  },
+  {
+   "keluar": "assets/j-mcp.png",
+   "sumber": "docs/bukti/n8/mcp-check-link.png",
+   "kotak": [
+    409,
+    92,
+    1402,
+    1016
+   ],
+   "apa": "an MCP client calls check_link on the production app (butir k-49166f27); the client's own header and logo left out"
   }
  ],
  "wajah": {
@@ -83,6 +138,38 @@
     475,
     1212,
     499
+   ]
+  ],
+  "docs/bukti/n8/01-no-image.png": [
+   [
+    1868,
+    18,
+    1902,
+    52
+   ]
+  ],
+  "docs/bukti/n8/02-robots-blocked.png": [
+   [
+    1868,
+    18,
+    1902,
+    52
+   ]
+  ],
+  "docs/bukti/n8/03-bad-utm.png": [
+   [
+    1868,
+    18,
+    1902,
+    52
+   ]
+  ],
+  "docs/bukti/n8/04-fix-confirm.png": [
+   [
+    1868,
+    18,
+    1902,
+    52
    ]
   ]
  }
