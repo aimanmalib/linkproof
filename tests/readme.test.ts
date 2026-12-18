@@ -42,4 +42,15 @@ describe("README (J5)", () => {
     const head = (t: string) => t.slice(0, t.indexOf("<p align=\"center\"><b>"));
     expect(head(read("README.ms.md"))).toBe(head(read("README.md")));
   });
+
+  // N9 (3): the demo video sits in the link row under the title of both READMEs, and both point at the same video (N8 swaps it).
+  it("both READMEs link the same demo video in the head link row", () => {
+    const videos = (t: string) => {
+      const row = t.slice(t.indexOf("<p align=\"center\"><b>"), t.indexOf("</p>", t.indexOf("<p align=\"center\"><b>")));
+      return [...row.matchAll(/href="(https:\/\/(?:youtu\.be\/|www\.youtube\.com\/watch\?v=)[\w-]{11})"/g)].map((m) => m[1]);
+    };
+    const en = videos(read("README.md"));
+    expect(en).toHaveLength(1);
+    expect(videos(read("README.ms.md"))).toEqual(en);
+  });
 });

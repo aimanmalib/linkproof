@@ -163,19 +163,24 @@ launch work item and turns each failure into a task for the same team, before an
 
 One bonus per submission, chosen on Mon 21 Dec 2026 12:00 MYT by this rule:
 
-1. A Marketplace review ticket link exists → **Best Marketplace published app**.
-2. Otherwise, if `rovo:mcp` is live, has been called once from an MCP client and our other entry is not in the MCP bonus →
-   **Best app with Atlassian MCP**.
-3. Otherwise → **Best Agents**.
+1. A Marketplace review ticket link exists (`docs/bukti/marketplace-tiket.txt`) → **Best Marketplace published app**.
+2. Otherwise → **Best app with Atlassian MCP**, with the external MCP client call as evidence.
 
-Text for each (paste the one chosen):
+Only the chosen write-up goes into the form; the other section below is deleted from this file on the day.
 
-- **Best Marketplace published app:** Linkproof was submitted for listing on the Marketplace from the same code as the copy judges
-  install; the review ticket is linked below. It runs on Forge with no paid service and keeps all data on the customer's site.
-- **Best app with Atlassian MCP:** Linkproof exposes its link check as the `check_link` tool through `rovo:mcp`, described in
-  `skill.md`, so any agent can ask whether a link is ready to share and get the same seven checks the Jira panel runs.
-- **Best Agents:** the Rovo agent **Linkproof** checks a link on request (*Is this link ready to share?*) and reports which work
-  items in a project are not ready to launch. It only reads: saving a result stays a button in the panel.
+### Bonus prize write-up: Best Marketplace published app
+
+Linkproof was submitted for listing on the Marketplace from the same code as the copy judges install; the review ticket is linked
+below. It runs on Forge with no paid service and keeps all data on the customer's site.
+
+### Bonus prize write-up: Best app with Atlassian MCP (backup)
+
+Linkproof exposes its link check to any MCP client through the Forge `rovo:mcp` module. The server has one tool, `check_link`: it
+takes one public web address and returns the same seven checks the Jira panel runs (preview title and description, preview image,
+card type, robots.txt and preview bots, search indexing, page status and redirects, UTM tags), each with a fix. The tool only reads: it stores nothing and changes
+nothing in Jira, and calls run with the signed-in user's permissions on the chosen site. How to connect and call it is in
+[`skill.md`](https://github.com/aimanmalib/linkproof/blob/main/skill.md), so an agent outside Jira can ask whether a campaign link
+is ready to share before anyone posts it.
 
 ## Forge experience
 
@@ -211,5 +216,5 @@ Claude Code (code and tests). ElevenLabs (voice-over).
 |---|---|
 | Demo video URL | The public YouTube link once the video is uploaded (`video/demo.mp4`); also set in `site/kit.config.json` `video` |
 | Installation link | The Sharing link of the app judges install (App ID above): the value of `site/kit.config.json` `install` (set 13 Dec 2026) |
-| Bonus prize | The rule above on Mon 21 Dec 2026 12:00 MYT; the Marketplace ticket link goes in `docs/bukti/marketplace-tiket.txt` |
+| Bonus prize | The rule above on Mon 21 Dec 2026 12:00 MYT; the Marketplace ticket link goes in `docs/bukti/marketplace-tiket.txt`; the MCP evidence is the external client call recorded for N9 |
 | Repository | Added to «Try it out» only if the repository is public on submit day |

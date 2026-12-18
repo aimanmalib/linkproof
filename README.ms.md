@@ -5,7 +5,7 @@
 <p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-181818" alt="License: MIT"></a> <img src="https://img.shields.io/badge/Atlassian%20Forge-Jira%20app-181818" alt="Atlassian Forge Jira app"> <img src="https://img.shields.io/badge/Codegeist%202026-Apps%20for%20Business%20Teams-ff2f00" alt="Codegeist 2026: Apps for Business Teams"></p>
 
 <p align="center"><b>Check campaign links on a Jira work item before launch.</b> · <i>Semak pautan kempen pada work item Jira sebelum pelancaran.</i><br>
-<a href="https://linkproof.sasateguh.com"><b>demo hidup</b></a> · <a href="https://linkproof.sasateguh.com/demo/">halaman demo</a> · <a href="docs/JUDGES.md">panduan juri (EN)</a> · <a href="docs/deck.pdf">slaid</a> · <a href="README.md">English</a><br>
+<a href="https://linkproof.sasateguh.com"><b>demo hidup</b></a> · <a href="https://youtu.be/owusNe-I-pk">video demo</a> · <a href="https://linkproof.sasateguh.com/demo/">halaman demo</a> · <a href="docs/JUDGES.md">panduan juri (EN)</a> · <a href="docs/deck.pdf">slaid</a> · <a href="README.md">English</a><br>
 Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 
