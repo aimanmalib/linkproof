@@ -1,4 +1,4 @@
-// N11 (J6b, docs/juri/banding-2.md): the «Isn't this a site checker?» paragraph answers why the check lives on the Jira work item.
+// N11 (J6b, house judge round 2; the comparison notes stay on the host, D81): the «Isn't this a site checker?» paragraph answers why the check lives on the Jira work item.
 // It sits at the end of «What it does» in the submission About, word for word in README.md under «What Linkproof does», and in
 // Malay in README.ms.md under «Apa yang Linkproof buat». It names what only Linkproof does on the work item and no other product.
 import { readFileSync } from "node:fs";

@@ -1,0 +1,14 @@
+JG13 public-gate simulation (hantar.awam_semak.semak_repo on a clone + entry copy; read-only)
+origin: https://github.com/aimanmalib/linkproof.git
+legasi work id (from the real repo path): hk-2026-codegeist-2026-linkproof
+PASS  asal           <tmp>/linkproof
+PASS  keterlihatan   [PRIVATE] PRIVATE
+PASS  gilap_fasa     lulus
+PASS  gilap_readme   lulus
+PASS  about          lulus
+PASS  laman          https://linkproof.sasateguh.com
+PASS  topik          campaign, jira, codegeist-2026, forge-app, link-checker, marketing, open-graph, robots-txt, seo, utm
+PASS  gitleaks       lulus
+PASS  legasi         lulus
+failed: none
+expected open item: visibility PRIVATE (opened by the house gate in its window, not by this script)
