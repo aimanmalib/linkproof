@@ -1,8 +1,11 @@
 # NEXT — Linkproof
 
 **Langkah seterusnya:** **JG11a** (senarai klip `video/clips.json` + `scripts/semak-rakaman.mjs` + butir `wakil:tangkap-skrin`) → JG13 → JG9
-→ JG11b; semak semula D JG3 Cutoff setiap potongan (JG3l, lalai Ahd 20 Dis 22:00 MYT). N8u bila `k-bd6f96f7` membawa URL baharu.
+→ JG11b. N8u bila `k-bd6f96f7` membawa URL baharu.
 Deploy laman `v0.2.4` (bahagian MCP panduan juri, D78) tertangguh sehingga `df -h /` ≥ 20 GB kosong — atau bersama N8u.
+
+JG3l ✅ (19 Dis, D79): `## Eligibility checkboxes` dalam SUBMISSION (Cutoff D120 = setiap repo) + item `teks[]` dalam `hantar.json`;
+`helaian --cetak` ok; sabotaj 3/3 MERAH; `semak_hantar` GAGAL 0.
 
 JG7l ✅ (19 Dis, D78): write-up MCP + peta lima kriteria di hujung About (1270/1500 patah); «Optional: MCP client» dalam JUDGES;
 `tests/submission.test.ts` «JG7l» sabotaj 5/5 MERAH; `semak_hantar` GAGAL 0.
