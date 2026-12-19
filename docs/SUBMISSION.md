@@ -230,6 +230,16 @@ Claude Code (code and tests). ElevenLabs (voice-over).
 - Skill with Forge after the hackathon: A lot
 - Likely to build on Forge again: Likely
 
+## Eligibility checkboxes
+
+The submit step ticks all four. Three sit on the project form and the fourth on the final step before Submit. The entrant is a
+single individual resident in Malaysia, and Malaysia is not on the list of excluded places in the Official Rules.
+
+- [x] I, and, if applicable, all of my teammates, are at least the age of majority where I reside (e.g. 18 in the US).
+- [x] I, and, if applicable, all of my teammates, are from an eligible jurisdiction to compete.
+- [x] I, and, if applicable, all of my teammates, are not employees, representatives nor agents of the Promotion Entities of this hackathon (sponsor, administrator. or any affiliates).
+- [x] I, and all of my team members, have read and agree to be bound by the Official Rules and the Devpost Terms of Service.
+
 ## Filled at submit time
 
 | Field | Value comes from |

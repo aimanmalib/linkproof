@@ -120,6 +120,16 @@ describe("submission text (J7)", () => {
     expect(files.filter((f) => !existsSync(path.join(akar, f)))).toEqual([]);
   });
 
+  it("eligibility: four ticked boxes with the form wording, none unticked (JG3l, Cutoff D120)", () => {
+    const body = field(md, "Eligibility checkboxes");
+    const boxes = body.split("\n").filter((l) => /^- \[.\] /.test(l));
+    expect(boxes.length).toBe(4);
+    expect(boxes.every((l) => l.startsWith("- [x] "))).toBe(true);
+    const need = ["age of majority", "eligible jurisdiction", "not employees, representatives nor agents", "Official Rules and the Devpost Terms of Service"];
+    need.forEach((k, i) => expect(boxes[i]).toContain(k));
+    expect(body.length).toBeLessThanOrEqual(1000);
+  });
+
   it("no placeholders and no long dashes", () => {
     expect(md).not.toMatch(/<<|\bTBD\b|\bTODO\b|\[PEMILIK TULIS\]|lorem/i);
     expect(md).not.toMatch(/[—–]/);
