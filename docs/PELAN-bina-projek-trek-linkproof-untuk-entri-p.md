@@ -99,20 +99,20 @@ Pakej juri penuh: video 90–150 s bersuara, dek, README dan laman demo.
   `hantar.awam --cuba` kini «tunggu» (tetingkap 3 j sebelum tutup), bukan «tiada isyarat».
 - **JG9 ✅ (19 Dis, D82):** korpus awam 600 dicuba / **384 menjawab / 177 (46%) gagal ≥ 1 semakan**; blok TEST-RESULTS «Public pages»;
   ayat dalam About, README EN/BM, JUDGES + `site/data/judges.json` (laman belum dideploy — bersama `v0.2.4`).
-- **JG11b ✅ (19 Dis, D83):** filem berklip **150.0 s, sha256 `f690ec89`** (V3–V5 LULUS, −16.5 LUFS): babak panel / utm / tahan = rakaman
+- **JG11b ✅ (19 Dis, D83):** filem berklip **150.0 s, sha256 `2eb99892`** (V3–V5 LULUS, −16.5 LUFS; semakan penyemak: gambar dekat bendera = kad sahaja, D84): babak panel / utm / tahan = rakaman
   skrin hidup (`docs/bukti/jg11b/rakaman/`, dipotong `node scripts/semak-rakaman.mjs --potong …`), kad JG9 «177 of 384» dalam babak ukur;
   bingkai `docs/bukti/jg11b/film-bingkai.png`. Butir muat naik **`k-bd6f96f7`** dikemas ke sha baharu (slot sedia ada). Seterusnya = N8u bila
   `k-bd6f96f7` membawa URL baharu; deploy laman `v0.2.4` bila `df -h /` ≥ 20 GB; baris bertarikh J7b / J5p / J8 / J4s.
 - **Bonus semasa = Best app with Atlassian MCP** (`docs/bukti/marketplace-tiket.txt` TIADA, diukur 19 Dis; butir `k-03e72014` `pemilik:bayar`
   terbuka; bukti klien MCP luar `k-49166f27` ✅ 18 Dis).
-- **J6b ✅ (19 Dis, D76)** 39/50; **N11 ✅ (D77)**; **N8 ✅** (filem kini JG11b `f690ec89`, D83) menunggu muat naik `k-bd6f96f7` (slot Ahd 20 Dis
+- **J6b ✅ (19 Dis, D76)** 39/50; **N11 ✅ (D77)**; **N8 ✅** (filem kini JG11b `2eb99892`, D83 + D84) menunggu muat naik `k-bd6f96f7` (slot Ahd 20 Dis
   10:00 MYT = JG4 Cutoff); **N10 ✅** production 2.2.0.
 - **Pemilik (tidak menyekat):** billing consent Forge `ratchet-codegeist` = butir Baki KAU `k-03e72014`; diam = MCP. Kelulusan telefon
   Google slot video = butir JG4 Cutoff. Mesin TIDAK menyentuh billing.
 - **LARANGAN** (arahan.md): tiada hantar / Submit / Public / buka repo dari pembina; satu bonus setiap hantaran; tiada muzik berhak cipta /
   tanda dagang pihak ketiga; tiada nama jenama dalam hasil JG9; tiada pembaikan selepas tutup; tiada bayaran oleh mesin; repo kekal PRIVATE.
 - Langkah pertama SETIAP potongan (PRD §0): `date -u`, `python3 ~/kit-pemenang/alat/cari.py giliran ~/linkproof`, baca `NEXT.md`; `df -h /`.
-- Keadaan: production v2 Up-to-date (app 2.2.0, D75), laman v0.2.3, dek 12 slaid (D70), video akhir sha `f690ec89` (D83; draf lama `owusNe-I-pk`
+- Keadaan: production v2 Up-to-date (app 2.2.0, D75), laman v0.2.3, dek 12 slaid (D70), video akhir sha `2eb99892` (D83 + D84; draf lama `owusNe-I-pk`
   Unlisted). Butir wakil terbuka: `k-bd6f96f7` YouTube, `k-55766e58` RT-P8.
 - **Undur:** Forge `scripts/forge-undur.sh development|production`; laman `site/deploy/deploy.sh --rollback`; komit N / JG = revert komit
   itu; JG13 nota dalaman = `git add -f CLAUDE.md NEXT.md docs/juri` + buang tiga baris `.git/info/exclude`; topik repo = `gh api -X PUT
