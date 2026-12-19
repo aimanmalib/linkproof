@@ -1,0 +1,66 @@
+{
+ "_nota": "JG11a: live screen recordings for three scenes of the judge film. scripts/semak-rakaman.mjs writes video/CLIPS.md from this file (film seconds come from video/filem.json, readable text from locales/en.json) and checks a delivered folder with ffprobe. JG11b cuts the clips into their scenes; voice and captions stay. optional = the film keeps its still when the clip is missing.",
+ "laman": "one-atlas-asus.atlassian.net",
+ "saiz": { "lebar": 1920, "tinggi": 1080 },
+ "fps": { "min": 24, "max": 60 },
+ "jumlah": { "min": 20, "max": 60 },
+ "catatan": "catatan.txt",
+ "clips": [
+  {
+   "fail": "r1-load-sample.mp4",
+   "babak": "panel",
+   "ganti": ["p-kosong.png", "j-panel.png"],
+   "saat": { "min": 8, "max": 25 },
+   "pilihan": false,
+   "buka": "Work item MOBL-53 «Marketing Campaign Launch» in the MOBL project, the production Linkproof panel (no «DEV» label). If the panel shows «Remove sample», select it, confirm, and wait until the sample is gone before you start recording.",
+   "langkah": [
+    "Start recording with the pointer visible near the Linkproof panel.",
+    "Select «Load sample». Keep recording while the five rows are checked; do not scroll.",
+    "Stop about two seconds after the work item status and the count below are both on screen."
+   ],
+   "terbaca": [
+    { "kunci": "panel.sample.load" },
+    { "kunci": "status.fail" },
+    { "kunci": "panel.summary.counts", "nilai": { "checked": 5, "total": 5 } }
+   ]
+  },
+  {
+   "fail": "r2-fix-recheck.mp4",
+   "babak": "utm",
+   "ganti": ["j-bad-utm.png"],
+   "saat": { "min": 6, "max": 25 },
+   "pilihan": false,
+   "buka": "The same work item MOBL-53 right after clip 1, with the sample loaded. Expand the /demo/bad-utm row so its UTM finding shows before you start recording. Copy the fixed link below to the clipboard first.",
+   "tampal": "https://linkproof.sasateguh.com/demo/bad-utm?utm_source=newsletter&utm_medium=email&utm_campaign=winter-flight",
+   "langkah": [
+    "Start recording on the expanded /demo/bad-utm row with its «utm_sorce» finding in view.",
+    "Select «Remove» on that row.",
+    "Click the «Campaign link» field, paste the fixed link, and select «Add link». Do not type it by hand.",
+    "Keep recording until the new row shows «Pass» for UTM tags, then stop about two seconds later.",
+    "After stopping, select «Remove» on the new row, so the next «Remove sample» leaves the work item empty."
+   ],
+   "terbaca": [
+    { "kunci": "panel.link.remove" },
+    { "kunci": "panel.add.button" },
+    { "kunci": "check.utm" },
+    { "kunci": "verdict.pass" }
+   ]
+  },
+  {
+   "fail": "r3-held.mp4",
+   "babak": "tahan",
+   "ganti": ["j-tahan.png", "j-tahan-flag.png"],
+   "saat": { "min": 5, "max": 20 },
+   "pilihan": true,
+   "buka": "The work item whose workflow already carries the validator «Linkproof: no failing campaign links» (the one used for butir k-d2ddc2ac, DESIGN project), with the sample loaded and at least one link failing. Do not add the validator to any other workflow: if no workflow carries it, skip this clip and give it the line `r3-held.mp4 | skipped | <reason>` in catatan.txt.",
+   "langkah": [
+    "Start recording with the status button of the work item in view.",
+    "Move the work item to the launch status (the transition that carries the validator).",
+    "Keep recording until Jira's message naming the failing links is fully on screen, then stop about three seconds later. Leave the work item where it is."
+   ],
+   "terbaca": [
+    { "kunci": "validator.blocked", "nilai": { "failing": 4, "total": 5, "links": "linkproof.sasateguh.com/demo/…" } }
+   ]
+  }
+ ]
+}
