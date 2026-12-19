@@ -1,8 +1,12 @@
 # NEXT — Linkproof
 
-**Langkah seterusnya:** **JG11a** (senarai klip `video/clips.json` + `scripts/semak-rakaman.mjs` + butir `wakil:tangkap-skrin`) → JG13 → JG9
-→ JG11b. N8u bila `k-bd6f96f7` membawa URL baharu.
+**Langkah seterusnya:** **JG13** (simulasi pintu awam atas salinan + nota dalaman keluar + isyarat) → JG9 → JG11b (bila
+`~/hackathon/entri/2026-codegeist-2026/bukti/linkproof-rakaman/catatan.txt` wujud — butir `k-a0e8ea05` — atau Isn 21 Dis 18:00 MYT).
+N8u bila `k-bd6f96f7` membawa URL baharu.
 Deploy laman `v0.2.4` (bahagian MCP panduan juri, D78) tertangguh sehingga `df -h /` ≥ 20 GB kosong — atau bersama N8u.
+
+JG11a ✅ (19 Dis, D80): `video/clips.json` → `video/CLIPS.md` (`node scripts/semak-rakaman.mjs --write`); folder rakaman disemak
+`node scripts/semak-rakaman.mjs <folder>`; ujian 11/11, sabotaj 5/5 MERAH; butir wakil `k-a0e8ea05`.
 
 JG3l ✅ (19 Dis, D79): `## Eligibility checkboxes` dalam SUBMISSION (Cutoff D120 = setiap repo) + item `teks[]` dalam `hantar.json`;
 `helaian --cetak` ok; sabotaj 3/3 MERAH; `semak_hantar` GAGAL 0.
