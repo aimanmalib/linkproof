@@ -62,6 +62,17 @@ work item, its links or the stored results.
 
 The first question is also offered as a conversation starter. If Rovo is not on the site, nothing else in this guide changes.
 
+## Optional: MCP client
+
+Not needed for the steps above. Linkproof's MCP server has one read-only tool, `check_link`: it runs the same seven checks as the
+panel on one public web address and stores nothing.
+
+1. A site admin allows MCP access for the app: Atlassian Administration → Apps → Sites → your site → Connected apps.
+2. In an MCP client, add the server `https://mcp.atlassian.com/forge/bb68df2b-974f-4c15-90fd-6b73471858ca` and sign in on the
+   Atlassian consent screen. Calls run with your permissions on the chosen site.
+3. Ask: *Is https://linkproof.sasateguh.com/demo/robots-blocked ready to share?* The client calls `check_link` and the answer is
+   **Fail**: robots.txt blocks the preview bots from that page, with the fix. Nothing in Jira changes.
+
 ## Optional: hold the launch transition
 
 Not needed for the steps above, and it needs a Jira admin. From app version 2.1.0 Linkproof adds a workflow validator,

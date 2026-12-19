@@ -47,6 +47,27 @@ describe("submission text (J7)", () => {
     expect(about).toContain(impact(aggregate(JSON.parse(read(RESULTS)))));
   });
 
+  // JG7l: the form has no write-up field, so the chosen bonus write-up and a criteria map close About. One bonus heading,
+  // equal to the choice in «Bonus prize»; the five official criteria; links that answer without a login while the repo is private.
+  it("About ends with the chosen bonus write-up and the five-criteria map, ≤ 1500 words (JG7l)", () => {
+    const about = md.slice(md.indexOf("<!-- about:start -->"), md.indexOf("<!-- about:end -->"));
+    const bonus = [...about.matchAll(/^## (Best app with Atlassian MCP|Best Marketplace published app)$/gm)].map((m) => m[1]);
+    expect(bonus).toHaveLength(1);
+    expect(field(md, "Bonus prize")).toMatch(new RegExp(`^Chosen: \\*\\*${bonus[0]}\\*\\*\\.`));
+    const mapAt = about.indexOf("\n## For judges: criteria and evidence\n");
+    expect(mapAt).toBeGreaterThan(about.indexOf(`\n## ${bonus[0]}\n`));
+    const map = about.slice(mapAt);
+    const names = [...map.matchAll(/^- \*\*([^*]+):\*\*/gm)].map((m) => m[1]);
+    expect(names).toEqual(["Technological Implementation", "Design", "Potential Impact", "Innovation/Idea", "Presentation"]);
+    const tail = about.slice(about.indexOf(`\n## ${bonus[0]}\n`));
+    const links = [...tail.matchAll(/\]\((https?:[^)\s]+)\)/g)].map((m) => new URL(m[1] ?? "").hostname);
+    expect(links.length).toBeGreaterThan(0);
+    expect(links.filter((h) => h !== "linkproof.sasateguh.com")).toEqual([]);
+    const from = md.indexOf("\n## About the project\n");
+    const words = md.slice(from, md.indexOf("\n## Built with\n", from)).split(/\s+/).filter(Boolean).length;
+    expect(words).toBeLessThanOrEqual(1500);
+  });
+
   it("built with: the PRD tags, ≤ 25", () => {
     const tags = field(md, "Built with").split(",").map((t) => t.trim());
     expect(tags).toEqual(["atlassian-forge", "jira", "rovo", "custom-ui", "typescript", "react"]);

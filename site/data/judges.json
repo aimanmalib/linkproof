@@ -560,6 +560,88 @@
   },
   {
    "t": "h2",
+   "id": "optional-mcp-client",
+   "runs": [
+    {
+     "t": "text",
+     "v": "Optional: MCP client"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "runs": [
+    {
+     "t": "text",
+     "v": "Not needed for the steps above. Linkproof's MCP server has one read-only tool, "
+    },
+    {
+     "t": "code",
+     "v": "check_link"
+    },
+    {
+     "t": "text",
+     "v": ": it runs the same seven checks as the panel on one public web address and stores nothing."
+    }
+   ]
+  },
+  {
+   "t": "ol",
+   "items": [
+    [
+     {
+      "t": "text",
+      "v": "A site admin allows MCP access for the app: Atlassian Administration → Apps → Sites → your site → Connected apps."
+     }
+    ],
+    [
+     {
+      "t": "text",
+      "v": "In an MCP client, add the server "
+     },
+     {
+      "t": "code",
+      "v": "https://mcp.atlassian.com/forge/bb68df2b-974f-4c15-90fd-6b73471858ca"
+     },
+     {
+      "t": "text",
+      "v": " and sign in on the Atlassian consent screen. Calls run with your permissions on the chosen site."
+     }
+    ],
+    [
+     {
+      "t": "text",
+      "v": "Ask: "
+     },
+     {
+      "t": "em",
+      "v": "Is https://linkproof.sasateguh.com/demo/robots-blocked ready to share?"
+     },
+     {
+      "t": "text",
+      "v": " The client calls "
+     },
+     {
+      "t": "code",
+      "v": "check_link"
+     },
+     {
+      "t": "text",
+      "v": " and the answer is "
+     },
+     {
+      "t": "strong",
+      "v": "Fail"
+     },
+     {
+      "t": "text",
+      "v": ": robots.txt blocks the preview bots from that page, with the fix. Nothing in Jira changes."
+     }
+    ]
+   ]
+  },
+  {
+   "t": "h2",
    "id": "optional-hold-the-launch-transition",
    "runs": [
     {

@@ -102,6 +102,26 @@ rules for their own names and the headers. Checking those three is quick; nobody
   way, and Linkproof cannot clear another service's cache.
 - Thresholds such as the 10 s time limit and the 1200 × 630 large image size are defaults, labelled as such, and can be changed.
 - Rovo answers need Rovo on the site. Without it, the panel, project page, fix tasks and validator work the same.
+## Best app with Atlassian MCP
+
+Linkproof exposes its link check to any MCP client through the Forge `rovo:mcp` module. The server has one tool, `check_link`: it
+takes one public web address and returns the same seven checks the Jira panel runs (preview title and description, preview image,
+card type, robots.txt and preview bots, search indexing, page status and redirects, UTM tags), each with a fix. The tool only reads: it stores nothing and changes
+nothing in Jira, and calls run with the signed-in user's permissions on the chosen site. How to connect and call it is in
+the [judge guide](https://linkproof.sasateguh.com/judges#optional-mcp-client), so an agent outside Jira can ask whether a campaign link
+is ready to share before anyone posts it.
+
+## For judges: criteria and evidence
+
+- **Technological Implementation:** seven checks over real HTTP with guards and limits, robots.txt matching per RFC 9309, fix
+  tasks that are never duplicated, a workflow validator, a Rovo agent and an MCP tool; the results to expect are in the
+  [judge guide](https://linkproof.sasateguh.com/judges#numbers-you-should-see).
+- **Design:** the panel in light and dark Jira themes, three card styles and the project page, on the [site](https://linkproof.sasateguh.com/).
+- **Potential Impact:** the measured result on real pages in «What it does»; the same check code runs on the five demo pages
+  in the [site's checker](https://linkproof.sasateguh.com/#check).
+- **Innovation/Idea:** the launch check sits on the work item where the launch is planned, and failures become work in the same
+  project ([steps](https://linkproof.sasateguh.com/judges#steps)).
+- **Presentation:** the demo video on this page and the [judge guide](https://linkproof.sasateguh.com/judges).
 <!-- about:end -->
 
 ## Built with
@@ -168,26 +188,19 @@ launch work item and turns each failure into a task for the same team, before an
 
 ## Bonus prize
 
-One bonus per submission, chosen on Mon 21 Dec 2026 12:00 MYT by this rule:
+Chosen: **Best app with Atlassian MCP**. Write-up: end of About (the form has no write-up field).
+
+The choice follows this rule, applied again on Mon 21 Dec 2026 12:00 MYT:
 
 1. A Marketplace review ticket link exists (`docs/bukti/marketplace-tiket.txt`) → **Best Marketplace published app**.
 2. Otherwise → **Best app with Atlassian MCP**, with the external MCP client call as evidence.
 
-Only the chosen write-up goes into the form; the other section below is deleted from this file on the day.
+A change of choice rewrites the bonus heading at the end of About too. The backup write-up below is not pasted.
 
-### Bonus prize write-up: Best Marketplace published app
+### Bonus prize write-up: Best Marketplace published app (backup)
 
 Linkproof was submitted for listing on the Marketplace from the same code as the copy judges install; the review ticket is linked
 below. It runs on Forge with no paid service and keeps all data on the customer's site.
-
-### Bonus prize write-up: Best app with Atlassian MCP (backup)
-
-Linkproof exposes its link check to any MCP client through the Forge `rovo:mcp` module. The server has one tool, `check_link`: it
-takes one public web address and returns the same seven checks the Jira panel runs (preview title and description, preview image,
-card type, robots.txt and preview bots, search indexing, page status and redirects, UTM tags), each with a fix. The tool only reads: it stores nothing and changes
-nothing in Jira, and calls run with the signed-in user's permissions on the chosen site. How to connect and call it is in
-[`skill.md`](https://github.com/aimanmalib/linkproof/blob/main/skill.md), so an agent outside Jira can ask whether a campaign link
-is ready to share before anyone posts it.
 
 ## Forge experience
 
