@@ -111,7 +111,7 @@ membandingkan hasilnya dengan fail emas dalam `tests/golden/`.
 |---|---|
 | Technological Implementation | Tujuh semakan atas HTTP sebenar dengan pengawal dan had (`engine/`), padanan robots.txt ikut RFC 9309, tugasan pembaikan tanpa pendua, pengesah aliran kerja, ejen Rovo dan alat MCP; ujian di bawah |
 | Design | Panel dalam tema Jira cerah dan gelap, tiga gaya kad, halaman projek |
-| Potential Impact | Halaman sebenar: 10 daripada 19 halaman hidup milik kami gagal satu semakan ([`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md) «Real pages») |
+| Potential Impact | Halaman sebenar: 10 daripada 19 halaman hidup milik kami gagal satu semakan ([`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md) «Real pages»); halaman utama tapak awam popular: 177 daripada 384 gagal satu semakan («Public pages») |
 | Innovation/Idea | Semakan pelancaran duduk pada work item tempat pelancaran dirancang, dan kegagalan menjadi kerja dalam projek yang sama |
 | Presentation | Video demo di halaman hantaran, [slaid](docs/deck.pdf), [`docs/JUDGES.md`](docs/JUDGES.md) |
 

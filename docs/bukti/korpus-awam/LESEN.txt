@@ -1,0 +1,15 @@
+JG9 public list: licence notice, quoted 2026-12-19 11:19 UTC from the publisher's page
+https://blog.majestic.com/development/majestic-million-csv-daily/ (HTTP 200):
+
+  "Today we are releasing Majestic Million CSV FREE on an updating basis, for anyone to download and use under a free
+  creative commons license."
+
+  "Small print: Majestic Million CSV by Majestic 12 is licensed under a Creative Commons Attribution 3.0 Unported License."
+
+Licence text: https://creativecommons.org/licenses/by/3.0/
+Download: https://downloads.majestic.com/majestic_million.csv (one download, 2026-12-19 11:19 UTC;
+Last-Modified: Sat, 19 Dec 2026 06:00:21 GMT; 80 277 692 bytes;
+sha256 68aa867e96682bc6b02d3a3612c31c929f4426dbfd40dcc41a290c54fa5612ef).
+
+Use here: a seeded sample of ranks 1-10000 (docs/bukti/korpus-awam/sample.json). The list itself is not redistributed;
+results keep the rank and a sha256 of each URL only. Attribution: docs/TEST-RESULTS.md «Public pages».

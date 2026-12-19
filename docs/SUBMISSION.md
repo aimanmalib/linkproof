@@ -44,7 +44,7 @@ every link in the project with its last result.
 Optional parts: a workflow validator that can hold the launch transition while a link fails, a Rovo agent that answers *Is this
 link ready to share?*, and the same check exposed to other agents as the `check_link` tool through `rovo:mcp`.
 
-On 19 live public pages we own, Linkproof flagged 10 with a failing check (10 × Search indexing, 3 × robots.txt and preview bots, 2 × Preview image); each page was answered in at most 2.1 s (median 0.5 s, limit 10.0 s).
+On 19 live public pages we own, Linkproof flagged 10 with a failing check (10 × Search indexing, 3 × robots.txt and preview bots, 2 × Preview image); each page was answered in at most 2.1 s (median 0.5 s, limit 10.0 s). On the home pages of 384 popular public sites, Linkproof found at least one failing check on 177 (46%), most often Preview image (173) and Preview title and description (11).
 
 **Isn't this a site checker?** A site checker audits a whole site for search. Linkproof answers one question for one launch: will
 this link look right when people share it, and will its clicks land in the right report? It reads robots.txt separately for each
@@ -117,7 +117,7 @@ is ready to share before anyone posts it.
   tasks that are never duplicated, a workflow validator, a Rovo agent and an MCP tool; the results to expect are in the
   [judge guide](https://linkproof.sasateguh.com/judges#numbers-you-should-see).
 - **Design:** the panel in light and dark Jira themes, three card styles and the project page, on the [site](https://linkproof.sasateguh.com/).
-- **Potential Impact:** the measured result on real pages in «What it does»; the same check code runs on the five demo pages
+- **Potential Impact:** the measured results in «What it does» (pages we own, and home pages of popular public sites); the same check code runs on the five demo pages
   in the [site's checker](https://linkproof.sasateguh.com/#check).
 - **Innovation/Idea:** the launch check sits on the work item where the launch is planned, and failures become work in the same
   project ([steps](https://linkproof.sasateguh.com/judges#steps)).

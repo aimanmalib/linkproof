@@ -25,7 +25,8 @@ its status on the work item and to create fix sub-tasks only when you confirm) a
    go back to it.
 6. Paste any public `https` link in **Try your own URL** and click **Add link**. For example `https://linkproof.sasateguh.com/` (not a demo
    page): **UTM tags** fails (the link has no tags) and **Page status and redirects** passes; the other checks report what the page serves at
-   that moment. The same engine on 19 real pages, with this one: `docs/TEST-RESULTS.md` «Real pages».
+   that moment. The same engine on 19 real pages, with this one: `docs/TEST-RESULTS.md` «Real pages». And on home pages of
+   popular public sites («Public pages»): On the home pages of 384 popular public sites, Linkproof found at least one failing check on 177 (46%), most often Preview image (173) and Preview title and description (11).
 7. Click **Remove sample** and confirm once. See [Remove](#remove) for what goes.
 
 ## Numbers you should see

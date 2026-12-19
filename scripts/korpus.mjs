@@ -11,6 +11,7 @@ import { build } from "esbuild";
 import { lookup } from "node:dns/promises";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { applyPublic, listDomains, median, PUBLIC_RESULTS, renderPublic, runPool, SAMPLE, sampleRanks, sha256, checkPublic } from "./korpus-awam.mjs";
 
 const root = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 const json = (p) => JSON.parse(readFileSync(root(p), "utf8"));
@@ -38,12 +39,6 @@ export function slim(r) {
     results: r.results.map((x) => ({ id: x.id, verdict: x.verdict, reason: x.reason })),
   };
 }
-
-const median = (xs) => {
-  const s = [...xs].sort((a, b) => a - b);
-  const m = s.length >> 1;
-  return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2);
-};
 
 export function aggregate(data) {
   const checks = json("config/checks.json");
@@ -139,7 +134,7 @@ export const nodeFetcher = (fetchImpl = fetch) => async ({ url, headers, signal 
 };
 export const nodeResolver = async (host) => (await lookup(host, { all: true })).map((a) => a.address);
 
-async function engine() {
+export async function engine() {
   const r = await build({ absWorkingDir: root("."), entryPoints: ["engine/index.ts"], bundle: true, write: false, platform: "neutral", format: "esm", logLevel: "warning" });
   return import(`data:text/javascript;base64,${Buffer.from(r.outputFiles[0].text).toString("base64")}`);
 }
@@ -156,8 +151,41 @@ async function run() {
   writeFileSync(root(RESULTS), JSON.stringify(data, null, 2) + "\n");
 }
 
+/** JG9 public list: both blocks of TEST-RESULTS come from this one command. */
+export const renderPublicBlock = () => renderPublic(json(PUBLIC_RESULTS), json(SAMPLE), json("locales/en.json"));
+
+function drawSample(csvPath) {
+  const csv = readFileSync(csvPath, "utf8");
+  const sample = json(SAMPLE);
+  const domains = listDomains(csv, sample.maxRank);
+  sample.csvSha256 = sha256(csv);
+  sample.ranks = sampleRanks(sample.seed, sample.n, sample.maxRank).filter((r) => domains.has(r));
+  writeFileSync(root(SAMPLE), JSON.stringify(sample, null, 2) + "\n");
+}
+
+async function runPublic(csvPath) {
+  const csv = readFileSync(csvPath, "utf8");
+  const sample = json(SAMPLE);
+  if (sha256(csv) !== sample.csvSha256) throw new Error("list CSV is not the snapshot sample.json was drawn from");
+  const domains = listDomains(csv, sample.maxRank);
+  let prev = { pages: [] };
+  try { prev = json(PUBLIC_RESULTS); } catch { /* first run */ }
+  const done = new Set(prev.pages.map((p) => p.rank));
+  const todo = sample.ranks.filter((r) => !done.has(r)).map((r) => [r, domains.get(r)]);
+  const e = await engine();
+  const base = { fetcher: nodeFetcher(), resolve: nodeResolver, cfg: e.defaultConfig };
+  const rows = await runPool(todo, sample.concurrency, (rank, domain) => checkPublic(rank, domain, e, base), (p) =>
+    process.stderr.write(`${String(p.rank).padStart(5)} ${p.answered ? p.verdict : p.skipped ?? p.error ?? "no answer"}\n`));
+  const pages = [...prev.pages, ...rows].sort((a, b) => a.rank - b.rank);
+  const data = { ranAt: prev.ranAt ?? new Date().toISOString(), runtime: `node ${process.version}`, csvSha256: sample.csvSha256, pages };
+  writeFileSync(root(PUBLIC_RESULTS), JSON.stringify(data, null, 1) + "\n");
+}
+
+const arg = (flag) => process.argv[process.argv.indexOf(flag) + 1];
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  if (process.argv.includes("--sample")) drawSample(arg("--sample"));
+  if (process.argv.includes("--run-awam")) await runPublic(arg("--run-awam"));
   if (process.argv.includes("--run")) await run();
-  if (process.argv.includes("--write")) writeFileSync(root(DOC), apply(readFileSync(root(DOC), "utf8")));
-  else if (!process.argv.includes("--run")) process.stdout.write(render() + "\n");
+  if (process.argv.includes("--write")) writeFileSync(root(DOC), applyPublic(apply(readFileSync(root(DOC), "utf8")), renderPublicBlock()));
+  else if (!["--run", "--sample", "--run-awam"].some((f) => process.argv.includes(f))) process.stdout.write(render() + "\n\n" + renderPublicBlock() + "\n");
 }

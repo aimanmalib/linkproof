@@ -19,3 +19,5 @@ export function render(data?: unknown): string;
 export function apply(doc: string, block?: string): string;
 export function nodeFetcher(fetchImpl?: typeof fetch): import("../engine").Fetcher;
 export function nodeResolver(host: string): Promise<string[]>;
+export function engine(): Promise<typeof import("../engine")>;
+export function renderPublicBlock(): string;
