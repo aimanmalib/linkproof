@@ -1,11 +1,13 @@
 // JG11a: the recording plan (video/clips.json → video/CLIPS.md) and the folder check of scripts/semak-rakaman.mjs.
 // ffprobe is passed in, so this runs without ffmpeg.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { defaultConfig } from "../engine/config";
 import { checkUtm } from "../engine/utm";
-import { clipsMd, folderProblems, planProblems, sceneWindows, type FolderIo, type Plan, type Probe } from "../scripts/semak-rakaman.mjs";
+import {
+  clipsMd, cutArgs, cutLength, cutProblems, cutSize, folderProblems, planProblems, sceneWindows, type FolderIo, type Plan, type Probe,
+} from "../scripts/semak-rakaman.mjs";
 
 const read = (p: string) => readFileSync(fileURLToPath(new URL(`../${p}`, import.meta.url)), "utf8");
 const plan: Plan = JSON.parse(read("video/clips.json"));
@@ -118,5 +120,64 @@ describe("delivered folder check", () => {
     const two = clips.slice(0, 2);
     expect(problems(folder({ files: [...two, plan.catatan], notes: clips.map((f) => `${f} | t | x`).join("\n") })).join()).toMatch(/r3-held\.mp4 has a line but no file/);
     expect(problems(folder({ files: clips })).join()).toMatch(/catatan\.txt: missing/);
+  });
+});
+
+describe("cuts into the film (JG11b)", () => {
+  const tmpl = read("video/index.tmpl");
+  const cuts = plan.clips.flatMap((c) => c.potong ?? []);
+  const clone = (): Plan => JSON.parse(JSON.stringify(plan));
+
+  it("places every cut as a root-level <video> at its scene, as long as the cut, with the stills it replaces gone", () => {
+    expect(cutProblems(plan, tmpl)).toEqual([]);
+    expect(plan.clips.filter((c) => c.potong?.length).length).toBeGreaterThanOrEqual(2);
+    for (const c of plan.clips.filter((x) => !x.pilihan)) expect(c.potong?.length, c.fail).toBeGreaterThan(0);
+  });
+
+  it("ships each cut in video/assets (cut from the tracked recordings in docs/bukti/jg11b/rakaman)", () => {
+    for (const p of cuts) {
+      const f = fileURLToPath(new URL(`../video/${p.keluar}`, import.meta.url));
+      expect(existsSync(f) && statSync(f).size > 10_000, p.keluar).toBe(true);
+    }
+    for (const c of plan.clips) expect(existsSync(fileURLToPath(new URL(`../docs/bukti/jg11b/rakaman/${c.fail}`, import.meta.url))), c.fail).toBe(true);
+  });
+
+  it("sizes and times a cut: held frames + kept parts, even pixel sizes", () => {
+    const p = { keluar: "assets/x.mp4", kotak: [20, 100, 1180, 1040] as [number, number, number, number], lebar: 1060, tahan_mula: 1.2, bahagian: [[0, 4], [7.7, 8.8]] as [number, number][], tahan_akhir: 0.5 };
+    expect(cutLength(p)).toBe(6.8);
+    expect(cutSize(p)).toEqual([1060, 858]);
+    const a = cutArgs("in.mp4", "out.mp4", p);
+    const g = a[a.indexOf("-filter_complex") + 1]!;
+    expect(g).toContain("trim=start=0:end=4");
+    expect(g).toContain("trim=start=7.7:end=8.8");
+    expect(g).toContain("concat=n=2:v=1:a=0");
+    expect(g).toContain("crop=1160:940:20:100");
+    expect(g).toContain("scale=1060:858");
+    expect(g).toContain("start_duration=1.2");
+    expect(g).toContain("stop_duration=0.5");
+    expect(a).toContain("-an");
+    expect(a[a.indexOf("-t") + 1]).toBe("6.8");
+  });
+
+  it("flags a cut whose <video> runs long, starts late, sits inside a scene, or whose still is still shown", () => {
+    const r1 = plan.clips[0]!.potong![0]!;
+    const long = tmpl.replace(/(id="v-r1"[^>]*data-duration=")[0-9.]+/, "$1" + (cutLength(r1) + 1));
+    expect(cutProblems(plan, long).join("\n")).toMatch(/lasts .* the cut/);
+    const late = tmpl.replace(/(id="v-r1"[^>]*data-start=")[0-9.]+/, "$1" + "20");
+    expect(cutProblems(plan, late).join("\n")).toMatch(/starts at 20 s/);
+    const v = tmpl.match(/ *<video id="v-r1"[^\n]*\n/)![0];
+    const inside = tmpl.replace(v, "").replace('<div class="side n"><div class="t">{{t_panel}}', v + '<div class="side n"><div class="t">{{t_panel}}');
+    expect(cutProblems(plan, inside).join("\n")).toMatch(/not inside one/);
+    const still = tmpl.replace("{{t_panel}}</div>", '{{t_panel}}</div><img src="assets/p-kosong.png" alt="" />');
+    expect(cutProblems(plan, still).join("\n")).toMatch(/still shows p-kosong\.png/);
+  });
+
+  it("flags a box outside the recording and parts out of order", () => {
+    const bad = clone();
+    bad.clips[1]!.potong![0]!.kotak = [0, 0, 2000, 1080];
+    bad.clips[1]!.potong![0]!.bahagian = [[5, 6], [4, 7]];
+    const out = cutProblems(bad, tmpl).join("\n");
+    expect(out).toMatch(/box outside the recording/);
+    expect(out).toMatch(/part 4–7 s out of order/);
   });
 });

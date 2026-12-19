@@ -1,5 +1,5 @@
 {
- "_nota": "JG11a: live screen recordings for three scenes of the judge film. scripts/semak-rakaman.mjs writes video/CLIPS.md from this file (film seconds come from video/filem.json, readable text from locales/en.json) and checks a delivered folder with ffprobe. JG11b cuts the clips into their scenes; voice and captions stay. optional = the film keeps its still when the clip is missing.",
+ "_nota": "JG11a: live screen recordings for three scenes of the judge film. scripts/semak-rakaman.mjs writes video/CLIPS.md from this file (film seconds come from video/filem.json, readable text from locales/en.json) and checks a delivered folder with ffprobe. JG11b cuts the clips into their scenes (potong: kotak = [left, top, right, bottom] in recording pixels, bahagian = kept seconds of the recording, tahan_mula / tahan_akhir = first / last frame held, mula = seconds into the scene; node scripts/semak-rakaman.mjs --potong docs/bukti/jg11b/rakaman); only idle pointer stretches are cut; voice and captions stay. optional = the film keeps its still when the clip is missing.",
  "laman": "one-atlas-asus.atlassian.net",
  "saiz": { "lebar": 1920, "tinggi": 1080 },
  "fps": { "min": 24, "max": 60 },
@@ -11,6 +11,9 @@
    "babak": "panel",
    "ganti": ["p-kosong.png", "j-panel.png"],
    "saat": { "min": 8, "max": 25 },
+   "potong": [
+    { "keluar": "assets/r1-load-sample.mp4", "kotak": [20, 250, 1180, 1040], "lebar": 1060, "bahagian": [[0, 11.6]], "tahan_akhir": 2.4 }
+   ],
    "pilihan": false,
    "buka": "Work item MOBL-53 «Marketing Campaign Launch» in the MOBL project, the production Linkproof panel (no «DEV» label). If the panel shows «Remove sample», select it, confirm, and wait until the sample is gone before you start recording.",
    "langkah": [
@@ -29,6 +32,9 @@
    "babak": "utm",
    "ganti": ["j-bad-utm.png"],
    "saat": { "min": 6, "max": 25 },
+   "potong": [
+    { "keluar": "assets/r2-fix-recheck.mp4", "kotak": [20, 100, 1180, 1040], "lebar": 1060, "tahan_mula": 1.2, "bahagian": [[0, 4.0], [7.7, 8.8], [10.2, 19.8]] }
+   ],
    "pilihan": false,
    "buka": "The same work item MOBL-53 right after clip 1, with the sample loaded. Expand the /demo/bad-utm row so its UTM finding shows before you start recording. Copy the fixed link below to the clipboard first.",
    "tampal": "https://linkproof.sasateguh.com/demo/bad-utm?utm_source=newsletter&utm_medium=email&utm_campaign=winter-flight",
@@ -51,6 +57,10 @@
    "babak": "tahan",
    "ganti": ["j-tahan.png", "j-tahan-flag.png"],
    "saat": { "min": 5, "max": 20 },
+   "potong": [
+    { "keluar": "assets/r3-held.mp4", "kotak": [20, 100, 1540, 1040], "lebar": 1060, "bahagian": [[0.5, 1.6], [3.4, 13.4]] },
+    { "keluar": "assets/r3-held-flag.mp4", "kotak": [52, 804, 568, 1028], "lebar": 720, "bahagian": [[9.3, 13.4]], "mula": 7.0 }
+   ],
    "pilihan": true,
    "buka": "The work item whose workflow already carries the validator «Linkproof: no failing campaign links» (the one used for butir k-d2ddc2ac, DESIGN project), with the sample loaded and at least one link failing. Do not add the validator to any other workflow: if no workflow carries it, skip this clip and give it the line `r3-held.mp4 | skipped | <reason>` in catatan.txt.",
    "langkah": [

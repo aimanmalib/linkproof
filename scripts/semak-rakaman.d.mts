@@ -9,6 +9,17 @@ export interface Clip {
   tampal?: string;
   langkah: string[];
   terbaca: { kunci: string; nilai?: Record<string, string | number> }[];
+  potong?: Cut[];
+}
+/** JG11b: one cut of a recording into video/assets. */
+export interface Cut {
+  keluar: string;
+  kotak: [number, number, number, number];
+  lebar: number;
+  bahagian: [number, number][];
+  tahan_mula?: number;
+  tahan_akhir?: number;
+  mula?: number;
 }
 export interface Plan {
   laman: string;
@@ -33,3 +44,11 @@ export function clipsMd(plan: Plan, filem: Filem, locales: Record<string, string
 export function rate(r: string | undefined): number;
 export function folderProblems(plan: Plan, io: FolderIo): { problems: string[]; found: string[] };
 export function ffprobe(file: string): Probe;
+export function cutLength(p: Cut): number;
+export function cutSize(p: Cut): [number, number];
+export function cutArgs(src: string, out: string, p: Cut, fps?: number): string[];
+export function filmLayers(tmpl: string): {
+  scenes: Record<string, { start: number; end: number; at: number }>;
+  videos: { id: string; src: string; start: number; duration: number; at: number }[];
+};
+export function cutProblems(plan: Plan, tmpl: string): string[];

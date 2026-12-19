@@ -39,7 +39,8 @@ describe("video film (J3)", () => {
   it("puts the product panel on screen by V7's limit and keeps the V9 order with the held transition", () => {
     const panel = scenes.find((s) => s.id === "panel")!;
     expect(panel.start).toBeLessThanOrEqual(V7_PRODUCT_BY_S);
-    expect(tmpl).toContain('id="panel-a" src="assets/p-kosong.png"');
+    // JG11b: the live recording of Load sample on production starts with the panel scene
+    expect(tmpl).toMatch(new RegExp(`<video id="v-r1" class="clip rec" src="assets/r1-load-sample.mp4" data-start="${panel.start}"`));
     expect(scenes.map((s) => s.id)).toEqual(film.suara.map((s: { id: string }) => s.id));
     const ids = scenes.map((s) => s.id);
     expect(ids.indexOf("fix")).toBeLessThan(ids.indexOf("tahan"));
@@ -59,6 +60,31 @@ describe("video film (J3)", () => {
     const srt = srtFromHtml(html);
     expect(srt.split("\n\n").filter(Boolean).length).toBe((html.match(/class="clip cap"/g) ?? []).length);
     expect(readFileSync("video/demo.srt", "utf8")).toBe(srt);
+  });
+
+  it("keeps the film inside PRD V1 (Linkproof 90–150 s) after the recordings lengthened two scenes (JG11b)", () => {
+    expect(film.tempoh).toBeGreaterThanOrEqual(90);
+    expect(film.tempoh).toBeLessThanOrEqual(150);
+  });
+
+  it("shows the JG9 public-pages numbers from the TEST-RESULTS block, naming no site or list (JG11b card)", () => {
+    const tr = readFileSync("docs/TEST-RESULTS.md", "utf8");
+    const block = tr.slice(tr.indexOf("<!-- korpus-awam:start"), tr.indexOf("<!-- korpus-awam:end"));
+    const head = block.match(/\*\*(\d+) \((\d+)%\) with at least one failing check\*\*/);
+    const answered = block.match(/answered \*\*(\d+)\*\*/);
+    expect(head && answered, "TEST-RESULTS Public pages block").toBeTruthy();
+    expect(film.teks.awam_angka).toBe(`${head![1]} of ${answered![1]}`);
+    const rows = [...block.matchAll(/^\| ([^|]+?) \| (\d+) \| (\d+) \| (\d+) \|$/gm)]
+      .filter((m) => !m[1]!.startsWith("UTM"))
+      .map((m) => ({ check: m[1]!, fail: Number(m[4]) }))
+      .sort((a, b) => b.fail - a.fail);
+    expect([film.teks.awam_1, film.teks.awam_2, film.teks.awam_3]).toEqual(rows.slice(0, 3).map((r) => `${r.fail} × ${r.check}`));
+    const median = block.match(/median ([0-9.]+) s/);
+    expect(film.teks.awam_4).toBe(`median ${median![1]} s per page`);
+    const card = ["awam_angka", "awam_t", "awam_1", "awam_2", "awam_3", "awam_4", "awam_sumber"].map((k) => film.teks[k]).join(" ");
+    expect(card).not.toMatch(/majestic|\.com|\.net|\.org|:\/\//i);
+    const scene = tmpl.slice(tmpl.indexOf('id="s-ukur"'), tmpl.indexOf('id="s-forge"'));
+    for (const k of ["awam_angka", "awam_t", "awam_1", "awam_2", "awam_3", "awam_4", "awam_sumber"]) expect(scene, k).toContain(`{{${k}}}`);
   });
 
   it("states the real-page numbers the korpus run measured (README sentence, kept fresh by tests/readme.test.ts)", () => {
@@ -98,22 +124,24 @@ describe("video film (J3)", () => {
         expect((c.kabur ?? []).some((k) => covers(k, f)), `${c.keluar} shows a face at ${f}`).toBe(true);
       }
     }
-    expect(reached).toBeGreaterThan(0);
+    // JG11b replaced the one crop that reached a face (j-tahan) with a recording whose photos were hidden before capture
+    expect(Object.keys(cfg.wajah).length).toBeGreaterThan(0);
+    expect(reached).toBeGreaterThanOrEqual(0);
   });
 
-  it("shows production captures for the failing checks, the confirm list and the MCP call (N8; harness only for the empty panel)", () => {
-    for (const id of ["img-gambar", "img-robots", "img-utm", "img-fix", "img-mcp", "img-ringkasan"]) {
+  it("shows production captures for the failing checks, the confirm list and the MCP call, and no harness shot (N8, JG11b)", () => {
+    for (const id of ["img-gambar", "img-robots", "img-fix", "img-mcp", "img-ringkasan"]) {
       expect(tmpl, id).toMatch(new RegExp(`id="${id}" src="assets/j-[a-z-]+\\.png"`));
     }
-    expect([...tmpl.matchAll(/src="assets\/(p-[a-z-]+)\.png"/g)].map((m) => m[1])).toEqual(["p-kosong"]);
+    expect([...tmpl.matchAll(/src="assets\/(p-[a-z-]+)\.png"/g)].map((m) => m[1])).toEqual([]);
     const ids = scenes.map((s) => s.id);
     expect(ids.indexOf("rovo")).toBeLessThan(ids.indexOf("mcp"));
   });
 
-  it("keeps the held-transition text out of the caption band (the flag capture carries the message)", () => {
+  it("keeps the held-transition text out of the caption band (the recorded flag carries the message)", () => {
     const scene = tmpl.slice(tmpl.indexOf('id="s-tahan"'), tmpl.indexOf('id="s-rovo"'));
-    expect(scene).not.toMatch(/<p[^>]*>\{\{tahan_mesej\}\}<\/p>/);
-    expect(scene).toContain('alt="{{tahan_mesej}}"');
+    expect(scene).not.toContain("{{tahan_mesej}}");
+    expect(tmpl).toMatch(/<video id="v-r3f" [^>]*src="assets\/r3-held-flag\.mp4"[^>]*aria-label="\{\{tahan_mesej\}\}"/);
     expect(tmpl).not.toContain("#tahan-msg");
   });
 });

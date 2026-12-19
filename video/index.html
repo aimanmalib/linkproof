@@ -46,9 +46,13 @@
       .row span { font: 700 44px/1.2 var(--fon-paparan); }
       /* real in-Jira captures */
       .frame.jira { top: 150px; height: 410px; }
-      .flag { position: absolute; left: 980px; top: 610px; width: 720px; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 40px rgba(24,24,24,.18); }
-      .flag img { display: block; width: 100%; }
-      .frame.utm { top: 172px; height: 644px; }
+      /* live screen recordings (JG11b): root-level <video> layers over their scene; size = cut size + the 2 px border */
+      .side.n { width: 560px; }
+      .rec { position: absolute; left: 756px; width: 1064px; border: 2px solid var(--garis); border-radius: 18px; background: #ffffff; }
+      #v-r1 { top: 140px; height: 726px; }
+      #v-r2 { top: 72px; height: 862px; }
+      #v-r3 { top: 110px; height: 660px; }
+      #v-r3f { position: absolute; left: 1000px; top: 600px; width: 720px; height: 312px; border-radius: 12px; box-shadow: 0 12px 40px rgba(24,24,24,.18); }
       .frame.tall { left: 1080px; width: 600px; height: 786px; top: 100px; }
       .q { margin-top: 48px; padding-left: 24px; border-left: 4px solid var(--aksen); font: 600 32px/1.35 var(--fon-teks); }
       /* measured on real pages */
@@ -58,6 +62,8 @@
       .ukur-rows, .had { list-style: none; position: absolute; left: 1060px; top: 300px; width: 720px; }
       .ukur-rows li, .had li { font: 500 38px/1.3 var(--fon-teks); padding: 26px 0; border-top: 2px solid var(--garis); }
       .ukur-rows li:last-child { font-family: var(--fon-mono); color: var(--lembut); }
+      #ukur-awam { opacity: 0; }
+      #ukur-sumber { bottom: 72px; }
       .had { left: 140px; top: 260px; width: 1640px; }
       .pasang { position: absolute; left: 140px; top: 760px; font: 700 46px/1.2 var(--fon-paparan); padding-left: 28px; border-left: 6px solid var(--aksen); }
       /* Forge */
@@ -76,7 +82,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="144.7" data-width="1920" data-height="1080">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="150" data-width="1920" data-height="1080">
       <div id="s-buka" class="clip scene" data-start="0" data-duration="5.6" data-track-index="1" data-track-kind="graphics">
         <div class="chat" id="buka-chat">
           <div class="bubble">
@@ -97,63 +103,71 @@
         </div>
       </div>
 
-      <div id="s-panel" class="clip scene" data-start="14.0" data-duration="14.0" data-track-index="1" data-track-kind="graphics">
-        <div class="side"><div class="t">Every link, one pass</div><div class="s">Load sample · 5 fictional demo pages</div></div>
-        <div class="frame"><img id="panel-a" src="assets/p-kosong.png" alt="" /><img id="panel-b" src="assets/j-panel.png" alt="" /></div>
+      <div id="s-panel" class="clip scene" data-start="14" data-duration="14" data-track-index="1" data-track-kind="graphics">
+        <div class="side n"><div class="t">Every link, one pass</div><div class="s">Load sample · 5 fictional demo pages</div></div>
       </div>
 
-      <div id="s-gambar" class="clip scene" data-start="28.0" data-duration="7.0" data-track-index="1" data-track-kind="graphics">
+      <div id="s-gambar" class="clip scene" data-start="28" data-duration="7" data-track-index="1" data-track-kind="graphics">
         <div class="side"><div class="t">No preview image</div><div class="s">Every check: the reason and the fix</div></div>
         <div class="frame"><img id="img-gambar" src="assets/j-no-image.png" alt="" /></div>
       </div>
 
-      <div id="s-robots" class="clip scene" data-start="35.0" data-duration="12.8" data-track-index="1" data-track-kind="graphics">
+      <div id="s-robots" class="clip scene" data-start="35" data-duration="12" data-track-index="1" data-track-kind="graphics">
         <div class="side"><div class="t">robots.txt blocks 7 preview bots</div><div class="s">Longest-match rules, RFC 9309</div></div>
         <div class="frame"><img id="img-robots" src="assets/j-robots-blocked.png" alt="" /></div>
       </div>
 
-      <div id="s-utm" class="clip scene" data-start="47.8" data-duration="7.6" data-track-index="1" data-track-kind="graphics">
-        <div class="side"><div class="t">utm_sorce is not utm_source</div><div class="s">Required keys, lower case, known typos</div></div>
-        <div class="frame utm"><img id="img-utm" src="assets/j-bad-utm.png" alt="" /></div>
+      <div id="s-utm" class="clip scene" data-start="47" data-duration="15.9" data-track-index="1" data-track-kind="graphics">
+        <div class="side n"><div class="t">utm_sorce is not utm_source</div><div class="s">Required keys, lower case, known typos</div><p class="q" id="utm-lulus">Fixed link pasted, checked again: UTM tags Pass</p></div>
       </div>
 
-      <div id="s-fix" class="clip scene" data-start="55.4" data-duration="10.6" data-track-index="1" data-track-kind="graphics">
+      <div id="s-fix" class="clip scene" data-start="62.9" data-duration="10.6" data-track-index="1" data-track-kind="graphics">
         <div class="side"><div class="t">One sub-task per failing check</div><div class="s">Created only after you confirm</div></div>
         <div class="frame short"><img id="img-fix" src="assets/j-fix-confirm.png" alt="" /><img id="img-fix-b" src="assets/j-fix.png" alt="" /></div>
       </div>
 
-      <!-- held transition: real capture on the build site (butir k-d2ddc2ac, docs/bukti/r2); tahan_mesej = real validator output (the flag capture shows it; no second copy on screen, it sat under the captions), tests/video-filem.test.ts -->
-      <div id="s-tahan" class="clip scene" data-start="66.0" data-duration="10.0" data-track-index="1" data-track-kind="graphics">
-        <div class="side"><div class="t">Jira holds the launch</div><div class="s">The validator on the launch transition refuses while a link fails. Captured on the build site.</div></div>
-        <div class="frame jira"><img id="img-tahan" src="assets/j-tahan.png" alt="" /></div>
-        <div class="flag" id="tahan-flag"><img src="assets/j-tahan-flag.png" alt="4 of 5 campaign links fail Linkproof checks: linkproof.sasateguh.com/demo/no-image, linkproof.sasateguh.com/demo/noindex, linkproof.sasateguh.com/demo/robots-blocked, 1 more. Fix them and re-check in the Linkproof panel, then try again." /></div>
+      <!-- held transition: live recording on the build site (butir k-d2ddc2ac, docs/bukti/jg11b); the clip and its flag close-up lie in the
+           recording layer below. tahan_mesej = real validator output, carried by the close-up's label, never as text under the captions. -->
+      <div id="s-tahan" class="clip scene" data-start="73.5" data-duration="11.1" data-track-index="1" data-track-kind="graphics">
+        <div class="side n"><div class="t">Jira holds the launch</div><div class="s">The validator on the launch transition refuses while a link fails. Captured on the build site.</div></div>
       </div>
 
-      <div id="s-rovo" class="clip scene" data-start="76.0" data-duration="10.0" data-track-index="1" data-track-kind="graphics">
+      <div id="s-rovo" class="clip scene" data-start="84.6" data-duration="8" data-track-index="1" data-track-kind="graphics">
         <div class="side"><div class="t">Ask Rovo</div><div class="s">The Linkproof agent answers from the same checks, and only reads.</div><p class="q" id="q1">Is Winter Flight: kites built for the monsoon wind ready to share?</p></div>
         <div class="frame tall"><img id="img-rovo" src="assets/j-rovo.png" alt="" /></div>
       </div>
 
       <!-- MCP: a standard MCP client calls check_link on the production app (butir k-49166f27, docs/bukti/n8); the client's header and logo are cropped out -->
-      <div id="s-mcp" class="clip scene" data-start="86.0" data-duration="9.4" data-track-index="1" data-track-kind="graphics">
+      <div id="s-mcp" class="clip scene" data-start="92.6" data-duration="8.8" data-track-index="1" data-track-kind="graphics">
         <div class="side"><div class="t">check_link over MCP</div><div class="s">Any MCP client gets the same verdict, reason and fix. Read-only.</div></div>
         <div class="frame"><img id="img-mcp" src="assets/j-mcp.png" alt="" /></div>
       </div>
 
-      <div id="s-ringkasan" class="clip scene" data-start="95.4" data-duration="9.0" data-track-index="1" data-track-kind="graphics">
+      <div id="s-ringkasan" class="clip scene" data-start="101.4" data-duration="7.6" data-track-index="1" data-track-kind="graphics">
         <div class="head"><div class="t">Every campaign link in the project</div></div>
         <div class="frame wide"><img id="img-ringkasan" src="assets/j-ringkasan.png" alt="" /></div>
       </div>
 
-      <div id="s-ukur" class="clip scene" data-start="104.4" data-duration="8.0" data-track-index="1" data-track-kind="graphics">
-        <div class="ukur">
-          <div class="angka" id="ukur-angka">10 of 19</div>
-          <div class="ukur-t">live public pages of our own failed a check</div>
+      <div id="s-ukur" class="clip scene" data-start="109" data-duration="12.2" data-track-index="1" data-track-kind="graphics">
+        <div id="ukur-rumah">
+          <div class="ukur">
+            <div class="angka" id="ukur-angka">10 of 19</div>
+            <div class="ukur-t">live public pages of our own failed a check</div>
+          </div>
+          <ul class="ukur-rows" id="ukur-rows"><li>10 × Search indexing</li><li>3 × robots.txt and preview bots</li><li>2 × Preview image</li><li>slowest answer 2.1 s</li></ul>
         </div>
-        <ul class="ukur-rows" id="ukur-rows"><li>10 × Search indexing</li><li>3 × robots.txt and preview bots</li><li>2 × Preview image</li><li>slowest answer 2.1 s</li></ul>
+        <!-- JG9 card: docs/TEST-RESULTS.md «Public pages» block (tests/video-filem.test.ts); no site or list named on screen -->
+        <div id="ukur-awam">
+          <div class="ukur">
+            <div class="angka" id="awam-angka">177 of 384</div>
+            <div class="ukur-t">home pages of popular public sites failed a check</div>
+          </div>
+          <ul class="ukur-rows" id="awam-rows"><li>173 × Preview image</li><li>11 × Preview title and description</li><li>8 × Search indexing</li><li>median 0.7 s per page</li></ul>
+          <p class="halus" id="ukur-sumber">Seeded sample of an openly licensed top-sites list, run 19 Dec 2026</p>
+        </div>
       </div>
 
-      <div id="s-forge" class="clip scene" data-start="112.4" data-duration="12.0" data-track-index="1" data-track-kind="graphics">
+      <div id="s-forge" class="clip scene" data-start="121.2" data-duration="11" data-track-index="1" data-track-kind="graphics">
         <div class="head" style="left:140px"><div class="t">Built on Forge</div></div>
         <div class="cols">
           <div><h3>Modules</h3><ul id="f1"><li>jira:issuePanel</li><li>jira:projectPage</li><li>jira:workflowValidator</li><li>rovo:agent + rovo:mcp</li><li>app storage</li></ul></div>
@@ -161,13 +175,13 @@
         </div>
       </div>
 
-      <div id="s-had" class="clip scene" data-start="124.4" data-duration="13.4" data-track-index="1" data-track-kind="graphics">
+      <div id="s-had" class="clip scene" data-start="132.2" data-duration="12.4" data-track-index="1" data-track-kind="graphics">
         <div class="head" style="left:140px"><div class="t">What it does not do</div></div>
         <ul class="had" id="had-rows"><li>Never runs the page&#x27;s scripts: it reads the HTML the server sends</li><li>Cannot clear a chat app&#x27;s cached card</li><li>Refuses IP addresses and internal hosts</li></ul>
         <p class="pasang" id="had-pasang">Try it: install the app, open a work item, press Load sample</p>
       </div>
 
-      <div id="s-tutup" class="clip scene" data-start="137.8" data-duration="6.9" data-track-index="1" data-track-kind="graphics">
+      <div id="s-tutup" class="clip scene" data-start="144.6" data-duration="5.4" data-track-index="1" data-track-kind="graphics">
         <div class="end">
           <div id="tutup-tajuk" class="tajuk"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="15" height="14" rx="2.5" fill="none" stroke="#181818" stroke-width="2"/><path d="M3 7a2.5 2.5 0 0 1 2.5-2.5h10A2.5 2.5 0 0 1 18 7v4H3z" fill="#181818"/><circle cx="18" cy="17.5" r="4.5" fill="#ff2f00" stroke="#fffcf6" stroke-width="1.5"/></svg>Linkproof</div>
           <div class="slogan">Check every campaign link before it ships.</div>
@@ -176,6 +190,13 @@
         <div class="halus"></div>
       </div>
 
+      <!-- JG11b: live screen recordings, cut by `node scripts/semak-rakaman.mjs --potong docs/bukti/jg11b/rakaman` (video/clips.json
+           «potong»). A <video> may not sit inside a timed scene, so the clips lie here at root over their scene; each shows only for
+           its own seconds (scene start + mula, cut length), tests/semak-rakaman.test.ts. -->
+      <video id="v-r1" class="clip rec" src="assets/r1-load-sample.mp4" data-start="14" data-duration="14" data-track-index="2" muted playsinline></video>
+      <video id="v-r2" class="clip rec" src="assets/r2-fix-recheck.mp4" data-start="47" data-duration="15.9" data-track-index="2" muted playsinline></video>
+      <video id="v-r3" class="clip rec" src="assets/r3-held.mp4" data-start="73.5" data-duration="11.1" data-track-index="2" muted playsinline></video>
+      <video id="v-r3f" class="clip" src="assets/r3-held-flag.mp4" data-start="80.5" data-duration="4.1" data-track-index="3" muted playsinline aria-label="4 of 5 campaign links fail Linkproof checks: linkproof.sasateguh.com/demo/no-image, linkproof.sasateguh.com/demo/noindex, linkproof.sasateguh.com/demo/robots-blocked, 1 more. Fix them and re-check in the Linkproof panel, then try again."></video>
       <div id="captions" data-track-kind="captions">
         <div id="cap-buka-0" class="clip cap" data-start="0.35" data-duration="0.93" data-track-index="30"><span>A campaign link,</span></div>
         <div id="cap-buka-1" class="clip cap" data-start="1.29" data-duration="0.63" data-track-index="30"><span>shared in a chat.</span></div>
@@ -203,63 +224,63 @@
         <div id="cap-robots-2" class="clip cap" data-start="40.51" data-duration="2.73" data-track-index="30"><span>so no app can draw its card.</span></div>
         <div id="cap-robots-3" class="clip cap" data-start="43.25" data-duration="2.50" data-track-index="30"><span>Linkproof reads robots.txt the way RFC 9309</span></div>
         <div id="cap-robots-4" class="clip cap" data-start="45.76" data-duration="1.21" data-track-index="30"><span>says.</span></div>
-        <div id="cap-utm-0" class="clip cap" data-start="47.95" data-duration="2.63" data-track-index="30"><span>And here, utm_source is spelled utm_sorce.</span></div>
-        <div id="cap-utm-1" class="clip cap" data-start="50.59" data-duration="2.76" data-track-index="30"><span>That traffic would land in the wrong</span></div>
-        <div id="cap-utm-2" class="clip cap" data-start="53.36" data-duration="1.13" data-track-index="30"><span>report.</span></div>
-        <div id="cap-fix-0" class="clip cap" data-start="55.55" data-duration="3.11" data-track-index="30"><span>Create fix tasks lists one sub-task for</span></div>
-        <div id="cap-fix-1" class="clip cap" data-start="58.67" data-duration="1.16" data-track-index="30"><span>each failing check.</span></div>
-        <div id="cap-fix-2" class="clip cap" data-start="59.84" data-duration="2.72" data-track-index="30"><span>Nothing is created until you confirm,</span></div>
-        <div id="cap-fix-3" class="clip cap" data-start="62.57" data-duration="2.40" data-track-index="30"><span>and asking again adds none.</span></div>
-        <div id="cap-tahan-0" class="clip cap" data-start="66.15" data-duration="1.89" data-track-index="30"><span>Add the Linkproof validator to the launch</span></div>
-        <div id="cap-tahan-1" class="clip cap" data-start="68.05" data-duration="1.16" data-track-index="30"><span>transition.</span></div>
-        <div id="cap-tahan-2" class="clip cap" data-start="69.22" data-duration="1.46" data-track-index="30"><span>Jira then refuses to move the work</span></div>
-        <div id="cap-tahan-3" class="clip cap" data-start="70.69" data-duration="2.20" data-track-index="30"><span>item, and its message names the links</span></div>
-        <div id="cap-tahan-4" class="clip cap" data-start="72.90" data-duration="1.31" data-track-index="30"><span>that still fail.</span></div>
-        <div id="cap-rovo-0" class="clip cap" data-start="76.15" data-duration="1.91" data-track-index="30"><span>Ask the Linkproof agent in Rovo if</span></div>
-        <div id="cap-rovo-1" class="clip cap" data-start="78.07" data-duration="0.92" data-track-index="30"><span>a link is ready to share.</span></div>
-        <div id="cap-rovo-2" class="clip cap" data-start="79.00" data-duration="2.07" data-track-index="30"><span>It answers from the same checks,</span></div>
-        <div id="cap-rovo-3" class="clip cap" data-start="81.08" data-duration="0.94" data-track-index="30"><span>gives the fix,</span></div>
-        <div id="cap-rovo-4" class="clip cap" data-start="82.03" data-duration="1.62" data-track-index="30"><span>and it only reads.</span></div>
-        <div id="cap-mcp-0" class="clip cap" data-start="86.15" data-duration="1.87" data-track-index="30"><span>The same check is an MCP tool.</span></div>
-        <div id="cap-mcp-1" class="clip cap" data-start="88.03" data-duration="3.28" data-track-index="30"><span>Any MCP client can call check_link and</span></div>
-        <div id="cap-mcp-2" class="clip cap" data-start="91.32" data-duration="0.96" data-track-index="30"><span>get the verdict,</span></div>
-        <div id="cap-mcp-3" class="clip cap" data-start="92.29" data-duration="2.40" data-track-index="30"><span>the reason and the fix.</span></div>
-        <div id="cap-ringkasan-0" class="clip cap" data-start="95.55" data-duration="2.35" data-track-index="30"><span>The project page shows every campaign link</span></div>
-        <div id="cap-ringkasan-1" class="clip cap" data-start="97.91" data-duration="2.07" data-track-index="30"><span>in the project with its last result,</span></div>
-        <div id="cap-ringkasan-2" class="clip cap" data-start="99.99" data-duration="1.37" data-track-index="30"><span>so the team can see what is</span></div>
-        <div id="cap-ringkasan-3" class="clip cap" data-start="101.37" data-duration="1.44" data-track-index="30"><span>not ready to launch.</span></div>
-        <div id="cap-ukur-0" class="clip cap" data-start="104.55" data-duration="1.73" data-track-index="30"><span>We ran the same engine on nineteen</span></div>
-        <div id="cap-ukur-1" class="clip cap" data-start="106.29" data-duration="1.65" data-track-index="30"><span>live public pages of our own.</span></div>
-        <div id="cap-ukur-2" class="clip cap" data-start="107.95" data-duration="1.13" data-track-index="30"><span>Ten of them failed at least one</span></div>
-        <div id="cap-ukur-3" class="clip cap" data-start="109.09" data-duration="0.96" data-track-index="30"><span>check.</span></div>
-        <div id="cap-forge-0" class="clip cap" data-start="112.55" data-duration="1.43" data-track-index="30"><span>Built on Forge: Custom UI,</span></div>
-        <div id="cap-forge-1" class="clip cap" data-start="113.99" data-duration="2.63" data-track-index="30"><span>app storage, a workflow validator and a</span></div>
-        <div id="cap-forge-2" class="clip cap" data-start="116.63" data-duration="1.27" data-track-index="30"><span>Rovo agent.</span></div>
-        <div id="cap-forge-3" class="clip cap" data-start="117.91" data-duration="0.99" data-track-index="30"><span>Only https links are fetched,</span></div>
-        <div id="cap-forge-4" class="clip cap" data-start="118.91" data-duration="2.23" data-track-index="30"><span>internal hosts are refused,</span></div>
-        <div id="cap-forge-5" class="clip cap" data-start="121.15" data-duration="1.86" data-track-index="30"><span>and nothing on the page is run.</span></div>
-        <div id="cap-had-0" class="clip cap" data-start="124.55" data-duration="2.07" data-track-index="30"><span>Its limits: it reads the HTML the</span></div>
-        <div id="cap-had-1" class="clip cap" data-start="126.63" data-duration="2.77" data-track-index="30"><span>server sends and never runs page scripts,</span></div>
-        <div id="cap-had-2" class="clip cap" data-start="129.41" data-duration="1.66" data-track-index="30"><span>and a chat app can keep an</span></div>
-        <div id="cap-had-3" class="clip cap" data-start="131.08" data-duration="1.20" data-track-index="30"><span>old card in its cache.</span></div>
-        <div id="cap-had-4" class="clip cap" data-start="132.29" data-duration="0.89" data-track-index="30"><span>To try it,</span></div>
-        <div id="cap-had-5" class="clip cap" data-start="133.19" data-duration="3.26" data-track-index="30"><span>install the app and press Load sample.</span></div>
+        <div id="cap-utm-0" class="clip cap" data-start="47.15" data-duration="2.63" data-track-index="30"><span>And here, utm_source is spelled utm_sorce.</span></div>
+        <div id="cap-utm-1" class="clip cap" data-start="49.79" data-duration="2.76" data-track-index="30"><span>That traffic would land in the wrong</span></div>
+        <div id="cap-utm-2" class="clip cap" data-start="52.56" data-duration="1.13" data-track-index="30"><span>report.</span></div>
+        <div id="cap-fix-0" class="clip cap" data-start="63.05" data-duration="3.11" data-track-index="30"><span>Create fix tasks lists one sub-task for</span></div>
+        <div id="cap-fix-1" class="clip cap" data-start="66.17" data-duration="1.16" data-track-index="30"><span>each failing check.</span></div>
+        <div id="cap-fix-2" class="clip cap" data-start="67.34" data-duration="2.72" data-track-index="30"><span>Nothing is created until you confirm,</span></div>
+        <div id="cap-fix-3" class="clip cap" data-start="70.07" data-duration="2.40" data-track-index="30"><span>and asking again adds none.</span></div>
+        <div id="cap-tahan-0" class="clip cap" data-start="73.65" data-duration="1.89" data-track-index="30"><span>Add the Linkproof validator to the launch</span></div>
+        <div id="cap-tahan-1" class="clip cap" data-start="75.55" data-duration="1.16" data-track-index="30"><span>transition.</span></div>
+        <div id="cap-tahan-2" class="clip cap" data-start="76.72" data-duration="1.46" data-track-index="30"><span>Jira then refuses to move the work</span></div>
+        <div id="cap-tahan-3" class="clip cap" data-start="78.19" data-duration="2.20" data-track-index="30"><span>item, and its message names the links</span></div>
+        <div id="cap-tahan-4" class="clip cap" data-start="80.40" data-duration="1.31" data-track-index="30"><span>that still fail.</span></div>
+        <div id="cap-rovo-0" class="clip cap" data-start="84.75" data-duration="1.91" data-track-index="30"><span>Ask the Linkproof agent in Rovo if</span></div>
+        <div id="cap-rovo-1" class="clip cap" data-start="86.67" data-duration="0.92" data-track-index="30"><span>a link is ready to share.</span></div>
+        <div id="cap-rovo-2" class="clip cap" data-start="87.60" data-duration="2.07" data-track-index="30"><span>It answers from the same checks,</span></div>
+        <div id="cap-rovo-3" class="clip cap" data-start="89.68" data-duration="0.94" data-track-index="30"><span>gives the fix,</span></div>
+        <div id="cap-rovo-4" class="clip cap" data-start="90.63" data-duration="1.62" data-track-index="30"><span>and it only reads.</span></div>
+        <div id="cap-mcp-0" class="clip cap" data-start="92.75" data-duration="1.87" data-track-index="30"><span>The same check is an MCP tool.</span></div>
+        <div id="cap-mcp-1" class="clip cap" data-start="94.63" data-duration="3.28" data-track-index="30"><span>Any MCP client can call check_link and</span></div>
+        <div id="cap-mcp-2" class="clip cap" data-start="97.92" data-duration="0.96" data-track-index="30"><span>get the verdict,</span></div>
+        <div id="cap-mcp-3" class="clip cap" data-start="98.89" data-duration="2.40" data-track-index="30"><span>the reason and the fix.</span></div>
+        <div id="cap-ringkasan-0" class="clip cap" data-start="101.55" data-duration="2.35" data-track-index="30"><span>The project page shows every campaign link</span></div>
+        <div id="cap-ringkasan-1" class="clip cap" data-start="103.91" data-duration="2.07" data-track-index="30"><span>in the project with its last result,</span></div>
+        <div id="cap-ringkasan-2" class="clip cap" data-start="105.99" data-duration="1.37" data-track-index="30"><span>so the team can see what is</span></div>
+        <div id="cap-ringkasan-3" class="clip cap" data-start="107.37" data-duration="1.44" data-track-index="30"><span>not ready to launch.</span></div>
+        <div id="cap-ukur-0" class="clip cap" data-start="109.15" data-duration="1.73" data-track-index="30"><span>We ran the same engine on nineteen</span></div>
+        <div id="cap-ukur-1" class="clip cap" data-start="110.89" data-duration="1.65" data-track-index="30"><span>live public pages of our own.</span></div>
+        <div id="cap-ukur-2" class="clip cap" data-start="112.55" data-duration="1.13" data-track-index="30"><span>Ten of them failed at least one</span></div>
+        <div id="cap-ukur-3" class="clip cap" data-start="113.69" data-duration="0.96" data-track-index="30"><span>check.</span></div>
+        <div id="cap-forge-0" class="clip cap" data-start="121.35" data-duration="1.43" data-track-index="30"><span>Built on Forge: Custom UI,</span></div>
+        <div id="cap-forge-1" class="clip cap" data-start="122.79" data-duration="2.63" data-track-index="30"><span>app storage, a workflow validator and a</span></div>
+        <div id="cap-forge-2" class="clip cap" data-start="125.43" data-duration="1.27" data-track-index="30"><span>Rovo agent.</span></div>
+        <div id="cap-forge-3" class="clip cap" data-start="126.71" data-duration="0.99" data-track-index="30"><span>Only https links are fetched,</span></div>
+        <div id="cap-forge-4" class="clip cap" data-start="127.71" data-duration="2.23" data-track-index="30"><span>internal hosts are refused,</span></div>
+        <div id="cap-forge-5" class="clip cap" data-start="129.95" data-duration="1.86" data-track-index="30"><span>and nothing on the page is run.</span></div>
+        <div id="cap-had-0" class="clip cap" data-start="132.35" data-duration="2.07" data-track-index="30"><span>Its limits: it reads the HTML the</span></div>
+        <div id="cap-had-1" class="clip cap" data-start="134.43" data-duration="2.77" data-track-index="30"><span>server sends and never runs page scripts,</span></div>
+        <div id="cap-had-2" class="clip cap" data-start="137.21" data-duration="1.66" data-track-index="30"><span>and a chat app can keep an</span></div>
+        <div id="cap-had-3" class="clip cap" data-start="138.88" data-duration="1.20" data-track-index="30"><span>old card in its cache.</span></div>
+        <div id="cap-had-4" class="clip cap" data-start="140.09" data-duration="0.89" data-track-index="30"><span>To try it,</span></div>
+        <div id="cap-had-5" class="clip cap" data-start="140.99" data-duration="3.26" data-track-index="30"><span>install the app and press Load sample.</span></div>
       </div>
       <audio id="vo-buka" class="clip" src="work/suara/buka.mp3" data-start="0.40" data-duration="4.99" data-volume="1" data-track-index="20"></audio>
       <audio id="vo-masalah" class="clip" src="work/suara/masalah.mp3" data-start="5.80" data-duration="8.12" data-volume="1" data-track-index="20"></audio>
       <audio id="vo-panel" class="clip" src="work/suara/panel.mp3" data-start="14.20" data-duration="12.43" data-volume="1" data-track-index="20"></audio>
       <audio id="vo-gambar" class="clip" src="work/suara/gambar.mp3" data-start="28.20" data-duration="5.72" data-volume="1" data-track-index="20"></audio>
       <audio id="vo-robots" class="clip" src="work/suara/robots.mp3" data-start="35.20" data-duration="11.55" data-volume="1" data-track-index="20"></audio>
-      <audio id="vo-utm" class="clip" src="work/suara/utm.mp3" data-start="48.00" data-duration="6.27" data-volume="1" data-track-index="20"></audio>
-      <audio id="vo-fix" class="clip" src="work/suara/fix.mp3" data-start="55.60" data-duration="9.17" data-volume="1" data-track-index="20"></audio>
-      <audio id="vo-tahan" class="clip" src="work/suara/tahan.mp3" data-start="66.20" data-duration="7.81" data-volume="1" data-track-index="20"></audio>
-      <audio id="vo-rovo" class="clip" src="work/suara/rovo.mp3" data-start="76.20" data-duration="7.24" data-volume="1" data-track-index="20"></audio>
-      <audio id="vo-mcp" class="clip" src="work/suara/mcp.mp3" data-start="86.20" data-duration="8.28" data-volume="1" data-track-index="20"></audio>
-      <audio id="vo-ringkasan" class="clip" src="work/suara/ringkasan.mp3" data-start="95.60" data-duration="7.00" data-volume="1" data-track-index="20"></audio>
-      <audio id="vo-ukur" class="clip" src="work/suara/ukur.mp3" data-start="104.60" data-duration="5.25" data-volume="1" data-track-index="20"></audio>
-      <audio id="vo-forge" class="clip" src="work/suara/forge.mp3" data-start="112.60" data-duration="10.19" data-volume="1" data-track-index="20"></audio>
-      <audio id="vo-had" class="clip" src="work/suara/had.mp3" data-start="124.60" data-duration="11.65" data-volume="1" data-track-index="20"></audio>
-      <audio id="vo-tutup" class="clip" src="work/suara/tutup.mp3" data-start="138.00" data-duration="3.47" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-utm" class="clip" src="work/suara/utm.mp3" data-start="47.20" data-duration="6.27" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-fix" class="clip" src="work/suara/fix.mp3" data-start="63.10" data-duration="9.17" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-tahan" class="clip" src="work/suara/tahan.mp3" data-start="73.70" data-duration="7.81" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-rovo" class="clip" src="work/suara/rovo.mp3" data-start="84.80" data-duration="7.24" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-mcp" class="clip" src="work/suara/mcp.mp3" data-start="92.80" data-duration="8.28" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-ringkasan" class="clip" src="work/suara/ringkasan.mp3" data-start="101.60" data-duration="7.00" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-ukur" class="clip" src="work/suara/ukur.mp3" data-start="109.20" data-duration="5.25" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-forge" class="clip" src="work/suara/forge.mp3" data-start="121.40" data-duration="10.19" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-had" class="clip" src="work/suara/had.mp3" data-start="132.40" data-duration="11.65" data-volume="1" data-track-index="20"></audio>
+      <audio id="vo-tutup" class="clip" src="work/suara/tutup.mp3" data-start="144.80" data-duration="3.47" data-volume="1" data-track-index="20"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
@@ -269,31 +290,34 @@
       tl.fromTo("#buka-big", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 2.4);
       // the three mistakes, in voice order
       [["#r1", 8.4], ["#r2", 9.4], ["#r3", 10.9]].forEach(([s, t]) => tl.fromTo(s, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, t));
-      // panel: empty → five links checked
-      tl.fromTo("#panel-b", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 19.2);
-      // from the work item title down to the Linkproof section and its share card
-      tl.to("#panel-b", { y: -383, duration: 2.6, ease: "power2.inOut" }, 21.0);
+      // panel: the live recording (v-r1) shows Load sample → five links checked; nothing moves on top of it
       // real in-Jira captures (production app): move in on the failing check of each link
       tl.fromTo("#img-gambar", { scale: 1 }, { scale: 1.14, transformOrigin: "0% 52%", duration: 3.0, ease: "power2.inOut" }, 30.8);
       tl.fromTo("#img-robots", { scale: 1 }, { scale: 1.14, transformOrigin: "0% 72%", duration: 3.0, ease: "power2.inOut" }, 39.2);
-      tl.fromTo("#img-utm", { scale: 1 }, { scale: 1.14, transformOrigin: "0% 83%", duration: 3.0, ease: "power2.inOut" }, 49.6);
-      tl.fromTo("#img-fix", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 55.6);
-      tl.fromTo("#img-fix-b", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 61.4);
-      // held transition (real capture): the work item, then the flag Jira raised, then the full message
-      tl.fromTo("#tahan-flag", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 69.2);
-      tl.fromTo("#q1", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 76.6);
-      tl.fromTo("#img-rovo", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 78.0);
-      tl.fromTo("#img-mcp", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 86.4);
-      tl.fromTo("#img-mcp", { scale: 1 }, { scale: 1.22, transformOrigin: "100% 76%", duration: 3.0, ease: "power2.inOut" }, 90.6);
-      tl.fromTo("#img-ringkasan", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 95.6);
-      tl.fromTo("#ukur-angka", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power3.out" }, 104.8);
-      tl.fromTo("#ukur-rows li", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.5, ease: "power3.out" }, 107.0);
-      tl.fromTo("#f1 li", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.35, ease: "power3.out" }, 113.0);
-      tl.fromTo("#f2 li", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.35, ease: "power3.out" }, 117.4);
-      tl.fromTo("#had-rows li", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, stagger: 1.6, ease: "power3.out" }, 125.4);
-      tl.fromTo("#had-pasang", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 132.0);
-      tl.fromTo("#tutup-tajuk", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 138.2);
-      tl.fromTo("#tutup-url", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 139.1);
+      // UTM (v-r2): the row is removed, the fixed link pasted and checked again; the line appears as its UTM tags turn Pass
+      tl.fromTo("#utm-lulus", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 59.3);
+      tl.fromTo("#img-fix", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 63.1);
+      tl.fromTo("#img-fix-b", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 68.9);
+      // held transition (v-r3): the close-up of Jira's flag rises as the flag appears in the recording
+      tl.fromTo("#v-r3f", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 80.5);
+      tl.fromTo("#q1", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 85.2);
+      tl.fromTo("#img-rovo", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 86.6);
+      tl.fromTo("#img-mcp", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 93);
+      tl.fromTo("#img-mcp", { scale: 1 }, { scale: 1.22, transformOrigin: "100% 76%", duration: 3.0, ease: "power2.inOut" }, 97.2);
+      tl.fromTo("#img-ringkasan", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 101.6);
+      tl.fromTo("#ukur-angka", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power3.out" }, 109.4);
+      tl.fromTo("#ukur-rows li", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.5, ease: "power3.out" }, 111.6);
+      // then the JG9 card: the same engine on public home pages, after the voice line ends
+      tl.to("#ukur-rumah", { opacity: 0, duration: 0.35, ease: "power2.in" }, 114.6);
+      tl.set("#ukur-awam", { opacity: 1 }, 114.95);
+      tl.fromTo("#awam-angka", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power3.out" }, 115.0);
+      tl.fromTo("#awam-rows li, #ukur-sumber", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.5, ease: "power3.out" }, 115.8);
+      tl.fromTo("#f1 li", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.35, ease: "power3.out" }, 121.8);
+      tl.fromTo("#f2 li", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.35, ease: "power3.out" }, 126.2);
+      tl.fromTo("#had-rows li", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, stagger: 1.6, ease: "power3.out" }, 133.2);
+      tl.fromTo("#had-pasang", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 139.8);
+      tl.fromTo("#tutup-tajuk", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 145);
+      tl.fromTo("#tutup-url", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 145.9);
       document.querySelectorAll(".cap span").forEach((s) => {
         const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;
         tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, st);

@@ -42,9 +42,13 @@
       .row span { font: 700 44px/1.2 var(--fon-paparan); }
       /* real in-Jira captures */
       .frame.jira { top: 150px; height: 410px; }
-      .flag { position: absolute; left: 980px; top: 610px; width: 720px; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 40px rgba(24,24,24,.18); }
-      .flag img { display: block; width: 100%; }
-      .frame.utm { top: 172px; height: 644px; }
+      /* live screen recordings (JG11b): root-level <video> layers over their scene; size = cut size + the 2 px border */
+      .side.n { width: 560px; }
+      .rec { position: absolute; left: 756px; width: 1064px; border: 2px solid var(--garis); border-radius: 18px; background: #ffffff; }
+      #v-r1 { top: 140px; height: 726px; }
+      #v-r2 { top: 72px; height: 862px; }
+      #v-r3 { top: 110px; height: 660px; }
+      #v-r3f { position: absolute; left: 1000px; top: 600px; width: 720px; height: 312px; border-radius: 12px; box-shadow: 0 12px 40px rgba(24,24,24,.18); }
       .frame.tall { left: 1080px; width: 600px; height: 786px; top: 100px; }
       .q { margin-top: 48px; padding-left: 24px; border-left: 4px solid var(--aksen); font: 600 32px/1.35 var(--fon-teks); }
       /* measured on real pages */
@@ -54,6 +58,8 @@
       .ukur-rows, .had { list-style: none; position: absolute; left: 1060px; top: 300px; width: 720px; }
       .ukur-rows li, .had li { font: 500 38px/1.3 var(--fon-teks); padding: 26px 0; border-top: 2px solid var(--garis); }
       .ukur-rows li:last-child { font-family: var(--fon-mono); color: var(--lembut); }
+      #ukur-awam { opacity: 0; }
+      #ukur-sumber { bottom: 72px; }
       .had { left: 140px; top: 260px; width: 1640px; }
       .pasang { position: absolute; left: 140px; top: 760px; font: 700 46px/1.2 var(--fon-paparan); padding-left: 28px; border-left: 6px solid var(--aksen); }
       /* Forge */
@@ -93,63 +99,71 @@
         </div>
       </div>
 
-      <div id="s-panel" class="clip scene" data-start="14.0" data-duration="14.0" data-track-index="1" data-track-kind="graphics">
-        <div class="side"><div class="t">{{t_panel}}</div><div class="s">{{s_panel}}</div></div>
-        <div class="frame"><img id="panel-a" src="assets/p-kosong.png" alt="" /><img id="panel-b" src="assets/j-panel.png" alt="" /></div>
+      <div id="s-panel" class="clip scene" data-start="14" data-duration="14" data-track-index="1" data-track-kind="graphics">
+        <div class="side n"><div class="t">{{t_panel}}</div><div class="s">{{s_panel}}</div></div>
       </div>
 
-      <div id="s-gambar" class="clip scene" data-start="28.0" data-duration="7.0" data-track-index="1" data-track-kind="graphics">
+      <div id="s-gambar" class="clip scene" data-start="28" data-duration="7" data-track-index="1" data-track-kind="graphics">
         <div class="side"><div class="t">{{t_gambar}}</div><div class="s">{{s_gambar}}</div></div>
         <div class="frame"><img id="img-gambar" src="assets/j-no-image.png" alt="" /></div>
       </div>
 
-      <div id="s-robots" class="clip scene" data-start="35.0" data-duration="12.8" data-track-index="1" data-track-kind="graphics">
+      <div id="s-robots" class="clip scene" data-start="35" data-duration="12" data-track-index="1" data-track-kind="graphics">
         <div class="side"><div class="t">{{t_robots}}</div><div class="s">{{s_robots}}</div></div>
         <div class="frame"><img id="img-robots" src="assets/j-robots-blocked.png" alt="" /></div>
       </div>
 
-      <div id="s-utm" class="clip scene" data-start="47.8" data-duration="7.6" data-track-index="1" data-track-kind="graphics">
-        <div class="side"><div class="t">{{t_utm}}</div><div class="s">{{s_utm}}</div></div>
-        <div class="frame utm"><img id="img-utm" src="assets/j-bad-utm.png" alt="" /></div>
+      <div id="s-utm" class="clip scene" data-start="47" data-duration="15.9" data-track-index="1" data-track-kind="graphics">
+        <div class="side n"><div class="t">{{t_utm}}</div><div class="s">{{s_utm}}</div><p class="q" id="utm-lulus">{{s_utm2}}</p></div>
       </div>
 
-      <div id="s-fix" class="clip scene" data-start="55.4" data-duration="10.6" data-track-index="1" data-track-kind="graphics">
+      <div id="s-fix" class="clip scene" data-start="62.9" data-duration="10.6" data-track-index="1" data-track-kind="graphics">
         <div class="side"><div class="t">{{t_fix}}</div><div class="s">{{s_fix}}</div></div>
         <div class="frame short"><img id="img-fix" src="assets/j-fix-confirm.png" alt="" /><img id="img-fix-b" src="assets/j-fix.png" alt="" /></div>
       </div>
 
-      <!-- held transition: real capture on the build site (butir k-d2ddc2ac, docs/bukti/r2); tahan_mesej = real validator output (the flag capture shows it; no second copy on screen, it sat under the captions), tests/video-filem.test.ts -->
-      <div id="s-tahan" class="clip scene" data-start="66.0" data-duration="10.0" data-track-index="1" data-track-kind="graphics">
-        <div class="side"><div class="t">{{t_tahan}}</div><div class="s">{{s_tahan}}</div></div>
-        <div class="frame jira"><img id="img-tahan" src="assets/j-tahan.png" alt="" /></div>
-        <div class="flag" id="tahan-flag"><img src="assets/j-tahan-flag.png" alt="{{tahan_mesej}}" /></div>
+      <!-- held transition: live recording on the build site (butir k-d2ddc2ac, docs/bukti/jg11b); the clip and its flag close-up lie in the
+           recording layer below. tahan_mesej = real validator output, carried by the close-up's label, never as text under the captions. -->
+      <div id="s-tahan" class="clip scene" data-start="73.5" data-duration="11.1" data-track-index="1" data-track-kind="graphics">
+        <div class="side n"><div class="t">{{t_tahan}}</div><div class="s">{{s_tahan}}</div></div>
       </div>
 
-      <div id="s-rovo" class="clip scene" data-start="76.0" data-duration="10.0" data-track-index="1" data-track-kind="graphics">
+      <div id="s-rovo" class="clip scene" data-start="84.6" data-duration="8" data-track-index="1" data-track-kind="graphics">
         <div class="side"><div class="t">{{t_rovo}}</div><div class="s">{{s_rovo}}</div><p class="q" id="q1">{{q1}}</p></div>
         <div class="frame tall"><img id="img-rovo" src="assets/j-rovo.png" alt="" /></div>
       </div>
 
       <!-- MCP: a standard MCP client calls check_link on the production app (butir k-49166f27, docs/bukti/n8); the client's header and logo are cropped out -->
-      <div id="s-mcp" class="clip scene" data-start="86.0" data-duration="9.4" data-track-index="1" data-track-kind="graphics">
+      <div id="s-mcp" class="clip scene" data-start="92.6" data-duration="8.8" data-track-index="1" data-track-kind="graphics">
         <div class="side"><div class="t">{{t_mcp}}</div><div class="s">{{s_mcp}}</div></div>
         <div class="frame"><img id="img-mcp" src="assets/j-mcp.png" alt="" /></div>
       </div>
 
-      <div id="s-ringkasan" class="clip scene" data-start="95.4" data-duration="9.0" data-track-index="1" data-track-kind="graphics">
+      <div id="s-ringkasan" class="clip scene" data-start="101.4" data-duration="7.6" data-track-index="1" data-track-kind="graphics">
         <div class="head"><div class="t">{{t_ringkasan}}</div></div>
         <div class="frame wide"><img id="img-ringkasan" src="assets/j-ringkasan.png" alt="" /></div>
       </div>
 
-      <div id="s-ukur" class="clip scene" data-start="104.4" data-duration="8.0" data-track-index="1" data-track-kind="graphics">
-        <div class="ukur">
-          <div class="angka" id="ukur-angka">{{ukur_angka}}</div>
-          <div class="ukur-t">{{ukur_t}}</div>
+      <div id="s-ukur" class="clip scene" data-start="109" data-duration="12.2" data-track-index="1" data-track-kind="graphics">
+        <div id="ukur-rumah">
+          <div class="ukur">
+            <div class="angka" id="ukur-angka">{{ukur_angka}}</div>
+            <div class="ukur-t">{{ukur_t}}</div>
+          </div>
+          <ul class="ukur-rows" id="ukur-rows"><li>{{ukur_1}}</li><li>{{ukur_2}}</li><li>{{ukur_3}}</li><li>{{ukur_4}}</li></ul>
         </div>
-        <ul class="ukur-rows" id="ukur-rows"><li>{{ukur_1}}</li><li>{{ukur_2}}</li><li>{{ukur_3}}</li><li>{{ukur_4}}</li></ul>
+        <!-- JG9 card: docs/TEST-RESULTS.md «Public pages» block (tests/video-filem.test.ts); no site or list named on screen -->
+        <div id="ukur-awam">
+          <div class="ukur">
+            <div class="angka" id="awam-angka">{{awam_angka}}</div>
+            <div class="ukur-t">{{awam_t}}</div>
+          </div>
+          <ul class="ukur-rows" id="awam-rows"><li>{{awam_1}}</li><li>{{awam_2}}</li><li>{{awam_3}}</li><li>{{awam_4}}</li></ul>
+          <p class="halus" id="ukur-sumber">{{awam_sumber}}</p>
+        </div>
       </div>
 
-      <div id="s-forge" class="clip scene" data-start="112.4" data-duration="12.0" data-track-index="1" data-track-kind="graphics">
+      <div id="s-forge" class="clip scene" data-start="121.2" data-duration="11" data-track-index="1" data-track-kind="graphics">
         <div class="head" style="left:140px"><div class="t">{{t_forge}}</div></div>
         <div class="cols">
           <div><h3>Modules</h3><ul id="f1"><li>jira:issuePanel</li><li>jira:projectPage</li><li>jira:workflowValidator</li><li>rovo:agent + rovo:mcp</li><li>app storage</li></ul></div>
@@ -157,13 +171,13 @@
         </div>
       </div>
 
-      <div id="s-had" class="clip scene" data-start="124.4" data-duration="13.4" data-track-index="1" data-track-kind="graphics">
+      <div id="s-had" class="clip scene" data-start="132.2" data-duration="12.4" data-track-index="1" data-track-kind="graphics">
         <div class="head" style="left:140px"><div class="t">{{t_had}}</div></div>
         <ul class="had" id="had-rows"><li>{{had_1}}</li><li>{{had_2}}</li><li>{{had_3}}</li></ul>
         <p class="pasang" id="had-pasang">{{t_pasang}}</p>
       </div>
 
-      <div id="s-tutup" class="clip scene" data-start="137.8" data-duration="6.9" data-track-index="1" data-track-kind="graphics">
+      <div id="s-tutup" class="clip scene" data-start="144.6" data-duration="5.4" data-track-index="1" data-track-kind="graphics">
         <div class="end">
           <div id="tutup-tajuk" class="tajuk"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="15" height="14" rx="2.5" fill="none" stroke="#181818" stroke-width="2"/><path d="M3 7a2.5 2.5 0 0 1 2.5-2.5h10A2.5 2.5 0 0 1 18 7v4H3z" fill="#181818"/><circle cx="18" cy="17.5" r="4.5" fill="#ff2f00" stroke="#fffcf6" stroke-width="1.5"/></svg>{{tajuk}}</div>
           <div class="slogan">{{slogan}}</div>
@@ -172,6 +186,13 @@
         <div class="halus">{{label_ai}}</div>
       </div>
 
+      <!-- JG11b: live screen recordings, cut by `node scripts/semak-rakaman.mjs --potong docs/bukti/jg11b/rakaman` (video/clips.json
+           «potong»). A <video> may not sit inside a timed scene, so the clips lie here at root over their scene; each shows only for
+           its own seconds (scene start + mula, cut length), tests/semak-rakaman.test.ts. -->
+      <video id="v-r1" class="clip rec" src="assets/r1-load-sample.mp4" data-start="14" data-duration="14" data-track-index="2" muted playsinline></video>
+      <video id="v-r2" class="clip rec" src="assets/r2-fix-recheck.mp4" data-start="47" data-duration="15.9" data-track-index="2" muted playsinline></video>
+      <video id="v-r3" class="clip rec" src="assets/r3-held.mp4" data-start="73.5" data-duration="11.1" data-track-index="2" muted playsinline></video>
+      <video id="v-r3f" class="clip" src="assets/r3-held-flag.mp4" data-start="80.5" data-duration="4.1" data-track-index="3" muted playsinline aria-label="{{tahan_mesej}}"></video>
       <div id="captions" data-track-kind="captions">
         <!--SARI-->
       </div>
@@ -185,31 +206,34 @@
       tl.fromTo("#buka-big", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 2.4);
       // the three mistakes, in voice order
       [["#r1", 8.4], ["#r2", 9.4], ["#r3", 10.9]].forEach(([s, t]) => tl.fromTo(s, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, t));
-      // panel: empty → five links checked
-      tl.fromTo("#panel-b", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 19.2);
-      // from the work item title down to the Linkproof section and its share card
-      tl.to("#panel-b", { y: -383, duration: 2.6, ease: "power2.inOut" }, 21.0);
+      // panel: the live recording (v-r1) shows Load sample → five links checked; nothing moves on top of it
       // real in-Jira captures (production app): move in on the failing check of each link
       tl.fromTo("#img-gambar", { scale: 1 }, { scale: 1.14, transformOrigin: "0% 52%", duration: 3.0, ease: "power2.inOut" }, 30.8);
       tl.fromTo("#img-robots", { scale: 1 }, { scale: 1.14, transformOrigin: "0% 72%", duration: 3.0, ease: "power2.inOut" }, 39.2);
-      tl.fromTo("#img-utm", { scale: 1 }, { scale: 1.14, transformOrigin: "0% 83%", duration: 3.0, ease: "power2.inOut" }, 49.6);
-      tl.fromTo("#img-fix", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 55.6);
-      tl.fromTo("#img-fix-b", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 61.4);
-      // held transition (real capture): the work item, then the flag Jira raised, then the full message
-      tl.fromTo("#tahan-flag", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 69.2);
-      tl.fromTo("#q1", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 76.6);
-      tl.fromTo("#img-rovo", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 78.0);
-      tl.fromTo("#img-mcp", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 86.4);
-      tl.fromTo("#img-mcp", { scale: 1 }, { scale: 1.22, transformOrigin: "100% 76%", duration: 3.0, ease: "power2.inOut" }, 90.6);
-      tl.fromTo("#img-ringkasan", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 95.6);
-      tl.fromTo("#ukur-angka", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power3.out" }, 104.8);
-      tl.fromTo("#ukur-rows li", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.5, ease: "power3.out" }, 107.0);
-      tl.fromTo("#f1 li", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.35, ease: "power3.out" }, 113.0);
-      tl.fromTo("#f2 li", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.35, ease: "power3.out" }, 117.4);
-      tl.fromTo("#had-rows li", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, stagger: 1.6, ease: "power3.out" }, 125.4);
-      tl.fromTo("#had-pasang", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 132.0);
-      tl.fromTo("#tutup-tajuk", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 138.2);
-      tl.fromTo("#tutup-url", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 139.1);
+      // UTM (v-r2): the row is removed, the fixed link pasted and checked again; the line appears as its UTM tags turn Pass
+      tl.fromTo("#utm-lulus", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 59.3);
+      tl.fromTo("#img-fix", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 63.1);
+      tl.fromTo("#img-fix-b", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 68.9);
+      // held transition (v-r3): the close-up of Jira's flag rises as the flag appears in the recording
+      tl.fromTo("#v-r3f", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 80.5);
+      tl.fromTo("#q1", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 85.2);
+      tl.fromTo("#img-rovo", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 86.6);
+      tl.fromTo("#img-mcp", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 93);
+      tl.fromTo("#img-mcp", { scale: 1 }, { scale: 1.22, transformOrigin: "100% 76%", duration: 3.0, ease: "power2.inOut" }, 97.2);
+      tl.fromTo("#img-ringkasan", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 101.6);
+      tl.fromTo("#ukur-angka", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power3.out" }, 109.4);
+      tl.fromTo("#ukur-rows li", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.5, ease: "power3.out" }, 111.6);
+      // then the JG9 card: the same engine on public home pages, after the voice line ends
+      tl.to("#ukur-rumah", { opacity: 0, duration: 0.35, ease: "power2.in" }, 114.6);
+      tl.set("#ukur-awam", { opacity: 1 }, 114.95);
+      tl.fromTo("#awam-angka", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power3.out" }, 115.0);
+      tl.fromTo("#awam-rows li, #ukur-sumber", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.5, ease: "power3.out" }, 115.8);
+      tl.fromTo("#f1 li", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.35, ease: "power3.out" }, 121.8);
+      tl.fromTo("#f2 li", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.35, ease: "power3.out" }, 126.2);
+      tl.fromTo("#had-rows li", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, stagger: 1.6, ease: "power3.out" }, 133.2);
+      tl.fromTo("#had-pasang", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 139.8);
+      tl.fromTo("#tutup-tajuk", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 145);
+      tl.fromTo("#tutup-url", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 145.9);
       document.querySelectorAll(".cap span").forEach((s) => {
         const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;
         tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, st);

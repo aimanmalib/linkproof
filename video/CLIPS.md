@@ -16,8 +16,8 @@ text from `locales/en.json`. Do not edit by hand.
 | Clip | Scene (film seconds) | Length | Required |
 |---|---|---|---|
 | `r1-load-sample.mp4` | panel (14.2–28.2 s, 14 s) | 8–25 s | yes |
-| `r2-fix-recheck.mp4` | utm (48–55.6 s, 7.6 s) | 6–25 s | yes |
-| `r3-held.mp4` | tahan (66.2–76.2 s, 10 s) | 5–20 s | optional |
+| `r2-fix-recheck.mp4` | utm (47.2–63.1 s, 15.9 s) | 6–25 s | yes |
+| `r3-held.mp4` | tahan (73.7–84.8 s, 11.1 s) | 5–20 s | optional |
 
 ## Clip 1: `r1-load-sample.mp4`
 

@@ -1,17 +1,6 @@
 {
- "_nota": "N8a/N8: crops of the real in-Jira captures (docs/bukti/) used by the film. Box = [left, top, right, bottom] in source pixels. Crops leave out the product switcher, the account corner and the left sidebar. Run: python3 video/potong.py. Faces: every profile photo in a source is listed in «wajah» (source pixels); a crop that reaches one must cover it with a «kabur» box (Gaussian blur before the crop, same way as D71). tests/video-filem.test.ts.",
+ "_nota": "N8a/N8: crops of the real in-Jira captures (docs/bukti/) used by the film (the panel, utm and tahan scenes are live recordings since JG11b: video/clips.json «potong»). Box = [left, top, right, bottom] in source pixels. Crops leave out the product switcher, the account corner and the left sidebar. Run: python3 video/potong.py. Faces: every profile photo in a source is listed in «wajah» (source pixels); a crop that reaches one must cover it with a «kabur» box (Gaussian blur before the crop, same way as D71). tests/video-filem.test.ts.",
  "potong": [
-  {
-   "keluar": "assets/j-panel.png",
-   "sumber": "docs/bukti/h1/one-atlas-asus-prod-1-load-sample.png",
-   "kotak": [
-    340,
-    60,
-    1070,
-    1075
-   ],
-   "apa": "production panel on a campaign work item after Load sample"
-  },
   {
    "keluar": "assets/j-no-image.png",
    "sumber": "docs/bukti/n8/01-no-image.png",
@@ -35,17 +24,6 @@
    "apa": "production panel: /demo/robots-blocked, robots.txt and preview bots Fail"
   },
   {
-   "keluar": "assets/j-bad-utm.png",
-   "sumber": "docs/bukti/n8/03-bad-utm.png",
-   "kotak": [
-    40,
-    180,
-    920,
-    820
-   ],
-   "apa": "production panel: /demo/bad-utm, UTM tags Fail"
-  },
-  {
    "keluar": "assets/j-fix-confirm.png",
    "sumber": "docs/bukti/n8/04-fix-confirm.png",
    "kotak": [
@@ -66,36 +44,6 @@
     690
    ],
    "apa": "Create fix tasks: four sub-tasks created"
-  },
-  {
-   "keluar": "assets/j-tahan.png",
-   "sumber": "docs/bukti/r2/wakil-validator.png",
-   "kotak": [
-    340,
-    90,
-    1480,
-    620
-   ],
-   "apa": "work item still in Concepting after the refused move",
-   "kabur": [
-    [
-     1184,
-     471,
-     1216,
-     503
-    ]
-   ]
-  },
-  {
-   "keluar": "assets/j-tahan-flag.png",
-   "sumber": "docs/bukti/r2/wakil-validator.png",
-   "kotak": [
-    48,
-    868,
-    448,
-    1032
-   ],
-   "apa": "Jira flag «Transition failed» with the validator message"
   },
   {
    "keluar": "assets/j-rovo.png",

@@ -1,6 +1,6 @@
 {
  "_nota": "Film values (kaedah v2): length, start of each voice line (s), caption limits, {{key}} texts. Scene starts in index.tmpl follow these starts. After a change: python3 -P -E ~/hackathon/pakej video bina ~/linkproof --semak-sahaja",
- "tempoh": 144.7,
+ "tempoh": 150,
  "sari": {
   "maks_perkataan": 7,
   "tanpa": [
@@ -30,43 +30,43 @@
   },
   {
    "id": "utm",
-   "mula": 48.0
+   "mula": 47.2
   },
   {
    "id": "fix",
-   "mula": 55.6
+   "mula": 63.1
   },
   {
    "id": "tahan",
-   "mula": 66.2
+   "mula": 73.7
   },
   {
    "id": "rovo",
-   "mula": 76.2
+   "mula": 84.8
   },
   {
    "id": "mcp",
-   "mula": 86.2
+   "mula": 92.8
   },
   {
    "id": "ringkasan",
-   "mula": 95.6
+   "mula": 101.6
   },
   {
    "id": "ukur",
-   "mula": 104.6
+   "mula": 109.2
   },
   {
    "id": "forge",
-   "mula": 112.6
+   "mula": 121.4
   },
   {
    "id": "had",
-   "mula": 124.6
+   "mula": 132.4
   },
   {
    "id": "tutup",
-   "mula": 138.0
+   "mula": 144.8
   }
  ],
  "teks": {
@@ -108,6 +108,14 @@
   "had_3": "Refuses IP addresses and internal hosts",
   "t_pasang": "Try it: install the app, open a work item, press Load sample",
   "t_mcp": "check_link over MCP",
-  "s_mcp": "Any MCP client gets the same verdict, reason and fix. Read-only."
+  "s_mcp": "Any MCP client gets the same verdict, reason and fix. Read-only.",
+  "s_utm2": "Fixed link pasted, checked again: UTM tags Pass",
+  "awam_angka": "177 of 384",
+  "awam_t": "home pages of popular public sites failed a check",
+  "awam_1": "173 × Preview image",
+  "awam_2": "11 × Preview title and description",
+  "awam_3": "8 × Search indexing",
+  "awam_4": "median 0.7 s per page",
+  "awam_sumber": "Seeded sample of an openly licensed top-sites list, run 19 Dec 2026"
  }
 }

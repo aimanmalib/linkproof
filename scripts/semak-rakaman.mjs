@@ -6,6 +6,7 @@
 //   node scripts/semak-rakaman.mjs --write     rewrite video/CLIPS.md
 //   node scripts/semak-rakaman.mjs --semak     exit 1 when video/CLIPS.md is stale
 //   node scripts/semak-rakaman.mjs <folder>    check a delivered folder (exit 1 on any problem)
+//   node scripts/semak-rakaman.mjs --potong <folder>   JG11b: cut each clip into video/assets (ffmpeg; run it via `berat`)
 // The pure functions take their inputs as arguments; ffprobe is passed in, so tests run without ffmpeg.
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -152,6 +153,74 @@ export function folderProblems(plan, io) {
   return { problems: out, found: found.map((c) => c.fail) };
 }
 
+const r2 = (n) => Math.round(n * 100) / 100;
+
+/** JG11b: seconds of one cut = held first frame + the kept parts of the recording + held last frame. */
+export function cutLength(p) {
+  return r2((p.tahan_mula ?? 0) + p.bahagian.reduce((s, [a, b]) => s + (b - a), 0) + (p.tahan_akhir ?? 0));
+}
+
+/** Pixel size of one cut: `lebar` wide, the height from the box, both even (H.264 4:2:0). */
+export function cutSize(p) {
+  const [l, t, r, b] = p.kotak;
+  const even = (n) => Math.max(2, Math.round(n / 2) * 2);
+  return [even(p.lebar), even(((b - t) * p.lebar) / (r - l))];
+}
+
+/** ffmpeg arguments for one cut: keep the parts, crop the box, scale, hold the first/last frame, no sound. */
+export function cutArgs(src, out, p, fps = 30) {
+  const [l, t, r, b] = p.kotak;
+  const [w, h] = cutSize(p);
+  const parts = p.bahagian.map(([a, z], i) => `[0:v]trim=start=${a}:end=${z},setpts=PTS-STARTPTS[p${i}]`);
+  const cat = `${p.bahagian.map((_, i) => `[p${i}]`).join("")}concat=n=${p.bahagian.length}:v=1:a=0[c]`;
+  const post = `[c]fps=${fps},crop=${r - l}:${b - t}:${l}:${t},scale=${w}:${h}:flags=lanczos,setsar=1,` +
+    `tpad=start_mode=clone:start_duration=${p.tahan_mula ?? 0}:stop_mode=clone:stop_duration=${p.tahan_akhir ?? 0},format=yuv420p[v]`;
+  return ["-y", "-loglevel", "error", "-i", src, "-filter_complex", [...parts, cat, post].join(";"), "-map", "[v]", "-an",
+    "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-r", String(fps), "-movflags", "+faststart", "-t", String(cutLength(p)), out];
+}
+
+/** Scenes and <video> layers of video/index.tmpl. */
+export function filmLayers(tmpl) {
+  const scenes = {};
+  for (const m of tmpl.matchAll(/id="s-([a-z]+)" class="clip scene" data-start="([0-9.]+)" data-duration="([0-9.]+)"/g)) {
+    scenes[m[1]] = { start: Number(m[2]), end: r2(Number(m[2]) + Number(m[3])), at: m.index };
+  }
+  const videos = [...tmpl.matchAll(/<video id="([^"]+)" class="[^"]*" src="([^"]+)" data-start="([0-9.]+)" data-duration="([0-9.]+)"/g)]
+    .map((m) => ({ id: m[1], src: m[2], start: Number(m[3]), duration: Number(m[4]), at: m.index }));
+  return { scenes, videos };
+}
+
+/** Problems in the cuts of clips.json against the film template: each cut sits as a root-level <video> at its scene's
+ *  start (+ mula), lasts exactly its cut length inside the scene, inside a recording box, and the stills it replaces are gone. */
+export function cutProblems(plan, tmpl) {
+  const out = [];
+  const { scenes, videos } = filmLayers(tmpl);
+  const lastScene = Math.max(...Object.values(scenes).map((s) => s.at));
+  for (const c of plan.clips) {
+    const cuts = c.potong ?? [];
+    if (!cuts.length) continue;
+    const s = scenes[c.babak];
+    if (!s) { out.push(`${c.fail}: no scene ${c.babak} in index.tmpl`); continue; }
+    for (const g of c.ganti) if (tmpl.includes(`assets/${g}`)) out.push(`${c.fail}: index.tmpl still shows ${g}`);
+    for (const p of cuts) {
+      const [l, t, r, b] = p.kotak;
+      if (!(l >= 0 && t >= 0 && r <= plan.saiz.lebar && b <= plan.saiz.tinggi && l < r && t < b)) out.push(`${p.keluar}: box outside the recording`);
+      let prev = 0;
+      for (const [a, z] of p.bahagian) {
+        if (!(a >= prev && z > a && z <= c.saat.max)) out.push(`${p.keluar}: part ${a}–${z} s out of order or past ${c.saat.max} s`);
+        prev = z;
+      }
+      const v = videos.find((x) => x.src === p.keluar);
+      if (!v) { out.push(`${p.keluar}: no <video> in index.tmpl`); continue; }
+      if (v.at < lastScene) out.push(`${p.keluar}: the <video> must sit after the scenes, not inside one`);
+      if (Math.abs(v.start - r2(s.start + (p.mula ?? 0))) > 0.01) out.push(`${p.keluar}: starts at ${v.start} s, scene ${c.babak} + ${p.mula ?? 0} = ${r2(s.start + (p.mula ?? 0))} s`);
+      if (Math.abs(v.duration - cutLength(p)) > 0.01) out.push(`${p.keluar}: <video> lasts ${v.duration} s, the cut ${cutLength(p)} s`);
+      if (v.start + v.duration > s.end + 0.01) out.push(`${p.keluar}: runs past the end of scene ${c.babak} (${s.end} s)`);
+    }
+  }
+  return out;
+}
+
 export function ffprobe(file) {
   const out = execFileSync("ffprobe", ["-v", "error", "-show_streams", "-show_format", "-of", "json", file], { encoding: "utf8" });
   return JSON.parse(out);
@@ -165,7 +234,24 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (bad.length) { console.error(bad.join("\n")); process.exit(1); }
   const md = clipsMd(plan, filem, locales);
   const arg = process.argv[2];
-  if (arg === "--write") {
+  if (arg === "--potong") {
+    const dir = process.argv[3];
+    if (!dir) { console.error("--potong <folder>"); process.exit(1); }
+    const cutBad = cutProblems(plan, readFileSync(root("video/index.tmpl"), "utf8"));
+    if (cutBad.length) { console.error(cutBad.join("\n")); process.exit(1); }
+    for (const c of plan.clips) {
+      const src = join(dir, c.fail);
+      if (!existsSync(src)) {
+        if (c.pilihan) { console.log(`${c.fail}: not delivered, skipped`); continue; }
+        console.error(`${c.fail}: missing in ${dir}`); process.exit(1);
+      }
+      for (const p of c.potong ?? []) {
+        execFileSync("ffmpeg", cutArgs(src, root(`video/${p.keluar}`), p), { stdio: "inherit" });
+        const d = Number(ffprobe(root(`video/${p.keluar}`)).format?.duration);
+        console.log(`video/${p.keluar}: ${cutSize(p).join(" × ")}, ${d.toFixed(2)} s (cut ${cutLength(p)} s)`);
+      }
+    }
+  } else if (arg === "--write") {
     writeFileSync(root(DOC), md);
     console.log(`${DOC}: ${plan.clips.length} clips`);
   } else if (arg === "--semak" || !arg) {
