@@ -116,17 +116,15 @@ describe("video film (J3)", () => {
     };
     const meets = (a: Box, b: Box) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
     const covers = (k: Box, f: Box) => k[0] <= f[0] && k[1] <= f[1] && k[2] >= f[2] && k[3] >= f[3];
-    let reached = 0;
     for (const c of cfg.potong) {
       for (const f of cfg.wajah[c.sumber] ?? []) {
         if (!meets(c.kotak, f)) continue;
-        reached++;
         expect((c.kabur ?? []).some((k) => covers(k, f)), `${c.keluar} shows a face at ${f}`).toBe(true);
       }
     }
-    // JG11b replaced the one crop that reached a face (j-tahan) with a recording whose photos were hidden before capture
+    // JG11b replaced the one crop that reached a face (j-tahan) with a recording whose photos were hidden before capture, so
+    // today no crop reaches a face; the loop above stays as the guard for any crop that does. No count is asserted: zero is correct.
     expect(Object.keys(cfg.wajah).length).toBeGreaterThan(0);
-    expect(reached).toBeGreaterThanOrEqual(0);
   });
 
   it("shows production captures for the failing checks, the confirm list and the MCP call, and no harness shot (N8, JG11b)", () => {

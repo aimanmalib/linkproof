@@ -216,6 +216,11 @@ export function cutProblems(plan, tmpl) {
       if (Math.abs(v.start - r2(s.start + (p.mula ?? 0))) > 0.01) out.push(`${p.keluar}: starts at ${v.start} s, scene ${c.babak} + ${p.mula ?? 0} = ${r2(s.start + (p.mula ?? 0))} s`);
       if (Math.abs(v.duration - cutLength(p)) > 0.01) out.push(`${p.keluar}: <video> lasts ${v.duration} s, the cut ${cutLength(p)} s`);
       if (v.start + v.duration > s.end + 0.01) out.push(`${p.keluar}: runs past the end of scene ${c.babak} (${s.end} s)`);
+      const frame = tmpl.match(new RegExp(`#${v.id} \\{[^}]*?width: (\\d+)px; height: (\\d+)px`));
+      if (frame) {
+        const [w, h] = cutSize(p);
+        if (Number(frame[1]) !== w || Number(frame[2]) !== h) out.push(`${p.keluar}: #${v.id} is ${frame[1]} × ${frame[2]} px, the cut ${w} × ${h} (stretched)`);
+      }
     }
   }
   return out;

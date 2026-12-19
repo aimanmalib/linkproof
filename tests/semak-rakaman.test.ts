@@ -172,6 +172,24 @@ describe("cuts into the film (JG11b)", () => {
     expect(cutProblems(plan, still).join("\n")).toMatch(/still shows p-kosong\.png/);
   });
 
+  it("flags a close-up whose CSS frame no longer matches its cut (box retightened, frame not)", () => {
+    const flag = cuts.find((p) => p.keluar === "assets/r3-held-flag.mp4")!;
+    const [w, h] = cutSize(flag);
+    expect(tmpl).toContain(`width: ${w}px; height: ${h}px`);
+    const stretched = tmpl.replace(`width: ${w}px; height: ${h}px`, `width: ${w}px; height: ${h + 18}px`);
+    expect(cutProblems(plan, stretched).join("\n")).toMatch(/r3-held-flag\.mp4: #v-r3f is .* \(stretched\)/);
+  });
+
+  it("crops the flag close-up inside Jira's flag card, so no page text frames it (JG11b review)", () => {
+    // card interior measured on r3-held.mp4 at 9.5 / 11 / 13.3 s: x 60–559, y 813–1019 (1 px border outside)
+    const [l, t, r, b] = cuts.find((p) => p.keluar === "assets/r3-held-flag.mp4")!.kotak;
+    expect(l).toBeGreaterThanOrEqual(60);
+    expect(t).toBeGreaterThanOrEqual(813);
+    expect(r).toBeLessThanOrEqual(559);
+    expect(b).toBeLessThanOrEqual(1019);
+    expect((r - l) * (b - t)).toBeGreaterThan(0.95 * 499 * 206);
+  });
+
   it("flags a box outside the recording and parts out of order", () => {
     const bad = clone();
     bad.clips[1]!.potong![0]!.kotak = [0, 0, 2000, 1080];

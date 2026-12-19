@@ -59,7 +59,7 @@
    "saat": { "min": 5, "max": 20 },
    "potong": [
     { "keluar": "assets/r3-held.mp4", "kotak": [20, 100, 1540, 1040], "lebar": 1060, "bahagian": [[0.5, 1.6], [3.4, 13.4]] },
-    { "keluar": "assets/r3-held-flag.mp4", "kotak": [52, 804, 568, 1028], "lebar": 720, "bahagian": [[9.3, 13.4]], "mula": 7.0 }
+    { "keluar": "assets/r3-held-flag.mp4", "kotak": [62, 815, 558, 1018], "lebar": 720, "bahagian": [[9.3, 13.4]], "mula": 7.0 }
    ],
    "pilihan": true,
    "buka": "The work item whose workflow already carries the validator «Linkproof: no failing campaign links» (the one used for butir k-d2ddc2ac, DESIGN project), with the sample loaded and at least one link failing. Do not add the validator to any other workflow: if no workflow carries it, skip this clip and give it the line `r3-held.mp4 | skipped | <reason>` in catatan.txt.",
