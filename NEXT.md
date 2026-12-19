@@ -1,7 +1,11 @@
 # NEXT — Linkproof
 
-**Langkah seterusnya:** **N8u** bila `k-bd6f96f7` membawa URL youtu.be baharu (isi `site/kit.config.json video`, pautan README EN/BM,
-SUBMISSION, deploy laman) → J7b (Isn 21 Dis 12:00 MYT) → J5p → J8 → J4s.
+**Langkah seterusnya:** **JG11a** (senarai klip `video/clips.json` + `scripts/semak-rakaman.mjs` + butir `wakil:tangkap-skrin`) → JG13 → JG9
+→ JG11b; semak semula D JG3 Cutoff setiap potongan (JG3l, lalai Ahd 20 Dis 22:00 MYT). N8u bila `k-bd6f96f7` membawa URL baharu.
+Deploy laman `v0.2.4` (bahagian MCP panduan juri, D78) tertangguh sehingga `df -h /` ≥ 20 GB kosong — atau bersama N8u.
+
+JG7l ✅ (19 Dis, D78): write-up MCP + peta lima kriteria di hujung About (1270/1500 patah); «Optional: MCP client» dalam JUDGES;
+`tests/submission.test.ts` «JG7l» sabotaj 5/5 MERAH; `semak_hantar` GAGAL 0.
 
 N11 ✅ (19 Dis, D77): perenggan «Isn't this a site checker?» dalam `docs/SUBMISSION.md` «What it does» + README EN (sama) + README BM;
 `tests/pembeza.test.ts` (sabotaj 5/5 MERAH); legasi + gaya rc 0; tiada sumber primer pihak ketiga → kekal angka korpus.
