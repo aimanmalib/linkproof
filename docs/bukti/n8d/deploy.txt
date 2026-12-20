@@ -1,0 +1,10 @@
+N8d — site v0.2.4 deploy, 20 Dec 2026 (UTC)
+df before: /dev/sda2 504G 484G 20G 97% /   (df -B1 avail 21.05 GB decimal)
+deploy: cd site && bash deploy/deploy.sh v0.2.4 -> "v0.2.4 is live at https://linkproof.sasateguh.com" (Depot build tn6sgmr8q1; v0.2.3 held for rollback)
+meta-awam: ~/bin/meta-awam https://linkproof.sasateguh.com/ -> "LULUS https://linkproof.sasateguh.com/  (og:image 53 KB)" rc 0
+live run 1 (playwright.hidup.config.ts): 19 passed, 1 failed — floor / [webkit-iphone13]:
+  "requestfailed: https://www.youtube-nocookie.com/embed/WpeEOvH7PKU Load request cancelled" (player document load cut by the next page.goto)
+  -> watcher fix site/tests/e2e/player-traffic.ts (unit test site/tests/player-traffic.test.mjs 4/4; sabotage 3/3 RED)
+live run 2 (after fix): 20 passed (5.4m); screenshots in this folder
+preview check: /judges has #optional-mcp-client (1), "384 popular public sites, Linkproof found at least one failing"; / embeds WpeEOvH7PKU
+public (no cookie): GET /judges 200
