@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, type Page } from "@playwright/test";
+import { expect, type Page, type Request } from "@playwright/test";
+import { isPlayerTraffic } from "./player-traffic";
 import { videoEmbed } from "../../lib/config";
 
 const read = (file: string) => JSON.parse(readFileSync(join(__dirname, "..", "..", file), "utf8"));
@@ -26,8 +27,17 @@ const playerOrigin = (() => {
 
 /** True for traffic the third-party player frame makes on its own (its logging, ads and media calls are not the site's). */
 export function fromPlayer(frameUrl: string, page: Page): boolean {
-  if (!playerOrigin || !frameUrl.startsWith(`${playerOrigin}/`)) return false;
-  return frameUrl !== page.mainFrame().url();
+  return isPlayerTraffic({ url: "", frameUrl, mainFrameUrl: page.mainFrame().url(), inMainFrame: false, navigation: false }, playerOrigin);
+}
+
+/** fromPlayer for a whole request, which also covers the player document load cut short by navigation. */
+function requestFromPlayer(r: Request, page: Page): boolean {
+  const frame = r.frame();
+  return isPlayerTraffic(
+    { url: r.url(), frameUrl: frame.url(), mainFrameUrl: page.mainFrame().url(), inMainFrame: frame === page.mainFrame(),
+      navigation: r.isNavigationRequest(), failure: r.failure()?.errorText },
+    playerOrigin,
+  );
 }
 
 export function watch(page: Page) {
@@ -42,7 +52,7 @@ export function watch(page: Page) {
   page.on("pageerror", (e) => !prefetchCut(e.message) && problems.push(`pageerror: ${e.message}`));
   page.on("requestfailed", (r) => {
     const why = r.failure()?.errorText ?? "";
-    if (prefetchCut(`${r.url()} ${why}`) || fromPlayer(r.frame().url(), page)) return;
+    if (prefetchCut(`${r.url()} ${why}`) || requestFromPlayer(r, page)) return;
     problems.push(`requestfailed: ${r.url()} ${why}`);
   });
   page.on("response", (r) => r.status() >= 400 && !fromPlayer(r.frame().url(), page) && problems.push(`http ${r.status()}: ${r.url()}`));
