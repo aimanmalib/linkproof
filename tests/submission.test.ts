@@ -135,3 +135,35 @@ describe("submission text (J7)", () => {
     expect(md).not.toMatch(/[—–]/);
   });
 });
+
+// N8u: one uploaded video everywhere. docs/bukti/youtube.txt line 1 = the upload of the current render (its notes carry the
+// sha256 prefix in video/JANA.json); the same youtu.be link is the Demo video field, the site's `video`, and the first link of
+// both README header lines («▶︎ …, N s», N = the rendered length). No «Demo video URL» row left for submit time.
+describe("demo video link (N8u)", () => {
+  const md = read("docs/SUBMISSION.md");
+  const yt = read("docs/bukti/youtube.txt").split("\n");
+  const url = yt[0].trim();
+  const jana = JSON.parse(read("video/JANA.json"));
+
+  it("youtube.txt line 1 is a youtu.be link recorded for the current render", () => {
+    expect(url).toMatch(/^https:\/\/youtu\.be\/[\w-]{11}$/);
+    const notes = yt.slice(1).filter((l) => l.startsWith("#")).slice(0, 3).join("\n");
+    expect(notes).toContain(String(jana.sha256_mp4).slice(0, 16));
+  });
+
+  it("SUBMISSION Demo video, site video and README headers carry that link", () => {
+    expect(field(md, "Demo video")).toBe(url);
+    expect(JSON.parse(read("site/kit.config.json")).video).toBe(url);
+    const s = Math.round(jana.ukur.tempoh_video);
+    for (const readme of ["README.md", "README.ms.md"]) {
+      const head = read(readme).split("\n").slice(0, 25).join("\n");
+      const first = head.match(/<br>\n<a href="([^"]+)"><b>▶︎ [^<,]+, (\d+) s<\/b><\/a>/);
+      expect(first?.[1], readme).toBe(url);
+      expect(Number(first?.[2]), readme).toBe(s);
+    }
+  });
+
+  it("no submit-time row left for the video", () => {
+    expect(field(md, "Filled at submit time")).not.toMatch(/Demo video/i);
+  });
+});

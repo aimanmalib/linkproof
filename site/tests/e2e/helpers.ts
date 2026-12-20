@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page } from "@playwright/test";
+import { videoEmbed } from "../../lib/config";
 
 const read = (file: string) => JSON.parse(readFileSync(join(__dirname, "..", "..", file), "utf8"));
 export const en = read("messages/en.json");
@@ -17,19 +18,34 @@ export const fill = (text: string, vars: Record<string, string | number> = {}) =
 };
 
 /** Collects console errors, page errors and failed requests; call `expectClean()` at the end of a test. */
+/** Origin of the embedded video player when kit.config.json sets `video` (lib/config.ts videoEmbed), else null. */
+const playerOrigin = (() => {
+  const embed = videoEmbed(config.video ?? "");
+  return embed ? new URL(embed).origin : null;
+})();
+
+/** True for traffic the third-party player frame makes on its own (its logging, ads and media calls are not the site's). */
+export function fromPlayer(frameUrl: string, page: Page): boolean {
+  if (!playerOrigin || !frameUrl.startsWith(`${playerOrigin}/`)) return false;
+  return frameUrl !== page.mainFrame().url();
+}
+
 export function watch(page: Page) {
   const problems: string[] = [];
+  const siteOrigin = () => new URL(page.mainFrame().url()).origin;
+  // console text from a script on another origin only comes from inside the player frame: the site loads no third-party script.
+  const foreign = (url: string) => playerOrigin !== null && URL.canParse(url) && new URL(url).origin !== siteOrigin();
   // A route prefetch (?_rsc=) cut short by navigation: Chromium reports a failed request, WebKit a page error.
   // The kit's own links do not prefetch; this keeps the watcher honest if an entry adds one that does.
   const prefetchCut = (text: string) => text.includes("_rsc=") && /cancel|abort|access control checks/i.test(text);
-  page.on("console", (m) => m.type() === "error" && !prefetchCut(m.text()) && problems.push(`console: ${m.text()}`));
+  page.on("console", (m) => m.type() === "error" && !prefetchCut(m.text()) && !foreign(m.location().url) && problems.push(`console: ${m.text()}`));
   page.on("pageerror", (e) => !prefetchCut(e.message) && problems.push(`pageerror: ${e.message}`));
   page.on("requestfailed", (r) => {
     const why = r.failure()?.errorText ?? "";
-    if (prefetchCut(`${r.url()} ${why}`)) return;
+    if (prefetchCut(`${r.url()} ${why}`) || fromPlayer(r.frame().url(), page)) return;
     problems.push(`requestfailed: ${r.url()} ${why}`);
   });
-  page.on("response", (r) => r.status() >= 400 && problems.push(`http ${r.status()}: ${r.url()}`));
+  page.on("response", (r) => r.status() >= 400 && !fromPlayer(r.frame().url(), page) && problems.push(`http ${r.status()}: ${r.url()}`));
   return { expectClean: () => expect(problems).toEqual([]) };
 }
 

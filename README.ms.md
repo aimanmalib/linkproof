@@ -5,7 +5,7 @@
 <p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-181818" alt="License: MIT"></a> <img src="https://img.shields.io/badge/Atlassian%20Forge-Jira%20app-181818" alt="Atlassian Forge Jira app"> <img src="https://img.shields.io/badge/Codegeist%202026-Apps%20for%20Business%20Teams-ff2f00" alt="Codegeist 2026: Apps for Business Teams"></p>
 
 <p align="center"><b>Check campaign links on a Jira work item before launch.</b> · <i>Semak pautan kempen pada work item Jira sebelum pelancaran.</i><br>
-<a href="https://linkproof.sasateguh.com"><b>demo hidup</b></a> · <a href="https://youtu.be/owusNe-I-pk">video demo</a> · <a href="https://linkproof.sasateguh.com/demo/">halaman demo</a> · <a href="docs/JUDGES.md">panduan juri (EN)</a> · <a href="docs/deck.pdf">slaid</a> · <a href="README.md">English</a><br>
+<a href="https://youtu.be/WpeEOvH7PKU"><b>▶︎ video demo, 150 s</b></a> · <a href="https://linkproof.sasateguh.com">demo hidup</a> · <a href="https://linkproof.sasateguh.com/demo/">halaman demo</a> · <a href="docs/JUDGES.md">panduan juri (EN)</a> · <a href="docs/deck.pdf">slaid</a> · <a href="README.md">English</a><br>
 Dibina di Malaysia oleh <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 
@@ -113,7 +113,7 @@ membandingkan hasilnya dengan fail emas dalam `tests/golden/`.
 | Design | Panel dalam tema Jira cerah dan gelap, tiga gaya kad, halaman projek |
 | Potential Impact | Halaman sebenar: 10 daripada 19 halaman hidup milik kami gagal satu semakan ([`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md) «Real pages»); halaman utama tapak awam popular: 177 daripada 384 gagal satu semakan («Public pages») |
 | Innovation/Idea | Semakan pelancaran duduk pada work item tempat pelancaran dirancang, dan kegagalan menjadi kerja dalam projek yang sama |
-| Presentation | Video demo di halaman hantaran, [slaid](docs/deck.pdf), [`docs/JUDGES.md`](docs/JUDGES.md) |
+| Presentation | [Video demo](https://youtu.be/WpeEOvH7PKU) (150 s, juga di halaman hantaran), [slaid](docs/deck.pdf), [`docs/JUDGES.md`](docs/JUDGES.md) |
 
 ## Ujian dan keputusan
 
