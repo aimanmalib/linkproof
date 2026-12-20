@@ -142,7 +142,7 @@ describe("submission text (J7)", () => {
 describe("demo video link (N8u)", () => {
   const md = read("docs/SUBMISSION.md");
   const yt = read("docs/bukti/youtube.txt").split("\n");
-  const url = yt[0].trim();
+  const url = (yt[0] ?? "").trim();
   const jana = JSON.parse(read("video/JANA.json"));
 
   it("youtube.txt line 1 is a youtu.be link recorded for the current render", () => {
