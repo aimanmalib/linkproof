@@ -1,3 +1,7 @@
+https://youtu.be/WpeEOvH7PKU
+# Linkproof: check every campaign link before it ships — Unlisted, saluran lalai pemilik (D781); muat naik JG11b, butir k-bd6f96f7 ditutup 20 Dis 2026 04:25 UTC
+# fail video/demo.mp4 sha256 2eb9989267098bc4… (150.0 s, 1920x1080) = video/JANA.json; catatan ~/hackathon/entri/2026-codegeist-2026/bukti/linkproof-video-jg11b/catatan.txt
+# baris di bawah = video lama owusNe-I-pk (dibiarkan Unlisted, tidak dipaut)
 https://youtu.be/owusNe-I-pk
 # Linkproof: check every campaign link before it ships — Unlisted, saluran lalai pemilik (D781)
 # fail video/demo.mp4 sha256 8d0aba45f7b55590… (106.2 s, 1920x1080), sari kata EN dari video/demo.srt («English by you»)
