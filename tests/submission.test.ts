@@ -68,6 +68,15 @@ describe("submission text (J7)", () => {
     expect(words).toBeLessThanOrEqual(1500);
   });
 
+  // J7b: the bonus choice is final (rule applied Mon 21 Dec 12:00 MYT, no Marketplace ticket → MCP). One bonus per submission,
+  // so no backup write-up and no other bonus name may remain anywhere in the file, and no submit-time row is left for it.
+  it("one bonus prize in the whole file: MCP, no backup write-up, no submit-time row (J7b)", () => {
+    expect(field(md, "Bonus prize")).toMatch(/^Chosen: \*\*Best app with Atlassian MCP\*\*\./);
+    expect(md).not.toMatch(/Best Marketplace published app|Best Agents|\(backup\)|write-up below/i);
+    expect(md).not.toMatch(/^### Bonus prize write-up/m);
+    expect(field(md, "Filled at submit time")).not.toMatch(/Bonus/i);
+  });
+
   it("built with: the PRD tags, ≤ 25", () => {
     const tags = field(md, "Built with").split(",").map((t) => t.trim());
     expect(tags).toEqual(["atlassian-forge", "jira", "rovo", "custom-ui", "typescript", "react"]);

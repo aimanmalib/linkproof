@@ -194,17 +194,8 @@ launch work item and turns each failure into a task for the same team, before an
 
 Chosen: **Best app with Atlassian MCP**. Write-up: end of About (the form has no write-up field).
 
-The choice follows this rule, applied again on Mon 21 Dec 2026 12:00 MYT:
-
-1. A Marketplace review ticket link exists (`docs/bukti/marketplace-tiket.txt`) → **Best Marketplace published app**.
-2. Otherwise → **Best app with Atlassian MCP**, with the external MCP client call as evidence.
-
-A change of choice rewrites the bonus heading at the end of About too. The backup write-up below is not pasted.
-
-### Bonus prize write-up: Best Marketplace published app (backup)
-
-Linkproof was submitted for listing on the Marketplace from the same code as the copy judges install; the review ticket is linked
-below. It runs on Forge with no paid service and keeps all data on the customer's site.
+Chosen on Mon 21 Dec 2026 12:00 MYT: no Marketplace review ticket exists, and the `check_link` tool of the production app was
+called from an external MCP client on 18 Dec 2026 (UTC). One bonus prize only.
 
 ## Forge experience
 
@@ -249,5 +240,4 @@ single individual resident in Malaysia, and Malaysia is not on the list of exclu
 | Field | Value comes from |
 |---|---|
 | Installation link | The Sharing link of the app judges install (App ID above): the value of `site/kit.config.json` `install` (set 13 Dec 2026) |
-| Bonus prize | The rule above on Mon 21 Dec 2026 12:00 MYT; the Marketplace ticket link goes in `docs/bukti/marketplace-tiket.txt`; the MCP evidence is the external client call recorded for N9 |
 | Repository | Added to «Try it out» only if the repository is public on submit day |
