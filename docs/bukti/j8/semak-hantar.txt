@@ -1,0 +1,17 @@
+# J8 — semak_hantar 2026-codegeist-2026 (2026-12-21T04:50:51Z, HEAD d3eaad3)
+# English summary: full-package check T-24. Result GAGAL 0; Linkproof lines below (warnings explained in docs/02-DECISIONS.md D89).
+
+GAGAL 0 · AMARAN 24 · LANGKAU 8 · LULUS 332
+
+## Linkproof lines (GAGAL/AMARAN)
+AMARAN   youtube:saluran                            https://youtu.be/WpeEOvH7PKU — saluran sandaran «Aiman Malib» (D781) — sebab direkod: Saluran sama dengan video Linkproof lama owusNe-I-pk dan video lain entri ini (Aiman Malib); Sasa Teguh: wakil masuk google-sasateguhofficial terkunci sejak 2026-12-18T17:54Z
+AMARAN   pelajaran:P15-anggaran-selepas-naik-taraf  /home/claude/linkproof — anggaran peluang entri lebih baharu daripada komit kod terakhir dan ≤ T−6 j (PL-42, PL-145): anggaran 2026-12-18 16:54 UTC — anggaran 2026-12-18 16:54 UTC lebih lama daripada komit kod terakhir 2026-12-21 04:39 UTC — jalankan juri semula
+AMARAN   pelajaran:P40-pesaing-sampel               /home/claude/linkproof — jadual pesaing pra-hantar ialah sampel: sumber terhad / dilangkau mesti direkod di sebelah anggaran (PL-157, PL-136): imbasan 2026-12-19 20:08 UTC — SAMPEL, bukan medan: galeri: langkau D11; github: terhad (had 30) → tulis had ini di sebelah setiap anggaran / dakwaan «tiada pesaing sekuat kita», baca galeri melalu
+AMARAN   pelajaran:P22-aset-media-basi              /home/claude/linkproof — aset media yang README paut tidak lebih lama daripada komit UI/pemarkahan (PL-36, proksi): 5 aset dipaut — ASET SEBELUM KOMIT UI/PEMARKAHAN TERAKHIR (jana semula atau sahkan masih sama): docs/readme/logo.png (171 j lebih lama); docs/readme/project-page.png (171 j lebih lama); docs/readme/panel-robots.png (171 j lebih 
+AMARAN   pelajaran:P29-perlu-manusia-tanpa-bukti    /home/claude/linkproof — ayat «needs a person / left out / perlu manusia» disertai bukti laluan mesin dicuba (PL-34): 27 sumber teks — SAHKAN LALUAN MESIN (akaun ujian, pandu, API) sebelum membuang trek/ciri: docs/TEST-RESULTS.md «Pages (UTM left out): **9 pass, 0 warning, 10 fail**; 2 of 19 links redirect. Ti…»; docs/TEST-RESULTS.md «
+
+## Linkproof LULUS count
+93
+
+## Wakil Public butir: k-6bc48aae (text now names https://youtu.be/WpeEOvH7PKU, target Tue 22 Dec 08:30 MYT); proof isUnlisted=false = k-d8923d49
+## Post-switch queue job #7297: #7297 BARIS     p15  arahan   linkproof          bash /home/ (runs after 2026-12-21 20:05 UTC)
