@@ -1,0 +1,8 @@
+J4s, 21 Dec 2026 20:23 UTC (after site.publicAt 20:00 UTC)
+Site v0.2.5 live (healthy); rollback image v0.2.4 held.
+Queue job #7297 (selepas-suis.sh, 20:05 UTC): rc 0, "LULUS https://linkproof.sasateguh.com after site.publicAt"
+meta-awam: LULUS https://linkproof.sasateguh.com/ (og:image 53 KB)
+/deck.pdf?v=8287e78e: 200 application/pdf, sha256 8287e78eb479c4d8d3d7aab1266ab1208c7d0a717085e1a0f2906f2a092fb4fd = deck/JANA.json
+Live run (public visitor, WebKit iPhone 13 + Chromium 1440): 22 passed
+Container healthcheck interval: 120 s
+Depot run 0gv6kwf9nb: passed
