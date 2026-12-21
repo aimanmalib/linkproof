@@ -115,6 +115,8 @@ Pakej juri penuh: video 90–150 s bersuara, dek, README dan laman demo.
   `WpeEOvH7PKU`. #7297 rc 0.
 - **J4s ✅ (21 Dis, D90):** laman **`v0.2.5`** hidup selepas suis, dek di `/deck.pdf` (pautan «Slides»); larian hidup sebagai pelawat awam 22/22.
   **Tiada baris ⬜ lagi**: baki entri = butir wakil (Public `k-6bc48aae`, Submit `k-c3e01ab0`) dan pintu awam repo rumah.
+  Disahkan semula Isn 21 Dis 20:49 UTC (selepas garis kerja pembina Sel 22 Dis 04:00 MYT) dalam klon bersih `3713146`: `tsc` bersih, vitest 42 fail /
+  352 ujian hijau; tiada kerja pembina baharu — pelan ini HABIS.
 - **J6b ✅ (19 Dis, D76)** 39/50; **N11 ✅ (D77)**; **N8 ✅** (filem kini JG11b `2eb99892`, D83 + D84) dimuat naik `WpeEOvH7PKU` (20 Dis); **N10 ✅** production 2.2.0.
 - **Pemilik (tidak menyekat):** billing consent Forge `ratchet-codegeist` = butir Baki KAU `k-03e72014`; tidak lagi mengubah bonus (MCP muktamad, D87). Kelulusan telefon
   Google slot video = butir JG4 Cutoff. Mesin TIDAK menyentuh billing.

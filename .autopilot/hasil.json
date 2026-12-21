@@ -1,0 +1,15 @@
+{
+  "status": "HABIS",
+  "tugasan": "ac23d0f7ee06",
+  "potongan": "semakan akhir: tiada baris tinggal",
+  "komit": [],
+  "deploy": [],
+  "ringkasan": "Semua kerja pembina Linkproof sudah siap dan garis masa kerja pembina sudah lepas. Semakan asas pada salinan bersih lulus (352 ujian hijau). Yang tinggal hanyalah langkah lorong wakil dan rumah: tukar video ke Public, hantar borang, dan buka repo pada tetingkapnya.",
+  "sebab": "",
+  "perlu_pemilik": "",
+  "lalai": "",
+  "gambar": [],
+  "skil_reka": [],
+  "skil_reka_sebab": "Potongan ini tidak menyentuh fail UI (semakan dan rekod sahaja).",
+  "susulan_sebab": "Tiada item skop tertinggal: setiap baris jadual Kemajuan bertanda siap atau dipotong bersebab; baki ialah butir wakil yang sudah direkod (Public k-6bc48aae, Submit k-c3e01ab0)."
+}
