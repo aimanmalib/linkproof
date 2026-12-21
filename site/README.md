@@ -1,7 +1,7 @@
 # Linkproof site
 
 The public site of Linkproof, a Jira app that checks campaign links before launch: the waiting page, the five `/demo/` pages the
-app checks, `/privacy` and `/support`, and (behind the preview token until `site.publicAt`) the full site with a live checker.
+app checks, `/privacy` and `/support`, and the full site with a live checker (open since `site.publicAt`; a preview token opened it before).
 
 ## Judges: quick start (under 5 minutes)
 

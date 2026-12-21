@@ -68,4 +68,11 @@ describe("judge deck (J4)", () => {
       expect(s.buka.trim(), s.nama).not.toBe("");
     }
   });
+
+  // J4s: the site serves the same deck. The ?v= in the link is the file's own sha, so a CDN never serves an older copy.
+  it("site/public/deck.pdf is the recorded deck and the Slides link carries its version", () => {
+    expect(sha("site/public/deck.pdf"), "run: cp docs/deck.pdf site/public/deck.pdf").toBe(jana.sha256_pdf);
+    const kit = JSON.parse(file("site/kit.config.json").toString("utf8"));
+    expect(kit.slides).toBe(`/deck.pdf?v=${jana.sha256_pdf.slice(0, 8)}`);
+  });
 });
