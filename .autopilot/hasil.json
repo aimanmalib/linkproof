@@ -1,0 +1,4 @@
+{"status": "SIAP", "tugasan": "07a2d116c05c", "potongan": "V18 ujian hijau tanpa .git", "komit": ["6e3ebb8"], "deploy": [],
+ "ringkasan": "Sesiapa yang memuat turun kod sebagai ZIP kini melihat semua ujian lulus (352 lulus, 1 dilangkau, 0 gagal); dalam repo git kesemua 353 ujian tetap berjalan. Seterusnya: V12 (pilihan, perlu hos), kemudian V14 + V19 selepas Rab 01:05 MYT.",
+ "skil_reka": [], "skil_reka_sebab": "potongan tidak menyentuh fail UI (satu fail ujian + dokumen)",
+ "susulan_sebab": "Perkataan langkau/dilangkau merujuk ujian yang sengaja dilangkau tanpa .git (itulah kerja V18), bukan item skop yang ditangguhkan; V12, V14 dan V19 kekal baris terbuka dalam PELAN."}
