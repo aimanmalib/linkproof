@@ -136,6 +136,16 @@ describe("video film (J3)", () => {
     expect(ids.indexOf("rovo")).toBeLessThan(ids.indexOf("mcp"));
   });
 
+  it("opens the Ask Rovo scene on the answer, never on an empty frame (V12)", () => {
+    const scene = tmpl.match(/id="s-rovo"[^>]* data-start="([\d.]+)"/);
+    const reveal = tmpl.match(/tl\.fromTo\("#img-rovo",.*duration: ([\d.]+),.*, ([\d.]+)\);/);
+    expect(scene && reveal, "s-rovo scene and #img-rovo reveal").toBeTruthy();
+    const start = Number(scene![1]);
+    const from = Number(reveal![2]);
+    expect(from).toBeGreaterThanOrEqual(start);
+    expect(from + Number(reveal![1]) - start).toBeLessThanOrEqual(0.6);
+  });
+
   it("keeps the held-transition text out of the caption band (the recorded flag carries the message)", () => {
     const scene = tmpl.slice(tmpl.indexOf('id="s-tahan"'), tmpl.indexOf('id="s-rovo"'));
     expect(scene).not.toContain("{{tahan_mesej}}");
