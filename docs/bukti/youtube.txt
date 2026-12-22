@@ -1,3 +1,7 @@
+https://youtu.be/pxm0ZPPHPS0
+# Linkproof: check every campaign link before it ships — Public, saluran lalai pemilik (D781); muat naik V12, butir k-b6fe7e43 ditutup 22 Dis 2026 06:47 UTC
+# fail video/demo.mp4 sha256 d4dc97a9ee2690f6… (150.0 s, 1920x1080) = video/JANA.json; catatan ~/hackathon/entri/2026-codegeist-2026/bukti/linkproof-video-v12/catatan.txt
+# baris di bawah = video sebelumnya WpeEOvH7PKU (kekal Public, tidak dipaut lagi)
 https://youtu.be/WpeEOvH7PKU
 # Linkproof: check every campaign link before it ships — Unlisted, saluran lalai pemilik (D781); muat naik JG11b, butir k-bd6f96f7 ditutup 20 Dis 2026 04:25 UTC
 # fail video/demo.mp4 sha256 2eb9989267098bc4… (150.0 s, 1920x1080) = video/JANA.json; catatan ~/hackathon/entri/2026-codegeist-2026/bukti/linkproof-video-jg11b/catatan.txt

@@ -103,6 +103,7 @@ rules for their own names and the headers. Checking those three is quick; nobody
   way, and Linkproof cannot clear another service's cache.
 - Thresholds such as the 10 s time limit and the 1200 × 630 large image size are defaults, labelled as such, and can be changed.
 - Rovo answers need Rovo on the site. Without it, the panel, project page, fix tasks and validator work the same.
+
 ## Best app with Atlassian MCP
 
 Linkproof exposes its link check to any MCP client through the Forge `rovo:mcp` module. The server has one tool, `check_link`: it
@@ -150,7 +151,7 @@ Real captures of the app, in this order (captions to paste with each image):
 
 ## Demo video
 
-https://youtu.be/WpeEOvH7PKU
+https://youtu.be/pxm0ZPPHPS0
 
 ## Testing instructions
 

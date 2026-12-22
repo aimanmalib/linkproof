@@ -162,6 +162,12 @@ describe("submission text (J7)", () => {
     expect(md).not.toMatch(/<<|\bTBD\b|\bTODO\b|\[PEMILIK TULIS\]|lorem/i);
     expect(md).not.toMatch(/[—–]/);
   });
+
+  // The form's Markdown keeps «## …» as raw text inside the list item above it when no blank line separates them.
+  it("every heading has a blank line above it", () => {
+    const lines = md.split("\n");
+    expect(lines.filter((l, i) => i > 0 && /^#{1,6} /.test(l) && !/^(<!--.*-->)?$/.test((lines[i - 1] ?? "").trim()))).toEqual([]);
+  });
 });
 
 // N8u: one uploaded video everywhere. docs/bukti/youtube.txt line 1 = the upload of the current render (its notes carry the

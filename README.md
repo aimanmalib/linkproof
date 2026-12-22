@@ -5,7 +5,7 @@
 <p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-181818" alt="License: MIT"></a> <img src="https://img.shields.io/badge/Atlassian%20Forge-Jira%20app-181818" alt="Atlassian Forge Jira app"> <img src="https://img.shields.io/badge/Codegeist%202026-Apps%20for%20Business%20Teams-ff2f00" alt="Codegeist 2026: Apps for Business Teams"></p>
 
 <p align="center"><b>Check campaign links on a Jira work item before launch.</b> · <i>Semak pautan kempen pada work item Jira sebelum pelancaran.</i><br>
-<a href="https://youtu.be/WpeEOvH7PKU"><b>▶︎ demo video, 150 s</b></a> · <a href="https://linkproof.sasateguh.com">live demo</a> · <a href="https://linkproof.sasateguh.com/demo/">demo pages</a> · <a href="docs/JUDGES.md">guide for judges</a> · <a href="docs/deck.pdf">slides</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
+<a href="https://youtu.be/pxm0ZPPHPS0"><b>▶︎ demo video, 150 s</b></a> · <a href="https://linkproof.sasateguh.com">live demo</a> · <a href="https://linkproof.sasateguh.com/demo/">demo pages</a> · <a href="docs/JUDGES.md">guide for judges</a> · <a href="docs/deck.pdf">slides</a> · <a href="README.ms.md">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 On 19 live public pages we own, Linkproof flagged 10 with a failing check; the slowest answered in 2.1 s.
@@ -107,7 +107,7 @@ the result with the golden files in `tests/golden/`.
 | Design | The panel in light and dark Jira themes, three card styles, the project page |
 | Potential Impact | Real pages: 10 of 19 live pages we own failed a check ([`docs/TEST-RESULTS.md`](docs/TEST-RESULTS.md) «Real pages»); home pages of popular public sites: 177 of 384 failed a check («Public pages») |
 | Innovation/Idea | The launch check sits on the work item where the launch is planned, and failures become work in the same project |
-| Presentation | The [demo video](https://youtu.be/WpeEOvH7PKU) (150 s, also on the submission page), [slides](docs/deck.pdf), [`docs/JUDGES.md`](docs/JUDGES.md) |
+| Presentation | The [demo video](https://youtu.be/pxm0ZPPHPS0) (150 s, also on the submission page), [slides](docs/deck.pdf), [`docs/JUDGES.md`](docs/JUDGES.md) |
 
 ## Tests and results
 
