@@ -1,0 +1,10 @@
+V12u, 22 Dec 2026 (UTC)
+Watch page of pxm0ZPPHPS0, signed out: "isUnlisted":false, "isPrivate":false; uploaded file sha256 = video/JANA.json
+Site v0.2.6 live (healthy), Depot build 1zpdv570p1; rollback image v0.2.5 held; meta-awam LULUS (og:image 53 KB)
+Live home page: 4 references to pxm0ZPPHPS0, 0 to WpeEOvH7PKU; / and /judges 200
+Player in WebKit iPhone 13, no navigation: embed document 200, title "Linkproof: check every campaign link before it ships"
+Live run 1: Chromium 1440 11 passed; WebKit iPhone 13 10 passed, 1 failed (floor /: player document load cut by the next
+  page.goto, reported as "Frame load interrupted")
+  -> watcher accepts that wording for the player document only; unit test RED on the old code, 4/4 on the new
+Live run 2: WebKit iPhone 13 11 passed
+gerbang-hantar: GAGAL 0, AMARAN 7, LANGKAU 4, LULUS 256

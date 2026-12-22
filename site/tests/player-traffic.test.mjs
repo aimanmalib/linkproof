@@ -16,6 +16,8 @@ test("the player document load cancelled by navigation is the player's", () => {
   const t = { ...base, url: `${P}/embed/x`, frameUrl: "", navigation: true, failure: "Load request cancelled" };
   assert.equal(isPlayerTraffic(t, P), true);
   assert.equal(isPlayerTraffic({ ...t, failure: "net::ERR_ABORTED" }, P), true);
+  // WebKit's other wording for the same cut (live run, 22 Dec 2026).
+  assert.equal(isPlayerTraffic({ ...t, failure: "Frame load interrupted" }, P), true);
 });
 
 test("a player document that fails for any other reason is still a problem", () => {
