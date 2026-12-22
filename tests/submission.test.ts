@@ -4,7 +4,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { aggregate, impact, RESULTS } from "../scripts/korpus.mjs";
+import { aggregate, impact, LINK_ONLY, RESULTS } from "../scripts/korpus.mjs";
+import { aggregatePublic, PUBLIC_RESULTS } from "../scripts/korpus-awam.mjs";
 
 const akar = path.resolve(__dirname, "..");
 const read = (p: string) => readFileSync(path.join(akar, p), "utf8");
@@ -45,6 +46,24 @@ describe("submission text (J7)", () => {
       expect(about).toContain(`\n## ${h}\n`);
     }
     expect(about).toContain(impact(aggregate(JSON.parse(read(RESULTS)))));
+  });
+
+  // V4: the strongest measured numbers open the About text and close the accomplishments; both sentences are computed from the raw
+  // run, so a changed number in either one (or in the data) is red.
+  it("Inspiration and Accomplishments quote the public-page numbers from the raw run (V4)", () => {
+    const a = aggregatePublic(JSON.parse(read(PUBLIC_RESULTS)));
+    const about = md.slice(md.indexOf("<!-- about:start -->"), md.indexOf("<!-- about:end -->"));
+    const part = (h: string) => (about.split(/^## /m).find((s) => s.startsWith(`${h}\n`)) ?? "").replace(/\s+/g, " ");
+    const percent = Math.round((a.failing / a.answered) * 100);
+    // UTM keys and campaign are properties of a campaign link, so a bare home page is not counted on them (same rule as the block).
+    const counted = a.perCheck.filter((c) => !LINK_ONLY.includes(c.id)).sort((x, y) => y.fail - x.fail);
+    expect(counted[0]?.id).toBe("og-image");
+    expect(part("Inspiration")).toContain(
+      `I ran these checks on the home pages of ${a.answered} popular public sites. ${a.failing} of them, ${percent}%, failed at least one, most often the preview image.`,
+    );
+    expect(part("Accomplishments that we're proud of")).toContain(
+      `Measured on real pages, not only the demo ones: ${a.failing} of ${a.answered} popular home pages failed at least one check.`,
+    );
   });
 
   // JG7l: the form has no write-up field, so the chosen bonus write-up and a criteria map close About. One bonus heading,
