@@ -1,3 +1,0 @@
-- V18 siap (6e3ebb8): ujian salinan Forge dilangkau hanya tanpa .git.
-- Diukur: tanpa .git 352 lulus + 1 langkau; repo 353 lulus; tsc bersih.
-- PELAN + D92 dikemas. Seterusnya V12 [hos].
